@@ -121,6 +121,28 @@
       "image": "images/projects/processed/mpv-theming.webp"
     },
     {
+      "id": "omarchy-plugin-explorer",
+      "name": "Omarchy Plugin Explorer",
+      "group": "linux",
+      "type": "Design tool for Omarchy plugins",
+      "summary": "Design Omarchy shell plugins in the browser, in every theme, then port them to QML line by line.",
+      "tags": [
+        "Linux",
+        "Developer tools"
+      ],
+      "details": [
+        "An HTML recreation of the Omarchy shell's QML component kit, with the same component names, properties and theme tokens, so a mockup translates to QML almost mechanically.",
+        "Compares design directions side by side across Omarchy's themes, names every element by its QML type, and scores a QML screenshot against its mockup. I use it to design Omatinta."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/omarchy-plugin-explorer"
+        }
+      ],
+      "image": "images/projects/processed/omarchy-plugin-explorer.webp"
+    },
+    {
       "id": "bundle-icon-generator",
       "name": "Bundle Icon Generator",
       "group": "tools",
@@ -352,12 +374,16 @@
       "type": "Omarchy · Plugins & contributions",
       "summary": "Learning Linux by building for the desktop I use, creating Omarchy plugins and contributing improvements upstream.",
       "details": [
-        "Omatinta generates theme-matched wallpapers. I’m also developing theme-aware mpv controls for Omarchy, with the upstream pull request open for review. There is more desktop tooling in progress."
+        "Omatinta generates theme-matched wallpapers, and Omarchy Plugin Explorer lets me design plugins in the browser before porting them to QML. I’m also developing theme-aware mpv controls for Omarchy, with the upstream pull request open for review."
       ],
       "links": [
         {
           "label": "Omatinta",
           "url": "https://plugins.omarchy.org/plugin.html?id=mikelon797.omatinta"
+        },
+        {
+          "label": "Plugin Explorer",
+          "url": "https://github.com/miguelcorderocollar/omarchy-plugin-explorer"
         },
         {
           "label": "mpv contribution",

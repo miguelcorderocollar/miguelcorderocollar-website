@@ -39,6 +39,14 @@
       "inset": 36
     },
     {
+      "id": "omarchy-plugin-explorer",
+      "source": "images/projects/source/omarchy-plugin-explorer.svg",
+      "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/omarchy-plugin-explorer/1ee7c055d02899aefaa7ab835c268a6623142da0/assets/icon-dark.svg",
+      "credit": "Miguel Cordero Collar, omarchy-plugin-explorer project icon (dark-background variant)",
+      "sourcePage": "https://github.com/miguelcorderocollar/omarchy-plugin-explorer/blob/1ee7c055d02899aefaa7ab835c268a6623142da0/assets/icon-dark.svg",
+      "inset": 36
+    },
+    {
       "id": "image-ratio-tool",
       "source": "images/projects/source/image-ratio-tool.svg",
       "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/image-ratio-tool/f8d215fa4339e9c9af2f5e75e397b3cbd42ca264/public/icon.svg",
