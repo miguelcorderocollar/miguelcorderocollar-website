@@ -117,6 +117,14 @@
       "source": "projects/symbols/sustainable-knowledge.svg",
       "credit": "Original portfolio symbol by Miguel Cordero Collar; represents the project subject and is not an official product logo.",
       "inset": 24
+    },
+    {
+      "id": "loadglass",
+      "source": "images/projects/source/loadglass.svg",
+      "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/loadglass/3b482f1fc357325324cd1b0f72df8f710ffe4731/assets/icon.svg",
+      "credit": "Miguel Cordero Collar, loadglass project icon",
+      "sourcePage": "https://github.com/miguelcorderocollar/loadglass/blob/3b482f1fc357325324cd1b0f72df8f710ffe4731/assets/icon.svg",
+      "inset": 36
     }
   ]
 }

@@ -63,6 +63,37 @@
       "homepageNote": "Curated questions across 14 categories, with a weekly challenge and a related mobile app."
     },
     {
+      "id": "loadglass",
+      "name": "Loadglass",
+      "group": "linux",
+      "type": "Desktop app, terminal UI, CLI and Omarchy plugin",
+      "summary": "See which skills, MCP servers and plugins each AI coding agent on your machine actually loads.",
+      "tags": [
+        "AI agents",
+        "Developer tools",
+        "Linux"
+      ],
+      "details": [
+        "Reads the configs of Claude Code, Codex, Cursor, GitHub Copilot, OpenCode and more than a dozen other agents, then shows per item which agents load it, where it comes from and whether it is a duplicate. It works offline, reads without changing anything by default, and hides secrets from MCP configs.",
+        "From the same view you can turn an item off for one agent, remove it or keep a single copy of a duplicate. Every change is shown as a dry run first. One Rust CLI powers the macOS and Linux desktop apps, the terminal UI and the Omarchy plugin."
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://loadglass.miguelcorderocollar.com"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/loadglass"
+        },
+        {
+          "label": "Download",
+          "url": "https://github.com/miguelcorderocollar/loadglass/releases/latest"
+        }
+      ],
+      "image": "images/projects/processed/loadglass.webp"
+    },
+    {
       "id": "omatinta",
       "name": "Omatinta",
       "group": "linux",
@@ -374,9 +405,13 @@
       "type": "Omarchy · Plugins & contributions",
       "summary": "Learning Linux by building for the desktop I use, creating Omarchy plugins and contributing improvements upstream.",
       "details": [
-        "Omatinta generates theme-matched wallpapers, and Omarchy Plugin Explorer lets me design plugins in the browser before porting them to QML. I’m also developing theme-aware mpv controls for Omarchy, with the upstream pull request open for review."
+        "Loadglass shows which skills and MCP servers each AI coding agent loads, Omatinta generates theme-matched wallpapers, and Omarchy Plugin Explorer lets me design plugins in the browser before porting them to QML. I’m also developing theme-aware mpv controls for Omarchy, with the upstream pull request open for review."
       ],
       "links": [
+        {
+          "label": "Loadglass",
+          "url": "https://loadglass.miguelcorderocollar.com"
+        },
         {
           "label": "Omatinta",
           "url": "https://plugins.omarchy.org/plugin.html?id=mikelon797.omatinta"
