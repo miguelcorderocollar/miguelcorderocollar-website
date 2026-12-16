@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-28",
+  "updated": "2026-12-16",
   "quotes": [
     {
       "id": "dhh-believe-it-will-work",
@@ -390,6 +390,16 @@
       "author": "Philip K. Dick",
       "source": "How to Build a Universe That Doesn't Fall Apart Two Days Later (1978)",
       "sourceUrl": "https://philipdick.com/mirror/essays/How_to_Build_a_Universe.pdf",
+      "category": "truth",
+      "categoryLabel": "Truth"
+    },
+    {
+      "id": "cocteau-truth-majority-opinion",
+      "text": "Truth must not be confused with the opinion of the majority.",
+      "originalText": "No se debe confundir la verdad con la opinión de la mayoría.",
+      "author": "Jean Cocteau",
+      "source": "User-submitted",
+      "sourceUrl": "",
       "category": "truth",
       "categoryLabel": "Truth"
     }
