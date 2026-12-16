@@ -394,10 +394,9 @@
       "categoryLabel": "Truth"
     },
     {
-      "id": "cocteau-truth-majority-opinion",
-      "text": "Truth must not be confused with the opinion of the majority.",
-      "originalText": "No se debe confundir la verdad con la opinión de la mayoría.",
-      "author": "Jean Cocteau",
+      "id": "unknown-truth-majority-opinion",
+      "text": "Do not confuse truth with the opinion of the majority.",
+      "author": "Unknown author",
       "source": "User-submitted",
       "sourceUrl": "",
       "category": "truth",
