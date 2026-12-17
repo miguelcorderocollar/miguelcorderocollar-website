@@ -10,7 +10,6 @@
 .trend-card__actions a { color: inherit; text-decoration: underline; text-decoration-color: var(--mcc-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; padding: var(--mcc-space-1) 0; }
 .trend-card__actions a:hover { text-decoration-color: var(--mcc-accent); }
 .chart-frame { min-width: 0; }
-.chart-readout { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-label); color: var(--mcc-muted); min-height: 1.5em; }
 
 /* Chart: the whole series in ink, the years I cared in orange. */
 .trend-chart { touch-action: pan-y; }
@@ -23,6 +22,11 @@
 .chart-marker-label { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; fill: var(--mcc-ink); }
 .chart-crosshair { stroke: var(--mcc-ink); stroke-width: 1; }
 .chart-focus-point { fill: var(--mcc-paper); stroke: var(--mcc-ink); stroke-width: 2; }
+/* The hover tag: value and date beside the point, inverted like the kit's toast, with the orange edge that marks "this one". */
+.chart-tag { pointer-events: none; font-size: 11px; }
+.chart-tag-box { fill: var(--mcc-ink); }
+.chart-tag-value { fill: var(--mcc-paper); font-weight: 800; }
+.chart-tag-date { fill: var(--mcc-paper); letter-spacing: 0; }
 .chart-hit-area { fill: transparent; cursor: crosshair; }
 .chart-hit-area:focus-visible { outline: var(--mcc-focus); outline-offset: 2px; }
 
