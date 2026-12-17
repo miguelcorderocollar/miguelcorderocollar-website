@@ -112,6 +112,12 @@ function createChart(signal, points, readout) {
 
     const crosshair = svgElement('line', { class: 'chart-crosshair', y1: pad.top - 8, y2: height - pad.bottom, 'aria-hidden': 'true' });
     const focusPoint = svgElement('circle', { class: 'chart-focus-point', r: 4, 'aria-hidden': 'true' });
+    // The tag beside the point: the value first, then its date. It is drawn inverted, like the kit's toast.
+    const tag = svgElement('g', { class: 'chart-tag', 'aria-hidden': 'true' });
+    const tagBox = svgElement('rect', { class: 'chart-tag-box', height: 24 });
+    const tagValue = svgElement('text', { class: 'chart-tag-value', x: 8, y: 16 });
+    const tagDate = svgElement('text', { class: 'chart-tag-date', y: 16 });
+    tag.append(tagBox, tagValue, tagDate);
     const hitArea = svgElement('rect', {
       class: 'chart-hit-area', x: pad.left, y: pad.top - 8, width: width - pad.left - pad.right, height: height - pad.top - pad.bottom + 8,
       tabindex: 0, role: 'slider', 'aria-label': `Inspect ${signal.label} values over time`, 'aria-valuemin': 0, 'aria-valuemax': 100,
@@ -122,7 +128,18 @@ function createChart(signal, points, readout) {
       const point = points[hover];
       crosshair.setAttribute('x1', x(hover)); crosshair.setAttribute('x2', x(hover));
       focusPoint.setAttribute('cx', x(hover)); focusPoint.setAttribute('cy', y(point.value));
-      for (const element of [crosshair, focusPoint]) element.setAttribute('visibility', visible ? 'visible' : 'hidden');
+      // The type is monospaced at 11px, so the tag's width follows from its character count.
+      const value = String(point.value), date = point.label + (point.partial ? ' · partial' : '');
+      const tagWidth = Math.ceil(16 + (value.length + 1 + date.length) * 6.7);
+      tagValue.textContent = value; tagDate.textContent = date;
+      tagDate.setAttribute('x', 8 + (value.length + 1) * 6.7);
+      tagBox.setAttribute('width', tagWidth);
+      // It stands to the right of the point and above it, and changes side at the right and top edges.
+      const px = x(hover), py = y(point.value);
+      const tx = px + 10 + tagWidth > width - pad.right ? px - 10 - tagWidth : px + 10;
+      const ty = py - 34 < 0 ? py + 10 : py - 34;
+      tag.setAttribute('transform', `translate(${Math.round(tx)} ${Math.round(ty)})`);
+      for (const element of [crosshair, focusPoint, tag]) element.setAttribute('visibility', visible ? 'visible' : 'hidden');
       hitArea.setAttribute('aria-valuenow', point.value);
       hitArea.setAttribute('aria-valuetext', `${point.label}, ${point.value} out of 100`);
       if (visible) readout.textContent = `${point.label} · ${point.value}/100${point.partial ? ' · partial' : ''}`;
@@ -143,7 +160,7 @@ function createChart(signal, points, readout) {
       event.preventDefault();
       render(next);
     });
-    svg.append(crosshair, focusPoint, hitArea);
+    svg.append(crosshair, focusPoint, hitArea, tag);
     render(hover, showHover);
     const focused = frame.contains(document.activeElement);
     frame.replaceChildren(svg);
@@ -212,9 +229,8 @@ function createTrendCard(signal) {
   const chartFrame = document.createElement('div');
   chartFrame.className = 'chart-frame';
   const readout = document.createElement('p');
-  readout.className = 'chart-readout';
+  readout.className = 'chart-readout visually-hidden';
   readout.setAttribute('aria-live', 'polite');
-  readout.textContent = 'Hover the chart to inspect values.';
   chartFrame.append(createChart(signal, points, readout), readout);
 
   card.append(top, chartFrame);
