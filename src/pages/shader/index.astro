@@ -1,5 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageOpener from '../../components/PageOpener.astro';
+import '../../styles/shader.css';
 import StructuredData from '../../components/StructuredData.astro';
 const pageUrl = new URL('/shader/', Astro.site).href;
 const schema = {
@@ -8,43 +10,37 @@ const schema = {
   author: {'@id': new URL('/#miguel-cordero-collar', Astro.site).href},
 };
 ---
-<SiteLayout title="Image shader | Miguel Cordero Collar" description="A small image shader playground for Miguel Cordero Collar's website." bodyClass="" styles={["/reset.css", "/index.css", "/shader/styles.css"]} baseStyles={false} header={false} noindex>
+<SiteLayout page="shader" title="Image shader | Miguel Cordero Collar" description="A small image shader playground for Miguel Cordero Collar's website." noindex>
 <StructuredData slot="head" value={schema} />
 
-    <main class="shader-page">
-      <nav class="shader-nav" aria-label="Page navigation">
-        <a href="/">← Miguel Cordero Collar</a>
+    <PageOpener form="cylinder" kicker="Image treatment experiment" title="Image shader">
+      <p class="shader-lede">
+        Tune the monochrome dot treatment used by the site header and future
+        influences collection.
+      </p>
+      <p class="opener-links shader-intro__actions">
+        <button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="explain-button" commandfor="shader-dialog" command="show-modal">What is this?</button>
+        <a href="/docs/image-shader.md">Read the notes →</a>
         <span>experiment / 01</span>
-      </nav>
+      </p>
+    </PageOpener>
 
-      <header class="shader-intro">
-        <p class="eyebrow">Image treatment experiment</p>
-        <h1>Image shader</h1>
-        <p class="shader-lede">
-          Tune the monochrome dot treatment used by the site header and future
-          influences collection.
-        </p>
-        <div class="shader-intro__actions">
-          <button type="button" id="explain-button" commandfor="shader-dialog" command="show-modal">What is this?</button>
-          <a href="/docs/image-shader.md">Read the notes →</a>
-        </div>
-      </header>
-
+    <main id="main-content" class="shell shader-page">
       <section class="shader-workbench" aria-label="Image shader workbench">
         <aside class="shader-controls" aria-label="Shader controls">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Live controls</p>
+              <p class="mcc-text-label mcc-text-muted">Live controls</p>
               <h2>Recipe</h2>
             </div>
-            <button class="quiet-button" type="button" id="reset-button">Reset</button>
+            <button class="mcc-text-button" type="button" id="reset-button">Reset</button>
           </div>
 
-          <div class="preset-row" aria-label="Presets">
-            <button type="button" data-preset="header">Header</button>
-            <button type="button" data-preset="newsprint">Newsprint</button>
-            <button type="button" data-preset="soft">Soft grain</button>
-            <button type="button" data-preset="coarse">Coarse</button>
+          <div class="mcc-filters preset-row" role="group" aria-label="Presets">
+            <button type="button" class="mcc-filter" data-preset="header">Header</button>
+            <button type="button" class="mcc-filter" data-preset="newsprint">Newsprint</button>
+            <button type="button" class="mcc-filter" data-preset="soft">Soft grain</button>
+            <button type="button" class="mcc-filter" data-preset="coarse">Coarse</button>
           </div>
 
           <div class="control-list">
@@ -65,7 +61,7 @@ const schema = {
           <div class="palette">
             <label for="ink"><span>Ink</span><input id="ink" name="ink" type="color" /></label>
             <label for="paper"><span>Paper</span><input id="paper" name="paper" type="color" /></label>
-            <label class="check" for="invert"><input id="invert" name="invert" type="checkbox" /><span>Invert tones</span></label>
+            <label class="mcc-choice check" for="invert"><input class="mcc-checkbox" id="invert" name="invert" type="checkbox" /><span>Invert tones</span></label>
           </div>
 
           <label class="upload" for="upload-image">
@@ -77,13 +73,13 @@ const schema = {
           <div class="config-block">
             <div class="config-heading"><span>Current configuration</span><span id="copy-status" role="status" aria-live="polite"></span></div>
             <pre id="config-output"></pre>
-            <div class="config-actions"><button type="button" id="copy-settings">Copy settings</button><button type="button" id="copy-link">Copy link</button></div>
+            <div class="config-actions"><button type="button" class="mcc-button mcc-button--small" id="copy-settings">Copy settings</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" id="copy-link">Copy link</button></div>
           </div>
         </aside>
 
         <section class="shader-results" aria-label="Shader result">
-          <div class="section-heading results-heading">
-            <div><p class="eyebrow">Current style / header source</p><h2>Preview</h2></div>
+          <div class="section-heading results-heading results__heading">
+            <div><p class="mcc-text-label mcc-text-muted">Current style / header source</p><h2>Preview</h2></div>
             <p id="renderer-status"><span class="status-dot" aria-hidden="true"></span> GPU shader</p>
           </div>
 
@@ -93,8 +89,8 @@ const schema = {
               <canvas aria-label="Halftone rendering of the mountain landscape"></canvas>
             </div>
             <div class="card-meta">
-              <div><p class="eyebrow">Homepage header image</p><h3>Mountains</h3></div>
-              <div class="card-actions"><button type="button" data-action="source">View source</button><button type="button" data-action="copy">Copy image</button><button type="button" data-action="save">Download PNG</button><button type="button" data-action="save-webp">Download WebP</button></div>
+              <div><p class="mcc-text-label mcc-text-muted">Homepage header image</p><h3>Mountains</h3></div>
+              <div class="card-actions"><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="source">View source</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="copy">Copy image</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="save">Download PNG</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="save-webp">Download WebP</button></div>
             </div>
           </article>
 
@@ -106,13 +102,13 @@ const schema = {
     <template id="uploaded-card-template">
       <article class="shader-card uploaded-card">
         <div class="media-stage"><img alt="Uploaded source" /><canvas aria-label="Halftone rendering of the uploaded image"></canvas><span class="card-index">+</span></div>
-        <div class="card-meta"><div><p class="eyebrow">Local test image</p><h3>Upload</h3></div><div class="card-actions"><button type="button" data-action="source">View source</button><button type="button" data-action="copy">Copy image</button><button type="button" data-action="save">Download PNG</button><button type="button" data-action="save-webp">Download WebP</button><button type="button" data-action="remove">Remove</button></div></div>
+        <div class="card-meta"><div><p class="mcc-text-label mcc-text-muted">Local test image</p><h3>Upload</h3></div><div class="card-actions"><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="source">View source</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="copy">Copy image</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="save">Download PNG</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="save-webp">Download WebP</button><button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-action="remove">Remove</button></div></div>
       </article>
     </template>
 
-    <dialog id="shader-dialog" closedby="any" aria-labelledby="shader-dialog-title">
-      <div class="dialog-heading"><p class="eyebrow">A tiny technical note</p><button type="button" class="quiet-button" id="close-dialog" commandfor="shader-dialog" command="close">Close</button></div>
-      <h2 id="shader-dialog-title">What the shader is doing</h2>
+    <dialog id="shader-dialog" class="mcc-dialog site-dialog" closedby="any" aria-labelledby="shader-dialog-title">
+      <div class="dialog-heading"><p class="mcc-text-label mcc-text-muted">A tiny technical note</p><button type="button" class="mcc-text-button" id="close-dialog" commandfor="shader-dialog" command="close">Close</button></div>
+      <h2 id="shader-dialog-title" class="mcc-dialog-title">What the shader is doing</h2>
       <p>Each image is reduced to luminance, then sampled on a grid. Dark pixels become larger dots. Light pixels become smaller dots. A little deterministic noise nudges the dots and adds the imperfect texture.</p>
       <p>The WebGL version runs this work in a fragment shader. Browsers without WebGL use the same recipe in a Canvas 2D fallback, so the experiment stays useful while we tune the visual language.</p>
       <p class="dialog-formula"><code>image → luminance → tone steps → dot size → grain</code></p>

@@ -1,19 +1,21 @@
 ---
-import resetCss from '../../public/reset.css?raw';
-import personalStyleCss from '../../public/assets/personal-style/personal-style.css?raw';
-import motionCss from '../../public/assets/personal-style/motion.css?raw';
-import homepageCss from '../../public/homepage.css?raw';
+// The kit comes from the pinned miguel-personal-style package. fonts.css must follow it.
+import 'miguel-personal-style/css';
+import '../styles/fonts.css';
+import '../styles/site.css';
+import markUrl from 'miguel-personal-style/mark.svg?url';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { isBlogLive } from '../lib/blog';
 import { SOCIAL_IMAGE } from '../lib/seo';
 interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
+  page?: string;
   bodyClass?: string;
-  styles?: string[];
-  baseStyles?: boolean;
   header?: boolean;
+  footer?: boolean;
   noindex?: boolean;
   socialType?: string;
   socialImage?: string;
@@ -26,35 +28,15 @@ interface Props {
 const {
   title, description = 'Personal website of Miguel Cordero Collar.',
   canonicalPath = Astro.url.pathname,
-  bodyClass = 'mcc-style mcc-dark collection-page',
-  styles = [], baseStyles = true, header = true, noindex = false,
+  page = 'page', bodyClass, header = true, footer = true, noindex = false,
   socialType = 'website', socialImage = SOCIAL_IMAGE.path, twitterCard = 'summary_large_image',
   socialImageWidth = SOCIAL_IMAGE.width, socialImageHeight = SOCIAL_IMAGE.height, socialImageAlt = SOCIAL_IMAGE.alt, keywords,
 } = Astro.props;
 const blogLive = await isBlogLive();
 const canonical = new URL(canonicalPath, Astro.site);
-const defaultStyles = baseStyles ? ['/reset.css', '/assets/personal-style/personal-style.css', '/assets/personal-style/motion.css', '/homepage.css'] : [];
-const stylesheets = [...new Set([...defaultStyles, ...styles])].filter(href => !baseStyles || !['/collections.css', '/site.css'].includes(href));
-if (baseStyles) stylesheets.push('/collections.css', '/site.css');
-// The shared base styles are identical on every page and come first in the cascade, so they are
-// inlined: that removes four render-blocking requests (~4 KB compressed per page). Only a leading
-// run is inlined, so the order against the linked page, collection and site styles never changes.
-const INLINE_STYLES: Record<string, string> = {
-  '/reset.css': resetCss,
-  '/assets/personal-style/personal-style.css': personalStyleCss,
-  '/assets/personal-style/motion.css': motionCss,
-  '/homepage.css': homepageCss,
-};
-const inlineCount = stylesheets.findIndex(href => !(href in INLINE_STYLES));
-const inlined = stylesheets.slice(0, inlineCount === -1 ? stylesheets.length : inlineCount);
-const linked = stylesheets.slice(inlined.length);
-// Relative url()s (the font files) are rewritten to absolute paths, as the CSS no longer sits in its own folder.
-const inlineCss = inlined.map(href => INLINE_STYLES[href]
-  .replace(/url\((['"]?)(?![a-z]+:|\/|#)([^'")]+)\1\)/gi, (_: string, quote: string, ref: string) => `url(${quote}${new URL(ref, `https://site${href}`).pathname}${quote})`))
-  .join('\n');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="mcc-style">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,19 +63,20 @@ const inlineCss = inlined.map(href => INLINE_STYLES[href]
     <meta name="twitter:image" content={new URL(socialImage, Astro.site)} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/assets/personal-style/mark.svg" />
+    <link rel="icon" type="image/svg+xml" href={markUrl} />
     <link rel="apple-touch-icon" href="/images/icons/apple-icon-180x180.png" />
     <link rel="manifest" href="/images/icons/manifest.json" />
     <link rel="describedby" href="/llms.txt" />
     {blogLive && <link rel="alternate" type="application/rss+xml" title="Miguel Cordero Collar · Blog" href="/rss.xml" />}
-    {inlineCss && <style is:inline data-base-styles set:html={inlineCss} />}
-    {linked.map(href => <link rel="stylesheet" href={href} />)}
-    {header && <link rel="expect" href="#main-content" blocking="render" />}
-    <script is:inline>document.documentElement.classList.add("has-js");</script>
+    <!-- The paper follows the system setting until the reader chooses one. Applied before first paint. -->
+    <script is:inline>document.documentElement.classList.add("has-js");try{var p=localStorage.getItem("mcc-paper")}catch{}if(p==="white"||(p!=="black"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.classList.add("mcc-light");document.querySelector('meta[name="theme-color"]').content="#ffffff"}</script>
     <slot name="head" />
   </head>
-  <body class={bodyClass}>
+  <body data-page={page} class={bodyClass}>
     {header && <><a href="#main-content" class="skip-link">Skip to content</a><SiteHeader /></>}
     <slot />
+    {footer && <SiteFooter />}
+    <div id="site-toast" role="status" aria-live="polite"></div>
+    <script>import '../scripts/site.js';</script>
   </body>
 </html>

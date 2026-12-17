@@ -1,8 +1,6 @@
 /* Blog only. The notebook uses the site's type, thin rules and orange annotations,
    with a larger reading scale than the rest of the site (body ~18px, supporting text >= 14px). */
 
-.blog-page ::selection, .blog-article-page ::selection { background: var(--mcc-accent); color: #000; }
-.blog-article-page .site-header a[aria-current="true"] { color: var(--mcc-accent); text-decoration: underline; text-decoration-color: var(--mcc-accent); text-underline-offset: 7px; }
 
 .blog-eyebrow { font-size: .875rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--mcc-muted); }
 .blog-sample { display: inline-block; color: var(--mcc-accent); font-size: .875rem; font-weight: 600; }
@@ -12,15 +10,8 @@
 .blog-tags li::before { content: '#'; color: var(--mcc-accent); margin-right: 2px; }
 
 /* ---------- Index ---------- */
-.blog-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; align-items: end; padding: 56px 0 44px; }
-.blog-heading h1 { font-size: clamp(64px, 7.5vw, 96px); font-weight: 800; line-height: 1; letter-spacing: -.065em; margin-top: 16px; }
-.blog-heading-aside { display: grid; gap: 16px; padding-bottom: 6px; font-size: 1.0625rem; }
-.blog-page .blog-heading-aside p { margin: 0; line-height: 1.6; }
-.blog-heading-aside > p:first-child { max-width: 30ch; text-wrap: balance; }
-.blog-feed { font-size: .875rem; }
-.blog-feed span { color: var(--mcc-accent); margin-left: 4px; }
 
-.blog-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-block: 1px solid var(--mcc-ink); padding: 14px 0; }
+.blog-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--mcc-rule); padding: 14px 0; }
 .blog-page .blog-list-heading h2 { font-size: .875rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
 .blog-list-heading > span { font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
 .blog-list { padding: 0; margin: 0; list-style: none; }
@@ -42,8 +33,6 @@
 .blog-row:has(a:focus-visible) .blog-row-index { color: var(--mcc-accent); }
 
 .blog-empty { padding: 48px 0; font-size: 1rem; color: var(--mcc-muted); }
-.blog-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 32px 0 16px; font-size: .875rem; color: var(--mcc-muted); }
-.blog-page .blog-footer p { margin: 0; line-height: 1.6; }
 
 /* ---------- Article header ---------- */
 /* One centered reading column shared by the header, prose and footer. On wide screens the
@@ -51,13 +40,13 @@
 .blog-article-page { --article-gutter: minmax(168px, 1fr); }
 .article-heading, .article-grid, .article-footer { display: grid; grid-template-columns: var(--article-gutter) minmax(0, 720px) var(--article-gutter); column-gap: 40px; }
 .article-heading > *, .article-footer > *, .article-prose { grid-column: 2; }
-.article-heading { padding: 40px 0 40px; border-bottom: 1px solid var(--mcc-ink); }
+.article-heading { padding: 64px 0 48px; border-bottom: 1px solid var(--mcc-ink); }
 .article-topline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; margin-bottom: 28px; font-size: .875rem; }
 .blog-article-page .article-back { display: block; }
 .article-back a { text-decoration-color: var(--mcc-rule); }
 .article-back a:hover { text-decoration-color: var(--mcc-accent); }
 .article-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
-.article-heading h1 { font-size: clamp(36px, 4.6vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: -.05em; max-width: 22ch; text-wrap: balance; }
+.article-heading h1 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; max-width: 22ch; text-wrap: balance; }
 .blog-article-page .article-deck { max-width: 60ch; margin-top: 20px; font-size: 1.125rem; line-height: 1.65; color: var(--mcc-muted); text-wrap: pretty; }
 
 /* ---------- Article layout and contents ---------- */
@@ -75,9 +64,6 @@
 .article-toc li a[aria-current="location"] { color: var(--mcc-ink); font-weight: 600; border-left-color: var(--mcc-accent); }
 .article-toc li a:focus-visible { outline-offset: 2px; }
 .article-markdown { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 28px; border-top: 1px solid var(--mcc-rule); padding-top: 18px; }
-.article-copy-md { min-height: 40px; padding: 8px 14px; border: 1px solid var(--mcc-ink); background: transparent; color: var(--mcc-ink); font: inherit; font-size: .875rem; cursor: pointer; }
-.article-copy-md:hover { background: var(--mcc-ink); color: var(--mcc-paper); }
-.article-copy-md:disabled { cursor: wait; color: var(--mcc-muted); }
 html:not(.has-js) .article-copy-md { display: none; }
 .article-copy-status { color: var(--mcc-accent); font-size: .875rem; }
 .article-markdown a span { color: var(--mcc-accent); }
@@ -193,18 +179,13 @@ html:not(.has-js) .article-copy-md { display: none; }
 }
 
 @media (max-width: 900px) {
-  .blog-heading { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); }
   .blog-row { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
 }
 
 @media (max-width: 640px) {
-  .blog-heading { grid-template-columns: 1fr; gap: 24px; padding: 36px 0 32px; }
-  .blog-heading h1 { font-size: 68px; }
-  .blog-heading-aside { padding: 0; font-size: 1rem; }
   .blog-row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 28px 0 32px; }
   .blog-row-index { padding-top: .35em; }
   .blog-page .blog-row-copy h2 { font-size: 23px; }
-  .blog-footer { flex-direction: column; gap: 12px; margin-top: 28px; }
 
   .article-heading { padding: 28px 0 28px; }
   .article-topline { gap: 8px 24px; margin-bottom: 20px; }
@@ -224,7 +205,6 @@ html:not(.has-js) .article-copy-md { display: none; }
 }
 
 @media (max-width: 380px) {
-  .blog-heading h1 { font-size: 60px; }
   .blog-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .blog-row-index { padding-top: 0; }
 }
@@ -234,3 +214,9 @@ html:not(.has-js) .article-copy-md { display: none; }
   .article-grid { display: block; }
   .article-prose { max-width: none; }
 }
+
+/* ---------- Base text the notebook relies on ---------- */
+.blog-page h2, .blog-article-page h2, .blog-article-page h3 { font-weight: 800; }
+.article-prose ul { list-style: square; }
+.article-prose details > summary { cursor: pointer; font-weight: 600; }
+.blog-row-copy h2 a, .article-pager a { color: inherit; }

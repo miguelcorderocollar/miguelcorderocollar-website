@@ -3,9 +3,10 @@
 ## Personal design system
 
 - Use [Miguel Personal Style](https://github.com/miguelcorderocollar/miguel-personal-style) for this site's visual identity, components, and interaction patterns.
-- Find the maintained local checkout first, currently `/home/mikelon797/dev/skills/miguel-personal-style`, and read `skills/miguel-personal-style/SKILL.md` and its relevant references before UI work. Locate the checkout again if that path moves.
+- Find the maintained local checkout first, currently `/home/mikelon797/dev/miguel-personal-style`, and read `skills/miguel-personal-style/SKILL.md` and its relevant references before UI work. Locate the checkout again if that path moves.
 - Prefer that maintained source over a potentially stale installed copy. If no local checkout is available, consult the source repository or install its skill using the README instructions. Do not install another copy just for this site when the maintained checkout is available.
-- Reuse its tokens, typography, collection controls, and motion guidance. Keep any copied site assets in sync deliberately; reading updated guidance does not update vendored assets automatically.
+- The site consumes the kit as the pinned npm dependency `miguel-personal-style` (a Git tag in `package.json`). Import `miguel-personal-style/css` and `miguel-personal-style/element`; do not copy kit files into `public/`. To take a newer kit, change the tag and review every page.
+- Reuse its tokens, typography, components, dot forms and motion guidance. Site CSS in `src/styles/` only lays pages out. Something the kit lacks is a kit gap: open an issue in the design-system repo instead of forking it here.
 
 ## Content-only updates
 
@@ -28,7 +29,7 @@
 
 ## Astro sources
 
-- All page source is in `src/pages/`, with shared layouts/components in `src/`. Static styles, existing browser scripts, approved assets and downloads are in `public/`. `dist/` is generated and ignored. Keep private inputs outside `public/`.
+- All page source is in `src/pages/`, with shared layouts/components in `src/`. Page styles are in `src/styles/` and browser scripts in `src/scripts/`, both bundled by Astro. Fonts, approved assets, downloads and the shader tool's scripts are in `public/`. `dist/` is generated and ignored. Keep private inputs outside `public/`.
 - Collection JSON and recipes stay in their root source directories. Astro reads them during builds. Blog articles belong in `src/content/blog/`, with stable explicit slugs. Use the shared published-post selector for every article output.
 - Run `npm ci` for dependencies, `npm run check` for source/content checks, and `npm test` for build regression checks. Review material UI changes in the browser.
 
@@ -67,6 +68,7 @@ When changing homepage profile facts in `src/pages/index.astro`, also update the
 ### People portraits
 
 - Build People portraits with `python3 scripts/build_people_portraits.py` after adding or changing a portrait recipe.
+- The People page draws each portrait live in dots from `public/images/people/dots/<id>.webp`, a 320px greyscale photograph the same script writes (`--dots-only` rebuilds just these). These skip the shader on purpose. The baked halftones below are the no-JavaScript fallback.
 - Normalize every crop to a 640×640px square before running the shader so all portraits use the same dot size.
-- The script writes each portrait as AVIF (quality 60, the version pages use) and a WebP at quality 75 (the fallback), both encoded from one lossless shader render. Never resample a finished halftone, since that creates moiré. Keep source photos and temporary crops in the ignored `images/people/source/` and `images/people/cropped/` directories. Only the `.avif` and `.webp` files in `public/images/people/processed/` belong in Git and on the published site.
+- The script writes each portrait as AVIF (quality 60, the version pages use) and a WebP at quality 75 (the fallback), both encoded from one lossless shader render. Never resample a finished halftone, since that creates moiré. Keep source photos and temporary crops in the ignored `images/people/source/` and `images/people/cropped/` directories. Only the `.avif` and `.webp` files in `public/images/people/processed/` and the `.webp` files in `public/images/people/dots/` belong in Git and on the published site.
 - For image pipeline changes, inspect generated dimensions and file sizes, run `git diff --check`, and visually inspect a representative output. Browser verification is not required unless the implementation changes the UI.

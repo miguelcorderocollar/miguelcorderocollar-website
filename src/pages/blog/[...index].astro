@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageOpener from '../../components/PageOpener.astro';
 import StructuredData from '../../components/StructuredData.astro';
 import { formatBlogDate, getPublishedPosts } from '../../lib/blog';
 import { BLOG_DESCRIPTION, blogSchema } from '../../lib/seo';
@@ -11,16 +12,13 @@ export async function getStaticPaths() {
 const posts = await getPublishedPosts();
 const count = `${String(posts.length).padStart(2, '0')} ${posts.length === 1 ? 'article' : 'articles'}`;
 ---
-<SiteLayout title="Blog | Miguel Cordero Collar" description={BLOG_DESCRIPTION} canonicalPath="/blog/" bodyClass="mcc-style mcc-dark collection-page blog-page">
+<SiteLayout title="Blog | Miguel Cordero Collar" description={BLOG_DESCRIPTION} canonicalPath="/blog/" page="blog" bodyClass="blog-page">
   <Fragment slot="head"><StructuredData value={blogSchema(posts)} /></Fragment>
-  <main id="main-content">
-    <header class="blog-heading">
-      <div><p class="blog-eyebrow">The notebook</p><h1 class="mcc-title">Notes<span class="title-period">.</span></h1></div>
-      <div class="blog-heading-aside">
-        <p>On software, tools, and things worth understanding.</p>
-        <p class="blog-heading-links"><a class="blog-feed" href="/rss.xml">Follow via RSS <span aria-hidden="true">↗</span></a></p>
-      </div>
-    </header>
+  <PageOpener form="sphere" kicker="The notebook" title="Notes" period>
+    <p>On software, tools, and things worth understanding.</p>
+    <p class="opener-links"><a class="blog-feed" href="/rss.xml">Follow via RSS <span aria-hidden="true">↗</span></a></p>
+  </PageOpener>
+  <main id="main-content" class="shell">
     <div class="blog-list-heading"><h2>All writing</h2><span>{count}</span></div>
     {posts.length ? <ol class="blog-list">{posts.map((post, index) => {
       const sample = post.data.tags.includes('sample');
@@ -39,6 +37,6 @@ const count = `${String(posts.length).padStart(2, '0')} ${posts.length === 1 ? '
         </div>
       </article></li>;
     })}</ol> : <p class="blog-empty">The notebook is open. The first article is still taking shape.</p>}
-    <footer class="blog-footer"><p>Every article is also published as its Markdown source.</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+    <footer class="page-end"><p>Every article is also published as its Markdown source.</p><a href="/">← Back to the CV</a></footer>
   </main>
 </SiteLayout>

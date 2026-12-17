@@ -4,96 +4,62 @@ import Projects from '../components/Projects.astro';
 import StructuredData from '../components/StructuredData.astro';
 import schemas from '../data/profile-schema.json';
 import { isBlogLive } from '../lib/blog';
+import '../styles/home.css';
 const blogLive = await isBlogLive();
+// One form per section of the site (see the kit's style guide).
+const collections = [
+  {href: '/trends/', form: 'cone', name: 'Trends', text: 'Ideas I’m following, and when I first noticed them.'},
+  {href: '/people/', form: 'ring', name: 'People', text: 'Public figures who have shaped how I think and work.'},
+  {href: '/quotes/', form: 'diamond', name: 'Quotes', text: 'Lines I return to, browsed or left to chance.'},
+  ...(blogLive ? [{href: '/blog/', form: 'sphere', name: 'Blog', text: 'Notes on things I build, try, and learn.'}] : []),
+];
 ---
-<SiteLayout title="Miguel Cordero Collar - IT Innovation Project Manager | Red Bull" description="IT Innovation Project Manager at Red Bull building AI agents, applications and internal tools, and leading pilots for coding and business workflows. MSc from TU Munich. Based in Salzburg, Austria." keywords="IT Innovation Project Manager, IT Project Manager, Agentic AI, AI, Innovation, Red Bull, Salzburg, TU Munich, Software Development, Miguel Cordero Collar" bodyClass="mcc-style mcc-dark" styles={["/reset.css", "/assets/personal-style/personal-style.css", "/assets/personal-style/motion.css", "/homepage.css", "/projects/projects.css"]}>
+<SiteLayout page="home" title="Miguel Cordero Collar - IT Innovation Project Manager | Red Bull" description="IT Innovation Project Manager at Red Bull building AI agents, applications and internal tools, and leading pilots for coding and business workflows. MSc from TU Munich. Based in Salzburg, Austria." keywords="IT Innovation Project Manager, IT Project Manager, Agentic AI, AI, Innovation, Red Bull, Salzburg, TU Munich, Software Development, Miguel Cordero Collar">
 <Fragment slot="head">{schemas.map(schema => <StructuredData value={schema} />)}<link rel="alternate" type="text/markdown" href="https://miguelcorderocollar.com/index.md" /></Fragment>
 
-    <!-- Reading Progress Bar -->
-    <div class="reading-progress" aria-hidden="true"></div>
-
-    <!-- Skip to Content Link -->
-
-
-
-    <section class="intro-hero" aria-labelledby="page-title">
-      <div>
-        <h1 id="page-title" class="mcc-title">Miguel<br>Cordero Collar<span class="title-period">.</span></h1>
-      </div>
-      <div class="hero-aside">
-        <p class="hero-role">IT Innovation<br>Project Manager<br><span class="muted">@ Red Bull</span></p>
-        <dl class="location"><div><dt>From</dt><dd>Asturias, ES</dd></div><div><dt>Based in</dt><dd>Salzburg, AT</dd></div></dl>
-      </div>
+    <section class="home-hero shell" aria-labelledby="page-title" data-reveal-group>
+      <h1 id="page-title">Miguel Cordero Collar<span class="mcc-accent">.</span></h1>
+      <p class="home-role">IT Innovation Project Manager<br><span class="mcc-text-muted">@ Red Bull</span></p>
+      <dl class="home-location"><div><dt>From</dt><dd>Asturias, ES</dd></div><div><dt>Based in</dt><dd>Salzburg, AT</dd></div></dl>
     </section>
-    <figure class="hero-image">
-      <picture>
-        <source srcset="/images/bg/mountains-after-hours.avif" type="image/avif" />
-        <img src="/images/bg/mountains-after-hours.webp" alt="Mountain landscape, half photography and half halftone, with small orange corner marks" width="1500" height="500" />
-      </picture>
+    <figure class="home-mountain">
+      <mcc-dots kind="photo" src="/images/bg/mountains-dots.webp" label="Mountain landscape, drawn in dots"></mcc-dots>
+      <noscript><picture><source srcset="/images/bg/mountains-after-hours.avif" type="image/avif" /><img src="/images/bg/mountains-after-hours.webp" alt="Mountain landscape, half photography and half halftone, with small orange corner marks" width="1500" height="500" /></picture></noscript>
     </figure>
-    <section class="homepage-collections" aria-labelledby="homepage-collections-title">
-      <div class="homepage-collections-heading">
-        <h2 id="homepage-collections-title">Beyond work</h2>
-      </div>
-      <nav class={`homepage-collection-links${blogLive ? ' homepage-collection-links--with-blog' : ''}`} aria-label="Personal collections">
-        <a class="homepage-collection-link" data-astro-prefetch href="/trends/">
-          <span class="homepage-collection-index" aria-hidden="true">01</span>
-          <span class="homepage-collection-copy">
-            <strong>Trends</strong>
-            <span>Ideas I’m following, and when I first noticed them.</span>
-          </span>
-          <span class="homepage-collection-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="homepage-collection-link" data-astro-prefetch href="/people/">
-          <span class="homepage-collection-index" aria-hidden="true">02</span>
-          <span class="homepage-collection-copy">
-            <strong>People</strong>
-            <span>Public figures who have shaped how I think and work.</span>
-          </span>
-          <span class="homepage-collection-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="homepage-collection-link" data-astro-prefetch href="/quotes/">
-          <span class="homepage-collection-index" aria-hidden="true">03</span>
-          <span class="homepage-collection-copy">
-            <strong>Quotes</strong>
-            <span>Lines I return to, browsed or left to chance.</span>
-          </span>
-          <span class="homepage-collection-arrow" aria-hidden="true">↗</span>
-        </a>
-      {blogLive && <a class="homepage-collection-link" data-astro-prefetch href="/blog/"><span class="homepage-collection-index" aria-hidden="true">04</span><span class="homepage-collection-copy"><strong>Blog</strong><span>Notes on things I build, try, and learn.</span></span><span class="homepage-collection-arrow" aria-hidden="true">↗</span></a>}</nav>
-    </section>
-    <div class="profile-layout">
-    <nav id="TOC" aria-label="Sections">
-      <ul class="incremental">
-        <li><a href="#introduction" id="toc-introduction">Introduction</a></li>
-        <li><a href="#experience" id="toc-experience">Experience</a></li>
-        <li><a href="#education" id="toc-education">Education</a></li>
-        <li><a href="#projects" id="toc-projects">Projects</a></li>
-        <li><a href="#skills" id="toc-skills">Skills</a></li>
-        <li><a href="#interests" id="toc-interests">Interests</a></li>
-        <li><a href="#curriculum" id="toc-curriculum">Curriculum</a></li>
-        <li>
-          <a href="#contact" id="toc-contact">Contact</a>
-        </li>
-      </ul>
+
+    <nav class={`home-collections shell${blogLive ? " home-collections--with-blog" : ""}`} aria-labelledby="homepage-collections-title">
+      <h2 id="homepage-collections-title" class="mcc-text-label mcc-text-muted">Beyond work</h2>
+      {collections.map(item => <a class="collection-link" data-astro-prefetch href={item.href}>
+        <mcc-dots kind={item.form} cell="3"></mcc-dots>
+        <strong>{item.name}</strong>
+        <span class="collection-text">{item.text}</span>
+      </a>)}
     </nav>
-    <main id="main-content">
-    <h2 id="introduction">Introduction</h2>
-    <p>
+
+    <div class="profile shell">
+      <nav id="TOC" class="profile-toc" aria-label="Sections">
+        <span class="toc-marker" aria-hidden="true"></span>
+        <ul>
+          <li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+          <li><a href="#experience" id="toc-experience">Experience</a></li>
+          <li><a href="#education" id="toc-education">Education</a></li>
+          <li><a href="#projects" id="toc-projects">Projects</a></li>
+          <li><a href="#skills" id="toc-skills">Skills</a></li>
+          <li><a href="#interests" id="toc-interests">Interests</a></li>
+          <li><a href="#curriculum" id="toc-curriculum">Curriculum</a></li>
+          <li><a href="#contact" id="toc-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <main id="main-content">
+      <section class="cv-section" id="introduction" aria-labelledby="introduction-title">
+        <div class="section-head"><h2 id="introduction-title">Introduction</h2><span>01 / 08</span></div>
+    <p class="cv-intro">
       Hey, I’m Miguel, an IT Innovation Project Manager at Red Bull. I build AI agents, applications and internal tools, and develop and lead proofs of concept and pilots for coding and business workflows. I combine hands-on development with a background in product management, enterprise software and user adoption.
     </p>
-    <h2 id="experience">Experience</h2>
-    <details>
-      <summary>
-        <span class="grid title-container">
-          <span style="flex-grow: 1"
-            >IT Innovation Project Manager - Red Bull</span
-          >
-          <span class="date" style="max-width: fit-content; margin: 0px 10px"
-            >Jan 2026 - Present</span
-          ></span
-        >
-      </summary>
+      </section>
+      <section class="cv-section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head"><h2 id="experience-title">Experience</h2><span>02 / 08</span></div>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Red Bull</span><span class="cv-item-title">IT Innovation Project Manager</span><span class="cv-item-date">Jan 2026 - Present</span></summary><div class="cv-item-body">
       <p>Location: Salzburg, AT</p>
       <p>
         I develop and lead AI proofs of concept and pilots across Red Bull,
@@ -107,18 +73,8 @@ const blogLive = await isBlogLive();
         <li>Advising internal teams on emerging technology opportunities and their use in business workflows</li>
         <li>Researching emerging technologies and assessing potential business use cases</li>
       </ul>
-    </details>
-    <details>
-      <summary>
-        <span class="grid title-container">
-          <span style="flex-grow: 1"
-            >IT Project/Product Manager - Red Bull</span
-          >
-          <span class="date" style="max-width: fit-content; margin: 0px 10px"
-            >2021 - Dec 2025</span
-          ></span
-        >
-      </summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Red Bull</span><span class="cv-item-title">IT Project/Product Manager</span><span class="cv-item-date">2021 - Dec 2025</span></summary><div class="cv-item-body">
       <p>Location: Salzburg, AT</p>
       <p>
         From 2021 to 2025, I focused on product management, developing and
@@ -134,16 +90,8 @@ const blogLive = await isBlogLive();
         <li>Coordinated cross-functional teams through development, quality assurance and delivery, with technical support responsibilities</li>
         <li>Acted as the department’s AI expert alongside product and SaaS responsibilities</li>
       </ul>
-    </details>
-    <details>
-      <summary>
-        <span class="grid title-container">
-          <span style="flex-grow: 1">Web Developer Intern - Enmacc</span>
-          <span class="date" style="max-width: fit-content; margin: 0px 10px"
-            >2020 - 2021</span
-          ></span
-        >
-      </summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Enmacc</span><span class="cv-item-title">Web Developer Intern</span><span class="cv-item-date">2020 - 2021</span></summary><div class="cv-item-body">
       <p>Location: Munich, DE</p>
       <p class="list-header">Role:</p>
       <ul>
@@ -157,16 +105,8 @@ const blogLive = await isBlogLive();
         <li>Website and Promotional Material Design</li>
         <li>Marketing Automation Set Up</li>
       </ul>
-    </details>
-    <details>
-      <summary>
-        <span class="grid title-container">
-          <span style="flex-grow: 1">Business Analyst Intern - Orbem</span>
-          <span class="date" style="max-width: fit-content; margin: 0px 10px"
-            >2020</span
-          ></span
-        >
-      </summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Orbem</span><span class="cv-item-title">Business Analyst Intern</span><span class="cv-item-date">2020</span></summary><div class="cv-item-body">
       <p>Location: Munich, DE</p>
       <ul>
         <li>
@@ -177,16 +117,8 @@ const blogLive = await isBlogLive();
           acquisition
         </li>
       </ul>
-    </details>
-    <details>
-      <summary>
-        <span class="grid title-container">
-          <span style="flex-grow: 1">Software Developer Intern - Avanade</span>
-          <span class="date" style="max-width: fit-content; margin: 0px 10px"
-            >2019</span
-          ></span
-        >
-      </summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Avanade</span><span class="cv-item-title">Software Developer Intern</span><span class="cv-item-date">2019</span></summary><div class="cv-item-body">
       <p>Location: Madrid, ES</p>
       <ul>
         <li>
@@ -199,9 +131,8 @@ const blogLive = await isBlogLive();
           Bootstrap, etc...
         </li>
       </ul>
-    </details>
-    <details>
-      <summary>Other...</summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org"></span><span class="cv-item-title">Other...</span></summary><div class="cv-item-body">
       <ul>
         <li>2018 | Coding & Graphic Design Teacher</li>
         <li>2017 | Digital Marketing Intern - Alqua Digital</li>
@@ -210,10 +141,11 @@ const blogLive = await isBlogLive();
           2013 | Administrative Assistant and Activities Organiser in London
         </li>
       </ul>
-    </details>
-    <h2 id="education">Education</h2>
-    <details>
-      <summary>MSc in Management - Technical University Munich</summary>
+    </div></details>
+      </section>
+      <section class="cv-section cv-section--education" id="education" aria-labelledby="education-title">
+        <div class="section-head"><h2 id="education-title">Education</h2><span>03 / 08</span></div>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Technical University Munich</span><span class="cv-item-title">MSc in Management</span></summary><div class="cv-item-body">
       <p class="list-header">Universities</p>
       <ul>
         <li>Heriot-Watt University (Edinburgh)</li>
@@ -227,125 +159,103 @@ const blogLive = await isBlogLive();
         economic impact, and implications."
       </p>
       <p>Overall master’s grade: 97/100 - Top 1%</p>
-    </details>
-    <details>
-      <summary>
-        BSc in Industrial Engineering - Polytechnic University of Madrid
-      </summary>
+    </div></details>
+    <details class="mcc-disclosure cv-item"><summary><span class="cv-item-org">Polytechnic University of Madrid</span><span class="cv-item-title">BSc in Industrial Engineering</span></summary><div class="cv-item-body">
       <p>University: Polytechnic University of Madrid</p>
       <p>Specialization: Management</p>
       <p>
         Thesis: "Development of Angular App for San Carlos Clinical Hospital."
       </p>
-    </details>
-    <h2 id="projects">Projects</h2>
+    </div></details>
+      </section>
+      <section class="cv-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head"><h2 id="projects-title">Some of my projects</h2><span>04 / 08</span></div>
     <Projects featured />
-    <h2 id="skills">Skills</h2>
-    <details>
-      <summary>AI agents &amp; applications</summary>
-      <ul>
+      </section>
+      <section class="cv-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head"><h2 id="skills-title">Skills</h2><span>05 / 08</span></div>
+      <div class="mcc-panel-grid cv-panels cv-panels--skills">
+    <section class="mcc-panel"><h3>AI agents &amp; applications</h3><ul>
         <li>Custom agents, skills &amp; plugins</li>
         <li>MCP development &amp; tool integration</li>
         <li>AI features embedded in applications</li>
         <li>Enterprise agents in the Microsoft ecosystem</li>
         <li>Agent testing &amp; output validation</li>
-      </ul>
-    </details>
-    <details>
-      <summary>AI adoption, research &amp; enablement</summary>
-      <ul>
+      </ul></section>
+    <section class="mcc-panel"><h3>AI adoption, research &amp; enablement</h3><ul>
         <li>AI market trends &amp; technology research</li>
         <li>Use case assessment &amp; prototyping</li>
         <li>AI adoption consulting &amp; workflow automation</li>
         <li>Internal training &amp; knowledge sharing</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Software engineering, cloud &amp; integrations</summary>
-      <ul>
+      </ul></section>
+    <section class="mcc-panel"><h3>Software engineering, cloud &amp; integrations</h3><ul>
         <li>Full-stack applications &amp; internal tools</li>
         <li>API integration &amp; custom development</li>
         <li>Cloud &amp; serverless deployment, including Azure</li>
         <li>Enterprise SaaS configuration &amp; integration</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Product thinking &amp; experience design</summary>
-      <ul>
+      </ul></section>
+    <section class="mcc-panel"><h3>Product thinking &amp; experience design</h3><ul>
         <li>Business &amp; user requirements</li>
         <li>Feature definition, prioritization &amp; scope</li>
         <li>Interface design, workflows &amp; usability</li>
         <li>Prototyping, user feedback &amp; adoption</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Project delivery &amp; collaboration</summary>
-      <ul>
+      </ul></section>
+    <section class="mcc-panel"><h3>Project delivery &amp; collaboration</h3><ul>
         <li>Project ownership, planning &amp; risk management</li>
         <li>Production application &amp; service delivery</li>
         <li>Cross-functional collaboration &amp; stakeholder alignment</li>
         <li>Technical communication &amp; documentation</li>
-      </ul>
-    </details>
-
-    <h2 id="interests">Interests</h2>
-    <details>
-      <summary>Technology</summary>
-      <ul>
-        <li>Techno-Optimism ⏩</li>
+      </ul></section>
+      </div>
+      </section>
+      <section class="cv-section" id="interests" aria-labelledby="interests-title">
+        <div class="section-head"><h2 id="interests-title">Interests</h2><span>06 / 08</span></div>
+      <div class="mcc-panel-grid cv-panels cv-panels--interests">
+    <section class="mcc-panel"><h3>Technology</h3><ul>
+        <li>Techno-Optimism</li>
         <li>Artificial Intelligence</li>
         <li>Software Development</li>
         <li>Open source &amp; building in public</li>
         <li>Electric Vehicles (EVs)</li>
         <li>UI/UX Design</li>
         <li>Tech Industry in general, especially startups</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Knowledge</summary>
-      <ul>
-        <li>Investing</li>
+      </ul></section>
+    <section class="mcc-panel"><h3>Knowledge</h3><ul>
+        <li>Philosophy</li>
         <li>Economics</li>
+        <li>Investing</li>
         <li>Gardening</li>
         <li>Cooking and Food Science</li>
-        <li>Philosophy</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Sports</summary>
-      <ul>
-        <li>🏂 Snowboarding</li>
-        <li>⛰️ Hiking</li>
-        <li>🏋️‍♂️ Gym</li>
-        <li>🕸️ In the past: tennis, basketball</li>
-      </ul>
-    </details>
-    <h2 id="curriculum">Curriculum</h2>
-    <nav class="curriculum-actions" aria-label="Curriculum actions">
-      <button type="button" id="copy-markdown-button" data-markdown-source="/documents/Miguel-Cordero-CV.md">
+      </ul></section>
+    <section class="mcc-panel"><h3>Sports</h3><ul>
+        <li>Snowboarding</li>
+        <li>Hiking</li>
+        <li>Gym</li>
+        <li>In the past: tennis, basketball</li>
+      </ul></section>
+      </div>
+      </section>
+      <section class="cv-section" id="curriculum" aria-labelledby="curriculum-title">
+        <div class="section-head"><h2 id="curriculum-title">Curriculum</h2><span>07 / 08</span></div>
+    <nav class="cv-actions" aria-label="Curriculum actions">
+      <button class="mcc-button" type="button" id="copy-markdown-button" data-markdown-source="/documents/Miguel-Cordero-CV.md">
         Copy .md
       </button>
-      <a class="action-link" href="/documents/Miguel-Cordero-CV.pdf" target="_blank" rel="noopener">Open CV <span aria-hidden="true">↗</span></a>
+      <a class="mcc-button mcc-button--outline" href="/documents/Miguel-Cordero-CV.pdf" target="_blank" rel="noopener">Open CV <span aria-hidden="true">↗</span></a>
     </nav>
-    <p id="copy-markdown-status" class="copy-status" aria-live="polite"></p>
-    <h2 id="contact">Contact</h2>
-    <nav>
-      <a class="action-link" href="mailto:miguelcorderocollar@gmail.com">Email ↗</a>
-      <a class="action-link" href="https://www.linkedin.com/in/mcorderocollar/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="action-link" href="https://github.com/miguelcorderocollar" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="action-link" href="https://www.youtube.com/@MiguelCorderoDEV" target="_blank" rel="noopener">YouTube ↗</a>
+      </section>
+      <section class="cv-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-head"><h2 id="contact-title">Contact</h2><span>08 / 08</span></div>
+    <nav class="cv-actions" aria-label="Contact">
+      <a class="mcc-button mcc-button--outline" href="mailto:miguelcorderocollar@gmail.com">Email ↗</a>
+      <a class="mcc-button mcc-button--outline" href="https://www.linkedin.com/in/mcorderocollar/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="mcc-button mcc-button--outline" href="https://github.com/miguelcorderocollar" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="mcc-button mcc-button--outline" href="https://www.youtube.com/@MiguelCorderoDEV" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
-    <div class="footer-info">
-      <p class="last-updated">Last updated: October 2026</p>
+    <p class="cv-updated">Last updated: October 2026</p>
+      </section>
+      </main>
     </div>
-    </main>
-    </div>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" aria-label="Back to top">
-      ↑
-    </button>
-
-    <script is:inline type="module" src="/homepage.js"></script>
-
+    <script>import '../scripts/home.js';</script>
 </SiteLayout>

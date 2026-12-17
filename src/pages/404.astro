@@ -1,15 +1,36 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import '../styles/not-found.css';
 ---
-<SiteLayout title="Page not found | Miguel Cordero Collar" description="Personal website of Miguel Cordero Collar." bodyClass="mcc-style mcc-dark" styles={["/assets/personal-style/personal-style.css", "/404.css"]} baseStyles={false} header={false} noindex>
-<Fragment slot="head" set:html={""} />
-
-    <main class="not-found" aria-labelledby="page-title">
-      <p class="not-found__code" aria-hidden="true"><span class="not-found__digit">4</span><span class="not-found__zero">0</span><span class="not-found__digit">4</span></p>
-      <p class="not-found__eyebrow">ROUTE NOT FOUND <span aria-hidden="true">/</span> 404</p>
-      <h1 class="mcc-title" id="page-title">This route returned null.</h1>
-      <p class="not-found__message">The page you’re looking for isn’t here. Let’s get you back to the homepage.</p>
-      <a class="not-found__home" href="/">Back to homepage <span aria-hidden="true">→</span></a>
+<SiteLayout page="not-found" title="Page not found | Miguel Cordero Collar" description="Personal website of Miguel Cordero Collar." footer={false} noindex>
+    <main id="main-content" class="not-found shell" aria-labelledby="page-title">
+      <canvas class="not-found__code" id="not-found-number" role="img" aria-label="404, drawn in dots"></canvas>
+      <p class="mcc-kicker not-found__eyebrow">ROUTE NOT FOUND <span aria-hidden="true">/</span> 404</p>
+      <h1 class="mcc-text-h1" id="page-title">This route returned null.</h1>
+      <p class="mcc-text-lead mcc-text-muted not-found__message">The page you’re looking for isn’t here. Let’s get you back to the homepage.</p>
+      <a class="mcc-button not-found__home" href="/">Back to homepage <span aria-hidden="true">→</span></a>
     </main>
-
+    <mcc-dots class="not-found__ground" kind="ground"></mcc-dots>
+    <script>
+      // As in the kit's not-found example: the number is set in the page's typeface off screen, then drawn like any picture.
+      import { picture } from 'miguel-personal-style/dots';
+      const canvas = document.getElementById('not-found-number') as HTMLCanvasElement;
+      let handle: { stop(): void } | null = null;
+      function draw() {
+        const light = document.documentElement.classList.contains('mcc-light');
+        const source = document.createElement('canvas'), g = source.getContext('2d')!;
+        source.width = canvas.clientWidth * 2; source.height = canvas.clientHeight * 2;
+        g.fillStyle = light ? '#fff' : '#000'; g.fillRect(0, 0, source.width, source.height);
+        g.fillStyle = light ? '#000' : '#fff'; g.textBaseline = 'middle';
+        let size = source.height * 1.05; g.font = `800 ${size}px "JetBrains Mono"`;
+        size *= Math.min(1, source.width * 0.98 / g.measureText('404').width); g.font = `800 ${size}px "JetBrains Mono"`;
+        g.fillText('404', 0, source.height * 0.52);
+        handle?.stop();
+        handle = picture(canvas, source.toDataURL(), {cell: 7, gamma: 1});
+      }
+      // Load only the Latin 800 face. fonts.load() would also fetch the full font and the kit's TTF, which "404" never needs.
+      const latin = [...document.fonts].find(face => face.family.replace(/"/g, '') === 'JetBrains Mono' && face.weight === '800' && face.unicodeRange !== 'U+0-10FFFF');
+      (latin ? latin.load() : document.fonts.ready).then(draw, draw);
+      new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
+    </script>
 </SiteLayout>

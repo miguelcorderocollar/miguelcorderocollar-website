@@ -15,7 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 BANNER = ROOT / "public/brand/assets/banner-youtube.png"
 LOGO = ROOT / "public/brand/assets/logo.png"
-FONTS = ROOT / "public/assets/personal-style/fonts"
+# The pinned miguel-personal-style package (run `npm ci` first).
+FONTS = ROOT / "node_modules/miguel-personal-style/skills/miguel-personal-style/assets/fonts"
 OUT = ROOT / "public/images/social/og-default.jpg"
 
 W, H = 1200, 630

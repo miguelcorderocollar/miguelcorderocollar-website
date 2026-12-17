@@ -1,0 +1,99 @@
+/* Homepage: who I am in one row, the mountain drawn in dots, a short way out to the collections, then the CV. */
+.home-hero { display: flex; flex-wrap: wrap; align-items: end; gap: var(--mcc-space-2) var(--mcc-space-6); padding-block: var(--mcc-space-7) var(--mcc-space-5); }
+.home-hero h1 { margin-right: auto; font-size: clamp(22px, 6.6vw, 44px); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: 1.1; white-space: nowrap; }
+.home-role { font-size: var(--mcc-size-lead); font-weight: 800; line-height: var(--mcc-leading-snug); }
+.home-hero h1 { margin-bottom: -.12em; }
+.home-location { display: grid; font-size: var(--mcc-size-small); line-height: var(--mcc-leading-snug); }
+.home-location div { display: grid; grid-template-columns: 9ch auto; }
+.home-location dt { color: var(--mcc-muted); }
+
+/* On the homepage the name in the masthead would say the same thing twice, so it waits until the large one has scrolled away. */
+[data-page="home"] .wordmark strong { transition: opacity 200ms var(--mcc-ease-out, ease-out); }
+.has-js [data-page="home"]:not(.name-away) .wordmark strong { opacity: 0; }
+
+/* The photograph is drawn live on the dot grid, edge to edge. It arrives by its dots swelling in. */
+.home-mountain { border-block: 1px solid var(--mcc-rule); }
+.home-mountain mcc-dots { --mcc-dots-ratio: auto; height: clamp(200px, 27vw, 420px); }
+.home-mountain img { width: 100%; }
+/* The kit's arrival takes about 0.6 s. A slow fade over it makes the picture come in more calmly. */
+@media (prefers-reduced-motion: no-preference) { .home-mountain mcc-dots { animation: slow-arrival 1600ms ease-out both; } }
+@keyframes slow-arrival { from { opacity: 0; } }
+
+/* Beyond work: one line of links, each with its small form. A form only turns while its link is hovered or focused. */
+.home-collections { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: var(--mcc-space-3) var(--mcc-space-6); align-items: center; padding-block: var(--mcc-space-4); border-bottom: 1px solid var(--mcc-rule); }
+.home-collections--with-blog { grid-template-columns: auto repeat(4, minmax(0, 1fr)); }
+.collection-link { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--mcc-space-3); align-items: center; padding-block: var(--mcc-space-2); color: inherit; text-decoration: none; }
+.collection-link mcc-dots { grid-row: span 2; width: 56px; }
+.collection-link strong { align-self: end; font-size: var(--mcc-size-lead); font-weight: 800; line-height: var(--mcc-leading-snug); }
+.collection-text { align-self: start; margin-top: var(--mcc-space-1); font-size: var(--mcc-size-label); line-height: var(--mcc-leading-small); color: var(--mcc-muted); }
+.collection-link:hover strong, .collection-link:focus-visible strong { text-decoration: underline; text-decoration-color: var(--mcc-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* CV: a section index at the left, the sections at the right. */
+.profile { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--mcc-space-8); padding-top: var(--mcc-space-8); }
+.profile-toc { position: sticky; top: var(--mcc-space-5); align-self: start; font-size: var(--mcc-size-small); }
+.profile-toc ul { display: grid; counter-reset: toc; }
+.profile-toc li { counter-increment: toc; }
+.profile-toc a { display: grid; grid-template-columns: 4ch 1fr; padding: var(--mcc-space-2) 0 var(--mcc-space-2) var(--mcc-space-4); color: var(--mcc-muted); text-decoration: none; }
+.profile-toc a::before { content: counter(toc, decimal-leading-zero); font-size: var(--mcc-size-label); line-height: 1.9; }
+.profile-toc a:hover { color: var(--mcc-ink); }
+.profile-toc a[aria-current] { color: var(--mcc-ink); font-weight: 800; }
+/* The orange square marks the current section and moves to the next one in visible steps. */
+.toc-marker { position: absolute; left: 0; top: 0; width: 6px; height: 6px; background: var(--mcc-accent); transform: translateY(var(--toc-y, 14px)); transition: transform var(--mcc-duration-step, 240ms) var(--mcc-ease-step, steps(4, end)); }
+
+.cv-section { scroll-margin-top: var(--mcc-space-5); }
+.cv-section + .cv-section { margin-top: var(--mcc-space-8); }
+.cv-intro { max-width: 68ch; font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); }
+.cv-section .section-head { margin-bottom: 0; }
+.cv-section > .section-head + :not(details) { margin-top: var(--mcc-space-5); }
+.cv-item:first-of-type { border-top: 0; }
+.cv-item > summary { padding: var(--mcc-space-4) 0; font-size: var(--mcc-size-lead); gap: var(--mcc-space-3) var(--mcc-space-4); }
+/* Experience: the company stands in its own column, so titles line up. */
+.cv-item-org { flex: none; width: 12ch; font-weight: 500; color: var(--mcc-muted); }
+.cv-section--education .cv-item-org { width: 34ch; }
+.cv-item-date { margin-left: auto; font-size: var(--mcc-size-small); font-weight: 500; color: var(--mcc-muted); text-align: right; }
+.cv-item > summary:has(.cv-item-date, .mcc-badge)::after { margin-left: 0; }
+.cv-item > summary .mcc-badge { margin-left: auto; }
+.cv-item-body { padding: 0 var(--mcc-space-7) var(--mcc-space-5) 0; color: var(--mcc-muted); }
+.cv-item-body p { margin: 0 0 var(--mcc-space-3); padding: 0; max-width: 68ch; font-size: var(--mcc-size-body); }
+.cv-item-body .list-header { margin-top: var(--mcc-space-4); font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; }
+.cv-item-body ul { margin-bottom: var(--mcc-space-3); }
+.cv-item-body li, .cv-panels li { display: grid; grid-template-columns: 3ch 1fr; padding-block: var(--mcc-space-1); max-width: 72ch; }
+.cv-item-body li::before, .cv-panels li::before { content: ""; width: 6px; height: 6px; margin-top: .62em; background: var(--mcc-rule-strong); }
+.cv-item-body .project-links { margin-top: var(--mcc-space-4); color: var(--mcc-ink); }
+
+/* Lines between panels are real borders (the list draws top and left, each panel its right and bottom). A 1px gap can vanish at fractional display scaling; a border cannot. */
+.cv-panels { margin-top: var(--mcc-space-5); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; background: none; border-width: 1px 0 0 1px; }
+.cv-panels > .mcc-panel { border: solid var(--mcc-rule); border-width: 0 1px 1px 0; }
+.cv-panels .mcc-panel { grid-column: span 2; padding: var(--mcc-space-5); }
+.cv-panels--skills .mcc-panel:nth-child(n+4) { grid-column: span 3; }
+.cv-panels h3 { margin-bottom: var(--mcc-space-4); font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); line-height: var(--mcc-leading-snug); }
+.cv-panels ul { font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+
+.cv-actions { display: flex; flex-wrap: wrap; gap: var(--mcc-space-2); }
+.cv-updated { margin-top: var(--mcc-space-6); font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+
+@media (max-width: 1100px) {
+  .collection-text { display: none; }
+  .collection-link strong { grid-row: span 2; align-self: center; }
+}
+@media (max-width: 900px) {
+  .profile { grid-template-columns: minmax(0, 1fr); gap: var(--mcc-space-6); padding-top: var(--mcc-space-8); }
+  .profile-toc { display: none; }
+  .cv-panels .mcc-panel, .cv-panels--skills .mcc-panel:nth-child(n+4) { grid-column: span 3; }
+  .cv-panels .mcc-panel:last-child:nth-child(odd) { grid-column: span 6; }
+}
+@media (max-width: 700px) {
+  .home-collections, .home-collections--with-blog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-collections h2 { grid-column: 1 / -1; }
+  .cv-item-org, .cv-section--education .cv-item-org { width: auto; flex: 1 0 100%; font-size: var(--mcc-size-small); }
+  .home-location div { grid-template-columns: auto auto; gap: var(--mcc-space-2); }
+  .home-location { display: flex; gap: var(--mcc-space-4); }
+  .home-hero { padding-block: var(--mcc-space-6) var(--mcc-space-4); }
+  .home-hero h1 { flex: 1 0 100%; }
+  .home-location { gap: var(--mcc-space-4); }
+  .cv-item > summary { flex-wrap: wrap; }
+  .cv-item-date { flex: 1 0 100%; order: 3; margin-left: 0; text-align: left; }
+  .cv-item > summary:has(.cv-item-date)::after { margin-left: auto; }
+  .cv-item-body { padding-right: 0; }
+  .cv-panels .mcc-panel, .cv-panels--skills .mcc-panel:nth-child(n+4) { grid-column: span 6; }
+}

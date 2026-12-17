@@ -1,0 +1,110 @@
+/* Site layout on top of the miguel-personal-style kit. Tokens, type roles and components come from the kit;
+   this file only places them: the page shell, the masthead, the page opener, section heads and the footer. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--mcc-space-5); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-size: var(--mcc-size-body); line-height: var(--mcc-leading-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, picture, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+[hidden] { display: none !important; }
+main { display: block; flex: 1; }
+
+.shell { width: min(1296px, 100% - 64px); margin-inline: auto; }
+.skip-link { position: absolute; left: var(--mcc-space-4); top: -100px; z-index: 40; padding: var(--mcc-space-2) var(--mcc-space-4); background: var(--mcc-ink); color: var(--mcc-paper); font-size: var(--mcc-size-small); }
+.skip-link:focus { top: var(--mcc-space-4); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.has-js) .js-only { display: none !important; }
+
+/* Masthead: the kit's, with the page navigation between the wordmark and the paper switch. */
+.site-header .mcc-masthead { gap: var(--mcc-space-4) var(--mcc-space-6); }
+.site-header .mcc-nav { margin-left: auto; align-self: stretch; align-items: stretch; gap: 0 var(--mcc-space-5); }
+.site-header .mcc-nav a { display: flex; align-items: center; padding-top: 3px; padding-bottom: 0; }
+/* The paper switch is one small square, half ink and half paper. */
+.paper-switch { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--mcc-muted); cursor: pointer; }
+.paper-switch:hover { color: var(--mcc-ink); }
+.paper-switch-mark { width: 12px; height: 12px; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+
+/* Page opener: label, title and intro at the left; the section's form, large, at the right. */
+.opener { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 32vw, 440px); gap: var(--mcc-space-7); align-items: center; min-height: clamp(360px, 38vw, 520px); border-bottom: 1px solid var(--mcc-ink); }
+.opener-copy { padding-block: var(--mcc-space-8); }
+.opener-copy h1 { margin: var(--mcc-space-4) 0 var(--mcc-space-5); font-size: clamp(48px, 7vw, 104px); overflow-wrap: anywhere; }
+.opener-copy > p:not(.mcc-kicker) { max-width: 60ch; font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); color: var(--mcc-muted); }
+.opener-copy > p + p:not(.mcc-kicker) { margin-top: var(--mcc-space-3); }
+.opener-copy > .opener-lead { max-width: 30ch; margin-bottom: var(--mcc-space-4); font-size: var(--mcc-size-h2); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: var(--mcc-leading-snug); color: var(--mcc-ink); }
+.opener-links { display: flex; flex-wrap: wrap; gap: var(--mcc-space-2) var(--mcc-space-5); margin-top: var(--mcc-space-5); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.opener-art { align-self: stretch; display: grid; place-items: center; }
+.opener-art mcc-dots { width: 100%; }
+/* A page opens in order and without hurry: the form comes in first, then the words fade in where they stand, top to bottom. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The kit's arrival takes about 0.6 s; a slow fade over it makes the form come in more calmly. */
+  .opener-art mcc-dots { animation: opener-word 1400ms ease-out both; }
+  .opener-copy > * { animation: opener-word 600ms ease-out both; animation-delay: 500ms; }
+  .opener-copy > :nth-child(2) { animation-delay: 750ms; }
+  .opener-copy > :nth-child(3) { animation-delay: 1000ms; }
+  .opener-copy > :nth-child(n+4) { animation-delay: 1250ms; }
+}
+@keyframes opener-word { from { opacity: 0; } }
+
+/* Section head with a real order: "01 / Introduction". */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--mcc-space-4); padding-bottom: var(--mcc-space-3); margin-bottom: var(--mcc-space-5); border-bottom: 1px solid var(--mcc-ink); }
+.section-head h2 { font-size: var(--mcc-size-h2); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: var(--mcc-leading-snug); }
+.section-head > :last-child:not(:first-child) { flex: none; font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+
+/* Controls above a collection: filters at the left, search or a count at the right. */
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--mcc-space-4) var(--mcc-space-6); padding-block: var(--mcc-space-5); }
+.toolbar .mcc-field-label { margin-bottom: var(--mcc-space-1); font-size: var(--mcc-size-label); font-weight: 500; letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+.toolbar-search { flex: 0 1 320px; min-width: 200px; }
+.toolbar-note { font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+.empty-state, .error-state { grid-column: 1 / -1; padding: var(--mcc-space-7) 0; font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+
+/* Dialogs: the kit's frame, wider for reading, with the close control at the top right. */
+.mcc-dialog.site-dialog { max-width: 560px; max-height: min(86dvh, 720px); overflow: auto; }
+.dialog-heading-row { display: flex; align-items: start; justify-content: space-between; gap: var(--mcc-space-4); }
+.dialog-heading-row .mcc-dialog-title { margin-top: var(--mcc-space-3); }
+.dialog-close { flex: none; width: 32px; height: 32px; border: 1px solid var(--mcc-rule-strong); background: none; cursor: pointer; background-image: linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); background-size: 12px 12px; background-position: center; background-repeat: no-repeat; }
+.dialog-close:hover { border-color: var(--mcc-ink); }
+.site-dialog .mcc-prose { font-size: var(--mcc-size-small); }
+.site-dialog .mcc-prose h3 { margin: var(--mcc-space-5) 0 var(--mcc-space-2); font-size: var(--mcc-size-label); font-weight: 500; letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+.site-dialog .mcc-prose h3:first-child { margin-top: 0; }
+.site-dialog .mcc-prose > :last-child { margin-bottom: 0; }
+
+/* The last row of a page: where to go next. */
+.page-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--mcc-space-3) var(--mcc-space-5); margin-top: var(--mcc-space-8); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+
+/* Footer, standing on the ground. The ground is a wide background, so it sits below the words, never beside them. */
+.site-end { margin-top: var(--mcc-space-8); }
+.site-end .mcc-footer { margin-top: 0; align-items: baseline; }
+.site-end .mcc-footer p a { color: var(--mcc-ink); font-weight: 800; text-decoration: none; }
+.site-ground { --mcc-dots-ratio: auto; height: clamp(170px, 24vw, 340px); margin-top: calc(0px - clamp(40px, 7vw, 100px)); pointer-events: none; }
+.site-end .mcc-footer { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .site-header .mcc-masthead { flex-wrap: wrap; padding-top: var(--mcc-space-4); }
+  .site-header .mcc-wordmark { margin-right: auto; }
+  .site-header .mcc-nav { order: 3; flex: 1 0 100%; margin-left: 0; min-height: 44px; gap: 0 var(--mcc-space-4); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .opener { grid-template-columns: minmax(0, 1fr) clamp(200px, 30vw, 280px); gap: var(--mcc-space-5); }
+}
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 32px); }
+  /* On a phone the form stays large and runs off the right edge, behind nothing: the title is short. */
+  .opener { display: block; min-height: 0; overflow: clip; }
+  .opener-copy { position: relative; z-index: 1; padding-block: 216px var(--mcc-space-6); }
+  .opener-art { position: absolute; top: var(--mcc-space-5); right: -48px; width: 240px; }
+  .opener-copy h1 { font-size: clamp(44px, 15vw, 64px); }
+  .toolbar { align-items: stretch; }
+  .toolbar-search { flex: 1 0 100%; }
+}
+@media (max-width: 480px) {
+  .site-header .mcc-wordmark strong { display: block; font-size: var(--mcc-size-lead); }
+}
+@media (max-width: 380px) {
+  .site-header .mcc-wordmark strong { display: none; }
+}
+@media print { .site-ground, .opener-art, .paper-switch, .mcc-toast { display: none; } }
+
+/* Links that carry a class keep the ink colour unless their component says otherwise. */
+a { color: inherit; }
+.opener-copy > h2.opener-lead { margin-top: 0; }

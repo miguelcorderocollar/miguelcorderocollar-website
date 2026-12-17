@@ -1,19 +1,20 @@
 ---
+import markUrl from 'miguel-personal-style/mark.svg?url';
 import { isBlogLive } from '../lib/blog';
 const path = Astro.url.pathname;
 const blog = await isBlogLive();
-const home = path === '/';
-const links = (home
-  ? [['/#experience', 'Work'], ['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/#contact', 'Contact ↗']]
-  : [['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/trends/', 'Trends'], ['/people/', 'People'], ['/quotes/', 'Quotes']]
-).filter(([href]) => blog || href !== '/blog/');
+const links = [['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/trends/', 'Trends'], ['/people/', 'People'], ['/quotes/', 'Quotes']]
+  .filter(([href]) => blog || href !== '/blog/');
 ---
-<header class="site-header" id="top">
-  <a class="wordmark" href={home ? '#top' : '/'} aria-label="Miguel Cordero Collar, home">
-    <img class="brand-mark" src="/assets/personal-style/mark.svg" width="24" height="24" alt="" />
-    {!home && <span>Miguel Cordero Collar</span>}
-  </a>
-  <nav aria-label="Primary navigation">
-    {links.map(([href, label]) => <a href={href} data-astro-prefetch={href.includes('#') ? undefined : ''} aria-current={path === href ? 'page' : href === '/blog/' && path.startsWith('/blog/') ? 'true' : undefined}>{label}</a>)}
-  </nav>
+<header class="site-header shell" id="top">
+  <div class="mcc-masthead">
+    <a class="mcc-wordmark wordmark" href="/" aria-label="Miguel Cordero Collar, home">
+      <img class="mcc-logo" src={markUrl} width="24" height="24" alt="" />
+      <strong>Miguel Cordero Collar</strong>
+    </a>
+    <nav class="mcc-nav" aria-label="Primary navigation">
+      {links.map(([href, label]) => <a href={href} data-astro-prefetch aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <button class="paper-switch js-only" type="button" data-paper-switch aria-label="Switch to light view" title="Switch to light view"><span class="paper-switch-mark" aria-hidden="true"></span></button>
+  </div>
 </header>

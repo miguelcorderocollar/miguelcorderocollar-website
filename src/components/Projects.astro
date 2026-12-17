@@ -1,32 +1,34 @@
 ---
 import data from '../../projects/projects.json';
+import '../styles/projects.css';
 const { featured = false } = Astro.props;
 const lookup = new Map([...data.projects, ...data.homepageHighlights].map(p => [p.id, p]));
 const selected = data.homepage.map(id => lookup.get(id)!);
 const reviewed = new Date(`${data.reviewedOn}T00:00:00Z`).toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC'});
 ---
 {featured ? <>
-  <p class="project-work-note">{data.workNote} <a href="/#experience">More about my work <span aria-hidden="true">↗</span></a></p>
-  {selected.map(project => <details class="selected-project">
-    <summary><span class="title-container"><span>{project.name}</span><span class="project-summary-meta">{'status' in project && project.status ? <span class="project-status">{project.status}</span> : <span class="project-summary-type">{project.type}</span>}</span></span></summary>
-    <div class="selected-project-content"><p class="project-kind">{project.type}</p><p class="project-description">{project.summary}</p><p class="project-selected-note">{'homepageNote' in project ? project.homepageNote : project.details.at(-1)}</p>
-      <div class="project-links">{project.links.map(l => <a href={l.url}>{l.label}<span aria-hidden="true">↗</span></a>)}</div>
-      <a class="project-more" href={'collectionUrl' in project ? project.collectionUrl : `/projects/#${project.id}`}>More about this work <span aria-hidden="true">↗</span></a>
+  <p class="project-work-note">{data.workNote}</p>
+  {selected.map(project => <details class="mcc-disclosure cv-item selected-project">
+    <summary><span class="cv-item-title">{project.name}</span>{'status' in project && project.status ? <span class="mcc-badge mcc-badge--active project-status">{project.status}</span> : <span class="cv-item-date">{project.type}</span>}</summary>
+    <div class="cv-item-body"><p class="mcc-text-label mcc-text-muted">{project.type}</p><p>{project.summary}</p><p>{'homepageNote' in project ? project.homepageNote : project.details.at(-1)}</p>
+      <div class="project-links">{project.links.map(l => <a href={l.url}>{l.label}<span aria-hidden="true"> ↗</span></a>)}<a class="project-more" href={'collectionUrl' in project ? project.collectionUrl : `/projects/#${project.id}`}>More about this work <span aria-hidden="true">↗</span></a></div>
     </div>
   </details>)}
-  <div class="projects-browse"><a class="action-link" href="/projects/">All projects <span aria-hidden="true">↗</span></a><span>Apps, tools &amp; open source</span></div>
+  <div class="projects-browse"><a class="mcc-button" href="/projects/">All projects <span aria-hidden="true">↗</span></a><span>Apps, tools &amp; open source</span></div>
 </> : <>
   <aside class="projects-work"><h2>Prototypes &amp; internal tools</h2><p>{data.workNote} <a href="/#experience">More about my work <span aria-hidden="true">↗</span></a></p></aside>
-  <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-    {[['all', 'All'], ...Object.entries(data.groups)].map(([group, label]) => <button class="project-filter" type="button" data-project-filter={group} data-label={label} aria-pressed={group === 'all'} aria-controls="project-list">{label} <span>{group === 'all' ? data.projects.length : data.projects.filter(p => p.group === group).length}</span></button>)}
-  </div>
-  <div class="projects-result-line"><p id="project-results" role="status" aria-live="polite" aria-atomic="true">{data.projects.length} projects</p><p>Review status checked {reviewed}</p></div>
-  <div id="project-list">{data.projects.map(project => <article class="project-row" id={project.id} data-project-group={project.group} aria-labelledby={`${project.id}-title`}>
-    <img class="project-visual" src={`/${project.image}`} width="320" height="320" alt="" loading="lazy" decoding="async" />
-    <div><p class="project-kind">{project.type}</p><h2 id={`${project.id}-title`}><a href={`#${project.id}`}>{project.name}</a></h2><p class="project-description">{project.summary}</p>
-      <div class="project-links">{project.links.map(l => <a href={l.url}>{l.label}<span aria-hidden="true">↗</span></a>)}</div>
-      <details class="project-detail"><summary>Project notes<span class="project-sr-only"> for {project.name}</span></summary>{project.details.map(p => <p>{p}</p>)}</details>
+  <div class="toolbar">
+    <div class="mcc-filters project-filters" role="group" aria-label="Filter projects" hidden>
+      {[['all', 'All'], ...Object.entries(data.groups)].map(([group, label]) => <button class="mcc-filter" type="button" data-project-filter={group} data-label={label} aria-pressed={group === 'all'} aria-controls="project-list">{label}<span class="mcc-filter-count">{group === 'all' ? data.projects.length : data.projects.filter(p => p.group === group).length}</span></button>)}
     </div>
-    <aside class="project-aside" aria-label="Project information">{project.status && <span class="project-status">{project.status}</span>}<div class="project-tags">{project.tags.map(t => <span>{t}</span>)}</div></aside>
+    <div class="projects-result-line toolbar-note"><p id="project-results" role="status" aria-live="polite" aria-atomic="true">{data.projects.length} projects</p><p>Review status checked {reviewed}</p></div>
+  </div>
+  <div id="project-list" class="project-list">{data.projects.map(project => <article class="project-row" id={project.id} data-project-group={project.group} aria-labelledby={`${project.id}-title`}>
+    <img class="project-visual" src={`/${project.image}`} width="320" height="320" alt="" loading="lazy" decoding="async" />
+    <div class="project-main"><p class="mcc-text-label mcc-text-muted">{project.type}</p><h2 id={`${project.id}-title`}><a href={`#${project.id}`}>{project.name}</a></h2><p class="project-description">{project.summary}</p>
+      <div class="project-links">{project.links.map(l => <a href={l.url}>{l.label}<span aria-hidden="true"> ↗</span></a>)}</div>
+      <details class="mcc-disclosure project-detail"><summary>Project notes<span class="visually-hidden"> for {project.name}</span></summary><div class="project-detail-body">{project.details.map(p => <p>{p}</p>)}</div></details>
+    </div>
+    <aside class="project-aside" aria-label="Project information">{project.status && <span class="mcc-badge mcc-badge--active project-status">{project.status}</span>}{project.tags.map(t => <span class="mcc-badge">{t}</span>)}</aside>
   </article>)}</div>
 </>}

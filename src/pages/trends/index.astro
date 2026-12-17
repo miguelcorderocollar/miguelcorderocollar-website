@@ -1,57 +1,48 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageOpener from '../../components/PageOpener.astro';
+import Dialog from '../../components/Dialog.astro';
+import '../../styles/trends.css';
 import TrendCards from '../../components/TrendCards.astro';
 import CollectionMetadata from '../../components/CollectionMetadata.astro';
 import data from '../../../trends/trends-data.json';
 ---
-<SiteLayout title="Trends | Miguel Cordero Collar" description="Personal interests compared with Google Trends search interest." bodyClass="mcc-style mcc-dark collection-page trends-page" styles={["/reset.css", "/assets/personal-style/personal-style.css", "/assets/personal-style/motion.css", "/homepage.css", "/trends/trends.css", "/collections.css"]}>
+<SiteLayout page="trends" title="Trends | Miguel Cordero Collar" description="Personal interests compared with Google Trends search interest.">
 <CollectionMetadata slot="head" name="Trends" description="Personal interests compared with Google Trends search interest." path="/trends/" dataFile="trends-data.json" date={data.retrievedAt} datasetName="Google Trends snapshot data" />
 
-    <div class="reading-progress" aria-hidden="true"></div>
-
-
-
-    <header class="collection-heading"><h1 class="mcc-title">Trends</h1><p class="collection-source">Source: Google Trends</p></header>
-
-    <main id="main-content">
-      <p class="collection-source"><a href="/trends/index.md">Read the complete Trends collection as Markdown</a> · <a href="/trends/trends-data.json">JSON data</a> · Snapshot retrieved {data.retrievedAt}</p>
+    <PageOpener form="cone" kicker="A direction" title="Trends">
       <p class="page-intro">Search interest over time, with a few dates that matter to me.</p>
+      <p class="opener-links"><span>Source: Google Trends</span><span>Snapshot retrieved {data.retrievedAt}</span></p>
+      <p class="opener-links"><a href="/trends/index.md">Read the complete Trends collection as Markdown</a><a href="/trends/trends-data.json">JSON data</a></p>
+    </PageOpener>
 
+    <main id="main-content" class="shell">
       <section class="signals-section" aria-labelledby="signals-heading">
-        <div class="section-heading section-heading--signals">
-          <h2 id="signals-heading">Interests</h2>
-        </div>
-
-        <div class="filter-bar js-only" aria-label="Filter signals" role="toolbar">
-          <button type="button" class="filter-button is-active" data-filter="technology">Technology</button>
-          <button type="button" class="filter-button" data-filter="music">Music</button>
-          <button type="button" class="filter-button" data-filter="content">Content</button>
-          <button type="button" class="filter-button" data-filter="people">People</button>
-          <button type="button" class="filter-button" data-filter="other">Other</button>
-          <button type="button" class="filter-button filter-button--method" id="method-open">Method</button>
+        <div class="toolbar">
+          <div>
+            <h2 id="signals-heading" class="mcc-field-label">Interests</h2>
+            <div class="mcc-filters js-only" aria-label="Filter signals" role="toolbar">
+              <button type="button" class="mcc-filter" data-filter="technology" aria-pressed="true">Technology</button>
+              <button type="button" class="mcc-filter" data-filter="music" aria-pressed="false">Music</button>
+              <button type="button" class="mcc-filter" data-filter="content" aria-pressed="false">Content</button>
+              <button type="button" class="mcc-filter" data-filter="people" aria-pressed="false">People</button>
+              <button type="button" class="mcc-filter" data-filter="other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+          <button type="button" class="mcc-button mcc-button--outline mcc-button--small js-only" id="method-open" aria-haspopup="dialog" aria-controls="method-dialog">Method</button>
         </div>
 
         <div id="trend-list" class="trend-list" aria-live="polite"><TrendCards />
         </div>
       </section>
 
-
-      <footer class="footer-info">
-        <p class="last-updated"><a href="/">← Back to the CV</a></p>
+      <footer class="page-end">
+        <a href="/">← Back to the CV</a>
         <p class="credits">Static snapshot · <a href="/trends/trends-data.json">JSON</a></p>
       </footer>
     </main>
 
-    <dialog id="method-dialog" aria-labelledby="method-heading">
-      <div class="dialog-heading-row">
-        <div>
-          <p class="eyebrow">METHOD</p>
-          <h2 id="method-heading">How to read this page</h2>
-        </div>
-        <form method="dialog" class="dialog-close-row">
-          <button type="submit" aria-label="Close method dialog">×</button>
-        </form>
-      </div>
+    <Dialog id="method-dialog" label="METHOD" title="How to read this page" closeLabel="Close method dialog">
       <p>
         Google Trends shows relative search interest from 0 to 100. A value of 100 is
         the peak inside that card’s query, place, property, and time range. It is not
@@ -66,43 +57,11 @@ import data from '../../../trends/trends-data.json';
         A chart can use a shorter editorial cutoff when the useful story has already
         ended. The source link still opens the full Trends window.
       </p>
-      <p class="dialog-source">
-        <a class="icon-link" href="https://trends.google.com/" target="_blank" rel="noreferrer" aria-label="Open Google Trends">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-          </svg>
-        </a>
-      </p>
-    </dialog>
+      <p class="dialog-source"><a class="mcc-link mcc-link--arrow" href="https://trends.google.com/" target="_blank" rel="noreferrer">Google Trends</a></p>
+    </Dialog>
+    <Dialog id="about-dialog" label="ABOUT THIS TOPIC" labelId="about-dialog-category" title="What is this?" closeLabel="Close topic explanation" contentId="about-dialog-content" contentClass="dialog-markdown" />
+    <Dialog id="info-dialog" label="PERSONAL CONTEXT" labelId="info-dialog-category" title="Context" closeLabel="Close context dialog" contentId="info-dialog-content" contentClass="dialog-markdown" />
 
-    <dialog id="about-dialog" aria-labelledby="about-dialog-heading">
-      <div class="dialog-heading-row">
-        <div>
-          <p id="about-dialog-category" class="eyebrow">ABOUT THIS TOPIC</p>
-          <h2 id="about-dialog-heading">What is this?</h2>
-        </div>
-        <form method="dialog" class="dialog-close-row">
-          <button type="submit" aria-label="Close topic explanation">×</button>
-        </form>
-      </div>
-      <div id="about-dialog-content" class="dialog-markdown"></div>
-    </dialog>
-
-    <dialog id="info-dialog" aria-labelledby="info-dialog-heading">
-      <div class="dialog-heading-row">
-        <div>
-          <p id="info-dialog-category" class="eyebrow">PERSONAL CONTEXT</p>
-          <h2 id="info-dialog-heading">Context</h2>
-        </div>
-        <form method="dialog" class="dialog-close-row">
-          <button type="submit" aria-label="Close context dialog">×</button>
-        </form>
-      </div>
-      <div id="info-dialog-content" class="dialog-markdown"></div>
-    </dialog>
-
-    <button type="button" class="back-to-top" aria-label="Back to top">↑</button>
-
-    <script is:inline type="module" src="/trends/trends.js?v=collection-polish"></script>
+    <script>import '../../scripts/trends.js';</script>
 
 </SiteLayout>

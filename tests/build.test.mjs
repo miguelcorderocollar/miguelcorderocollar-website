@@ -87,14 +87,15 @@ test('MDX specimen renders components, native HTML, SVG, iframe and footnotes wi
   assert.equal(pkg.dependencies.react,undefined);
 });
 
-test('shared collection/site styles load after every page stylesheet', () => {
-  const wrong = [];
-  for (const page of pages.filter(page => page !== 'shader/index.html' && page !== '404.html')) {
-    const hrefs = [...read(page).matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]).filter(href => !href.startsWith('/_astro/'));
-    const shared = hrefs.filter(href => ['/collections.css', '/site.css'].includes(href));
-    if (shared.join() !== '/collections.css,/site.css' || hrefs.slice(-2).join() !== shared.join()) wrong.push(`${page}: ${hrefs.join(' ')}`);
+test('the design system comes from the pinned package, not a copied folder', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  assert.match(pkg.dependencies['miguel-personal-style'], /^github:miguelcorderocollar\/miguel-personal-style#v\d+\.\d+\.\d+$/);
+  assert.equal(fs.existsSync('public/assets/personal-style'), false);
+  for (const page of pages) {
+    const html = read(page);
+    assert.match(html, /<html lang="en" class="mcc-style"/, page);
+    assert.doesNotMatch(html, /\/assets\/personal-style\//, page);
   }
-  assert.deepEqual(wrong, []);
 });
 
 // --- Search and agent discovery -------------------------------------------------------------

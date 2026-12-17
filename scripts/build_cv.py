@@ -25,7 +25,8 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "documents/Miguel-Cordero-CV.md"
 OUTPUT = ROOT / "public/documents/Miguel-Cordero-CV.pdf"
-ASSETS = ROOT / "public/assets/personal-style"
+# The pinned miguel-personal-style package (run `npm ci` first).
+ASSETS = ROOT / "node_modules/miguel-personal-style/skills/miguel-personal-style/assets"
 BODY_FONTS = ROOT / "public/assets/cv/fonts"
 WIDTH, HEIGHT = A4
 MARGIN = 44

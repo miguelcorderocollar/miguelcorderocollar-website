@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build the published People portraits (AVIF plus a WebP fallback) from local source images."""
+"""Build the published People portraits from local source images.
+
+Two outputs per person, from the same crop:
+- the dot source: a small greyscale WebP that the People page draws live in dots (<mcc-dots kind="photo">);
+- the baked halftone (AVIF plus a WebP fallback), shown when JavaScript is off and used by the data files.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
@@ -22,7 +27,11 @@ from preprocess_shader import DEFAULTS, render  # noqa: E402
 
 DEFAULT_RECIPES = PROJECT_ROOT / "people/portrait-recipes.json"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "public/images/people/processed"
+DEFAULT_DOTS_DIR = PROJECT_ROOT / "public/images/people/dots"
 DEFAULT_SIZE = 640
+# The page draws about 70 dots across a card, so 320px is more than four pixels per dot.
+DOTS_SIZE = 320
+DOTS_QUALITY = 80
 DEFAULT_WEBP_QUALITY = 75
 DEFAULT_AVIF_QUALITY = AVIF_QUALITY
 
@@ -37,10 +46,13 @@ def build_portraits(
     size: int,
     webp_quality: int,
     avif_quality: int = DEFAULT_AVIF_QUALITY,
+    dots_dir: Path = DEFAULT_DOTS_DIR,
+    dots_only: bool = False,
 ) -> None:
     recipe_data = json.loads(recipes_path.read_text())
     aspect = parse_aspect(recipe_data.get("aspect", "1:1"))
     output_dir.mkdir(parents=True, exist_ok=True)
+    dots_dir.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="people-portraits-") as temp_dir:
         crop_dir = Path(temp_dir)
@@ -74,6 +86,16 @@ def build_portraits(
                     (size, size), Image.Resampling.LANCZOS
                 )
                 normalized.save(normalized_path, "PNG", optimize=True)
+
+            # The dot source is an ordinary greyscale photograph: the browser makes the dots.
+            # Stretching the tones first keeps dark or flat photographs readable as dots.
+            dots_path = dots_dir / f"{person['id']}.webp"
+            dots = ImageOps.autocontrast(normalized.convert("L"), cutoff=(1, 1))
+            dots = dots.resize((DOTS_SIZE, DOTS_SIZE), Image.Resampling.LANCZOS)
+            dots.save(dots_path, "WEBP", quality=DOTS_QUALITY, method=6)
+            if dots_only:
+                print(f"built {person['id']}: dots {dots_path.stat().st_size / 1024:.0f} KB")
+                continue
 
             # Render a lossless master, then encode both published formats from it
             # so neither one is a second lossy generation.
@@ -120,6 +142,17 @@ def main() -> None:
         default=DEFAULT_AVIF_QUALITY,
         help="AVIF quality from 0 to 100 (default: 60)",
     )
+    parser.add_argument(
+        "--dots-dir",
+        type=Path,
+        default=DEFAULT_DOTS_DIR,
+        help="Dot source directory (default: public/images/people/dots)",
+    )
+    parser.add_argument(
+        "--dots-only",
+        action="store_true",
+        help="Write only the dot sources and leave the baked halftones as they are",
+    )
     args = parser.parse_args()
 
     if args.size < 1:
@@ -133,6 +166,8 @@ def main() -> None:
         args.size,
         args.webp_quality,
         args.avif_quality,
+        resolve_project_path(args.dots_dir),
+        args.dots_only,
     )
 
 

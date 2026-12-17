@@ -1,111 +1,64 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageOpener from '../../components/PageOpener.astro';
+import Dialog from '../../components/Dialog.astro';
+import '../../styles/people.css';
 import PeopleCards from '../../components/PeopleCards.astro';
 import data from '../../../people/people-data.json';
 import CollectionMetadata from '../../components/CollectionMetadata.astro';
 ---
-<SiteLayout title="People | Miguel Cordero Collar" description="A personal collection of public figures who have shaped how Miguel Cordero Collar thinks and works." bodyClass="mcc-style mcc-dark collection-page people-page" styles={["/reset.css", "/assets/personal-style/personal-style.css", "/assets/personal-style/motion.css", "/homepage.css", "/people/people.css", "/collections.css"]}>
+<SiteLayout page="people" title="People | Miguel Cordero Collar" description="A personal collection of public figures who have shaped how Miguel Cordero Collar thinks and works.">
 <CollectionMetadata slot="head" name="People" description="A personal collection of public figures who have shaped how Miguel Cordero Collar thinks and works." path="/people/" dataFile="people-data.json" date={data.updated} datasetName="People data" />
 
-    <div class="reading-progress" aria-hidden="true"></div>
+    <PageOpener form="ring" kicker="A circle of people" title="People">
+      <h2 class="opener-lead" id="dedication-heading">The people closest to me come first.</h2>
+      <p>
+        My parents, grandparents, family and friends shaped how I think, work and
+        treat others. This page is for them first. What follows is a growing list
+        of public figures whose work helped me put words and ideas to that foundation.
+      </p>
+      <p class="opener-links"><a href="/people/index.md">Read the complete People collection as Markdown</a><a href="/people/people-data.json">JSON data</a><span>Updated {data.updated}</span></p>
+    </PageOpener>
 
-
-
-    <header class="collection-heading"><h1 class="mcc-title">People</h1></header>
-
-    <main id="main-content">
-      <section class="dedication" aria-labelledby="dedication-heading">
-        <h2 id="dedication-heading">The people closest to me come first.</h2>
-        <p>
-          My parents, grandparents, family and friends shaped how I think, work and
-          treat others. This page is for them first. What follows is a growing list
-          of public figures whose work helped me put words and ideas to that foundation.
-        </p>
-      </section>
-
-      <p class="collection-source"><a href="/people/index.md">Read the complete People collection as Markdown</a> · <a href="/people/people-data.json">JSON data</a> · Updated {data.updated}</p>
-
+    <main id="main-content" class="shell">
       <section class="people-section" aria-labelledby="people-heading">
-        <div class="section-heading">
-          <h2 id="people-heading">Public influences</h2>
-          <button
-            type="button"
-            class="disclaimer-button"
-            id="disclaimer-button"
-            aria-haspopup="dialog"
-            aria-controls="disclaimer-dialog"
-          >
-            About this list
-          </button>
-        </div>
-
-        <div class="people-controls js-only">
-          <div class="filter-bar js-only" aria-label="Filter people" role="toolbar">
-            <button type="button" class="filter-button is-active" data-filter="all">All</button>
-            <button type="button" class="filter-button" data-filter="technology">Technology</button>
-            <button type="button" class="filter-button" data-filter="philosophy">Philosophy</button>
-            <button type="button" class="filter-button" data-filter="economics">Economics</button>
-            <button type="button" class="filter-button" data-filter="culture">Culture</button>
-            <button type="button" class="filter-button" data-filter="investing">Investing</button>
+        <div class="toolbar">
+          <div>
+            <h2 id="people-heading" class="mcc-field-label">Public influences</h2>
+            <div class="mcc-filters js-only" aria-label="Filter people" role="toolbar">
+              <button type="button" class="mcc-filter" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="mcc-filter" data-filter="technology" aria-pressed="false">Technology</button>
+              <button type="button" class="mcc-filter" data-filter="philosophy" aria-pressed="false">Philosophy</button>
+              <button type="button" class="mcc-filter" data-filter="economics" aria-pressed="false">Economics</button>
+              <button type="button" class="mcc-filter" data-filter="culture" aria-pressed="false">Culture</button>
+              <button type="button" class="mcc-filter" data-filter="investing" aria-pressed="false">Investing</button>
+            </div>
           </div>
-
-          <label class="people-search" for="people-search">
-            <span>Find a person</span>
-            <input
-              id="people-search"
-              type="search"
-              placeholder="Name, role or idea"
-              autocomplete="off"
-              spellcheck="false"
-              aria-controls="people-list"
-            />
-          </label>
+          <div class="toolbar-search js-only">
+            <label class="mcc-field-label" for="people-search">Find a person</label>
+            <input class="mcc-input" id="people-search" type="search" placeholder="Name, role or idea" autocomplete="off" spellcheck="false" aria-controls="people-list" />
+          </div>
+          <button type="button" class="mcc-button mcc-button--outline mcc-button--small" id="disclaimer-button" aria-haspopup="dialog" aria-controls="disclaimer-dialog">About this list</button>
         </div>
 
         <div id="people-list" class="people-list"><PeopleCards />
         </div>
       </section>
 
-
-      <footer class="footer-info">
-        <p class="last-updated"><a href="/">← Back to the CV</a></p>
+      <footer class="page-end">
+        <a href="/">← Back to the CV</a>
       </footer>
     </main>
 
-    <dialog id="person-dialog" aria-labelledby="person-dialog-heading">
-      <div class="dialog-heading-row">
-        <div>
-          <p id="person-dialog-category" class="eyebrow">SHORT BIO</p>
-          <h2 id="person-dialog-heading">About this person</h2>
-        </div>
-        <form method="dialog" class="dialog-close-row">
-          <button type="submit" aria-label="Close short bio">×</button>
-        </form>
-      </div>
-      <div id="person-dialog-content" class="dialog-content"></div>
-    </dialog>
+    <Dialog id="person-dialog" label="SHORT BIO" labelId="person-dialog-category" title="About this person" closeLabel="Close short bio" contentId="person-dialog-content" />
+    <Dialog id="disclaimer-dialog" label="How to read this list" title="Admiration is not agreement." closeLabel="Close note about this list">
+      <p>
+        These are not endorsements of everything these people have said or done.
+        Each gave me an idea, a habit or an example that changed how I think. In
+        several cases, my admiration has survived even as my agreement has faded.
+      </p>
+    </Dialog>
 
-    <dialog id="disclaimer-dialog" aria-labelledby="disclaimer-dialog-heading">
-      <div class="dialog-heading-row">
-        <div>
-          <p class="eyebrow">How to read this list</p>
-          <h2 id="disclaimer-dialog-heading">Admiration is not agreement.</h2>
-        </div>
-        <form method="dialog" class="dialog-close-row">
-          <button type="submit" aria-label="Close note about this list">×</button>
-        </form>
-      </div>
-      <div class="dialog-content">
-        <p>
-          These are not endorsements of everything these people have said or done.
-          Each gave me an idea, a habit or an example that changed how I think. In
-          several cases, my admiration has survived even as my agreement has faded.
-        </p>
-      </div>
-    </dialog>
-
-    <button type="button" class="back-to-top" aria-label="Back to top">↑</button>
-
-    <script is:inline type="module" src="/people/people.js?v=moire-filter"></script>
+    <script>import '../../scripts/people.js';</script>
 
 </SiteLayout>

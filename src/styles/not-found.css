@@ -1,0 +1,6 @@
+/* Not found: the number drawn in dots above the ground, after the kit's example. */
+.not-found { position: relative; z-index: 1; padding-block: var(--mcc-space-5) var(--mcc-space-6); }
+.not-found__code { display: block; width: min(100%, 1000px); height: clamp(150px, 30vw, 400px); margin: var(--mcc-space-7) 0 var(--mcc-space-5) -6px; }
+.not-found h1 { margin: var(--mcc-space-3) 0; }
+.not-found .mcc-button { margin-top: var(--mcc-space-6); }
+.not-found__ground { --mcc-dots-ratio: auto; flex: none; height: clamp(180px, 26vw, 340px); margin-top: calc(0px - clamp(60px, 9vw, 120px)); pointer-events: none; }

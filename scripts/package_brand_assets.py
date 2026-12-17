@@ -23,7 +23,7 @@ PNG_SIZES = {
 
 def main():
     ET.parse(ASSETS / "logo.svg")
-    if (ASSETS / "logo.svg").read_bytes() != (PUBLIC / "assets/personal-style/mark.svg").read_bytes():
+    if (ASSETS / "logo.svg").read_bytes() != (PUBLIC.parent / "node_modules/miguel-personal-style/skills/miguel-personal-style/assets/mark.svg").read_bytes():
         raise ValueError("The downloadable logo differs from the site's mark.")
     for name, size in PNG_SIZES.items():
         header = (ASSETS / name).read_bytes()[:24]
