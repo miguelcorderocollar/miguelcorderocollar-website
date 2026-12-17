@@ -1,0 +1,13 @@
+---
+// How a section page opens: its label, title and intro at the left, its form drawn large at the right. The form arrives first, then the words in reading order (site.js).
+interface Props { form: 'sphere' | 'cube' | 'cone' | 'ring' | 'diamond' | 'cylinder'; kicker?: string; title: string; period?: boolean }
+const { form, kicker, title, period = false } = Astro.props;
+---
+<header class="opener shell">
+  <div class="opener-copy" data-opening>
+    {kicker && <p class="mcc-kicker">{kicker}</p>}
+    <h1 class="mcc-text-display" id="page-title">{title}{period && <span class="mcc-accent">.</span>}</h1>
+    <slot />
+  </div>
+  <div class="opener-art" aria-hidden="true"><mcc-dots kind={form} light="pointer" pointer="body"></mcc-dots></div>
+</header>

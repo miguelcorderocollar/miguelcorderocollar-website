@@ -1,0 +1,23 @@
+/* Brand: the logo and portrait as two panels, then the banner with its formats. */
+.download-all span { font-weight: 500; }
+.brand-pair { margin-top: var(--mcc-space-7); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.asset { padding: 0; }
+.asset-preview { display: grid; place-items: center; height: clamp(260px, 30vw, 400px); background: var(--mcc-surface); }
+.logo-preview img { width: clamp(140px, 16vw, 220px); height: auto; }
+.portrait-preview img { width: clamp(200px, 22vw, 300px); height: auto; }
+.asset-heading { display: flex; align-items: baseline; gap: var(--mcc-space-4); padding: var(--mcc-space-4) var(--mcc-space-5); border-top: 1px solid var(--mcc-rule); font-size: var(--mcc-size-small); }
+.asset-heading h2 { margin-right: auto; font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); }
+.asset-links { display: flex; gap: var(--mcc-space-4); }
+.dimensions { color: var(--mcc-muted); }
+
+.banner-section { margin-top: var(--mcc-space-8); }
+.banner-section .mcc-filters { margin-bottom: var(--mcc-space-3); }
+.brand-banner-preview { position: relative; margin-top: var(--mcc-space-4); border: 1px solid var(--mcc-rule); overflow: hidden; }
+.brand-banner-preview img { width: 100%; height: auto; }
+.brand-banner-preview.is-cropped img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.filtered-banner { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.youtube-note { margin-top: var(--mcc-space-3); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.banner-downloads { margin-top: var(--mcc-space-5); border-top: 1px solid var(--mcc-ink); font-size: var(--mcc-size-small); }
+.banner-downloads li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--mcc-space-5); padding: var(--mcc-space-3) 0; border-bottom: 1px solid var(--mcc-rule); }
+.banner-downloads li > span:first-child { font-weight: 600; }
+@media (max-width: 700px) { .brand-pair { grid-template-columns: minmax(0, 1fr); } }

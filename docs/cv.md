@@ -46,7 +46,7 @@ The Adobe fonts, SIL Open Font License and pinned source revision are bundled un
 
 A vector halftone corner in the first page's upper right combines black dots with sparse orange and black pixels on a fixed grid. Density fades left and down from the page edge, away from text. It adapts the kit's Halftone corner, Halftone edge and Pixel scatter studies using procedural geometry. It is decorative and requires no image asset or extra dependency. The second page has no running header. Both pages have no footer or page numbers.
 
-The maintained design source is currently `/home/mikelon797/dev/skills/miguel-personal-style/skills/miguel-personal-style/`. The CV uses the existing vendored light tokens and fonts, which match that source. It does not change the website's theme. No new photographs or shader assets are needed.
+The maintained design source is currently `/home/mikelon797/dev/miguel-personal-style/skills/miguel-personal-style/`. The CV reads the light tokens and fonts from the pinned `miguel-personal-style` package in `node_modules`, so run `npm ci` before building it. It does not change the website's theme. No new photographs or shader assets are needed.
 
 ## Review before committing
 

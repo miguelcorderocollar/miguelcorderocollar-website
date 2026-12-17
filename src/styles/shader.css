@@ -1,0 +1,37 @@
+/* Image shader: controls at the left, the result at the right. The preview keeps the recipe's own ink and paper. */
+.shader-workbench { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--mcc-space-7); padding-top: var(--mcc-space-7); align-items: start; }
+.shader-page .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--mcc-space-4); padding-bottom: var(--mcc-space-3); margin-bottom: var(--mcc-space-4); border-bottom: 1px solid var(--mcc-ink); }
+.shader-page .section-heading h2 { margin-top: var(--mcc-space-1); font-size: var(--mcc-size-h2); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: var(--mcc-leading-snug); }
+#renderer-status { display: flex; align-items: center; gap: var(--mcc-space-2); font-size: var(--mcc-size-label); color: var(--mcc-muted); }
+.status-dot, .live-dot { width: 6px; height: 6px; background: var(--mcc-accent); }
+.control-list { display: grid; margin-top: var(--mcc-space-4); }
+.control { display: grid; grid-template-columns: 1fr auto; gap: var(--mcc-space-1) var(--mcc-space-3); padding: var(--mcc-space-2) 0; font-size: var(--mcc-size-small); }
+.control output { color: var(--mcc-muted); }
+/* The kit has no range slider yet (kit gap): the native control takes the accent and nothing else. */
+.control input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--mcc-accent); }
+.palette { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mcc-space-3) var(--mcc-space-5); margin-top: var(--mcc-space-4); padding-top: var(--mcc-space-4); border-top: 1px solid var(--mcc-rule); font-size: var(--mcc-size-small); }
+.palette label:not(.check) { display: flex; align-items: center; gap: var(--mcc-space-2); }
+.palette input[type="color"] { width: 32px; height: 32px; padding: 2px; border: 1px solid var(--mcc-rule-strong); background: none; cursor: pointer; }
+.upload { display: grid; gap: var(--mcc-space-1); margin-top: var(--mcc-space-4); padding: var(--mcc-space-4); border: 1px dashed var(--mcc-rule-strong); font-size: var(--mcc-size-small); cursor: pointer; }
+.upload span { font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+.upload:hover, .upload:focus-within { border-color: var(--mcc-ink); }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.config-block { margin-top: var(--mcc-space-5); }
+.config-heading { display: flex; justify-content: space-between; gap: var(--mcc-space-3); font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+#copy-status { color: var(--mcc-ink); }
+#config-output { margin: var(--mcc-space-2) 0 var(--mcc-space-3); padding: var(--mcc-space-3); max-height: 260px; overflow: auto; border: 1px solid var(--mcc-rule); background: var(--mcc-surface); font: inherit; font-size: var(--mcc-size-label); line-height: var(--mcc-leading-small); }
+.config-actions, .card-actions { display: flex; flex-wrap: wrap; gap: var(--mcc-space-2); }
+.shader-card + .shader-card { margin-top: var(--mcc-space-6); }
+.media-stage { position: relative; border: 1px solid var(--mcc-rule); background: var(--paper, #fff); overflow: hidden; }
+.media-stage canvas, .media-stage img { width: 100%; height: auto; }
+.media-stage img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.shader-card[data-show-source="true"] .media-stage img { opacity: 1; }
+.card-index { position: absolute; top: var(--mcc-space-2); left: var(--mcc-space-2); display: grid; place-items: center; width: 24px; height: 24px; background: var(--mcc-accent); color: #000; font-weight: 800; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--mcc-space-3); margin-top: var(--mcc-space-3); }
+.card-meta h3 { font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); }
+.shader-note { max-width: 68ch; margin-top: var(--mcc-space-5); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.error-message { padding: var(--mcc-space-4); font-size: var(--mcc-size-small); color: #000; }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--mcc-space-4); }
+#shader-dialog p { margin-bottom: var(--mcc-space-3); font-size: var(--mcc-size-small); }
+.dialog-formula code { font: inherit; padding: var(--mcc-space-1) var(--mcc-space-2); border: 1px solid var(--mcc-rule); background: var(--mcc-surface); }
+@media (max-width: 900px) { .shader-workbench { grid-template-columns: minmax(0, 1fr); } .shader-results { order: -1; } }

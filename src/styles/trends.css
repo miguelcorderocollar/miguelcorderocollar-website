@@ -1,0 +1,46 @@
+/* Trends: two signals per row. Each card names the signal, then shows its chart. */
+.trend-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid var(--mcc-rule); border-width: 1px 0 0 1px; }
+.trend-card { display: grid; align-content: start; gap: var(--mcc-space-5); min-width: 0; padding: var(--mcc-space-5) var(--mcc-space-5) var(--mcc-space-4); border: solid var(--mcc-rule); border-width: 0 1px 1px 0; }
+.trend-card.is-hidden { display: none; }
+.trend-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--mcc-space-2) var(--mcc-space-4); }
+.trend-card__top h3 { font-size: var(--mcc-size-h2); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: var(--mcc-leading-snug); overflow-wrap: anywhere; }
+.trend-card__personal { grid-column: 1; grid-row: 2; display: flex; align-items: baseline; gap: var(--mcc-space-2); font-size: var(--mcc-size-small); }
+.trend-card__personal::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--mcc-accent); transform: translateY(-1px); }
+.trend-card__actions { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: flex; flex-wrap: wrap; justify-content: end; gap: var(--mcc-space-1) var(--mcc-space-4); font-size: var(--mcc-size-small); }
+.trend-card__actions a { color: inherit; text-decoration: underline; text-decoration-color: var(--mcc-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; padding: var(--mcc-space-1) 0; }
+.trend-card__actions a:hover { text-decoration-color: var(--mcc-accent); }
+.chart-frame { min-width: 0; }
+.chart-readout { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-label); color: var(--mcc-muted); min-height: 1.5em; }
+
+/* Chart: the whole series in ink, the years I cared in orange. */
+.trend-chart { touch-action: pan-y; }
+.trend-chart .chart-line { stroke-linejoin: round; }
+.trend-chart .chart-line--all { stroke: var(--mcc-rule-strong); }
+.chart-marker { stroke: var(--mcc-accent); stroke-width: 1; }
+.chart-marker--end { stroke: var(--mcc-muted); stroke-dasharray: 3 3; }
+.chart-marker-point { fill: var(--mcc-accent); }
+.chart-marker-point--end { fill: var(--mcc-ink); }
+.chart-marker-label { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; fill: var(--mcc-ink); }
+.chart-crosshair { stroke: var(--mcc-ink); stroke-width: 1; }
+.chart-focus-point { fill: var(--mcc-paper); stroke: var(--mcc-ink); stroke-width: 2; }
+.chart-hit-area { fill: transparent; cursor: crosshair; }
+.chart-hit-area:focus-visible { outline: var(--mcc-focus); outline-offset: 2px; }
+
+/* Until the script has drawn the real charts, the plain ones from the page stay out of sight, so nothing swaps on screen. */
+.has-js .trend-list:not(.is-live) .chart-frame svg { visibility: hidden; }
+/* A chart is drawn the first time it comes into view: the line runs from left to right, then the orange period, then its marker. */
+.chart-draw:not(.is-seen) :is(.chart-line, .chart-marker, .chart-marker-point, .chart-marker-label) { visibility: hidden; }
+.chart-draw.is-drawing .chart-line { stroke-dasharray: 1; animation: chart-line 1200ms cubic-bezier(.45, 0, .2, 1) both; }
+.chart-draw.is-drawing .chart-line--window { animation-duration: 700ms; animation-delay: 1100ms; }
+.chart-draw.is-drawing :is(.chart-marker, .chart-marker-point, .chart-marker-label) { animation: chart-mark 240ms steps(4, end) 1750ms both; }
+@keyframes chart-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes chart-mark { from { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .trend-list { grid-template-columns: minmax(0, 1fr); }
+  .trend-card { padding-inline: var(--mcc-space-4); }
+}
+@media (max-width: 480px) {
+  .trend-card__top { grid-template-columns: minmax(0, 1fr); }
+  .trend-card__actions { grid-column: 1; grid-row: auto; justify-content: start; }
+}

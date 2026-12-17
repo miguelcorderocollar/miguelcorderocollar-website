@@ -97,27 +97,17 @@ Heriot-Watt University (Edinburgh) · Polytechnic University of Madrid · Techni
 
 ## Selected Projects
 
-At work, I build AI prototypes and demos, agents, API integrations and internal tools. [More about my work](#experience)
+At work, I build AI prototypes and demos, agents, API integrations and internal tools.
 
-### Omatinta
+### Loadglass
 
-**Omarchy plugin**
+**Desktop app, terminal UI, CLI and Omarchy plugin**
 
-Generate and upscale wallpapers that match your Omarchy themes, using your own images and references.
+See which skills, MCP servers and plugins each AI coding agent on your machine actually loads.
 
-Batch generation across themes, image editing and upscaling, using your own provider keys.
+From the same view you can turn an item off for one agent, remove it or keep a single copy of a duplicate. Every change is shown as a dry run first. One Rust CLI powers the macOS and Linux desktop apps, the terminal UI and the Omarchy plugin.
 
-[Omarchy plugin store](https://plugins.omarchy.org/plugin.html?id=mikelon797.omatinta) · [Source](https://github.com/miguelcorderocollar/omatinta) · [Video](https://youtu.be/XRjEWeYvvDM)
-
-### Zendesk applications
-
-**Internal tools · 2022–2025**
-
-A collection of applications built around the daily work of administering a Zendesk workspace.
-
-Includes an AI playground, an OCR file previewer and a Zendesk-SAP data validator.
-
-
+[Website](https://loadglass.miguelcorderocollar.com) · [Source](https://github.com/miguelcorderocollar/loadglass) · [Download](https://github.com/miguelcorderocollar/loadglass/releases/latest)
 
 ### ExtractMD
 
@@ -128,6 +118,16 @@ Turn webpages, YouTube transcripts and Hacker News threads into Markdown you can
 I use it every day to save useful content as Markdown.
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/extractmd/dbopkomdhgkkicbndimnooalbfcbhodp) · [Source](https://github.com/miguelcorderocollar/ExtractMD)
+
+### Zendesk applications
+
+**Internal tools · 2022–2025**
+
+A collection of applications built around the daily work of administering a Zendesk workspace.
+
+Includes an AI playground, an OCR file previewer and a Zendesk-SAP data validator.
+
+
 
 ### Endless AI Quiz
 
@@ -187,7 +187,7 @@ Review status checked 2026-10-19.
 Techno-optimism, Artificial Intelligence, Software Development, open source & building in public, Electric Vehicles, UI/UX Design, startups, and the broader tech industry
 
 **Knowledge**<br>
-Investing, Economics, Gardening, Cooking and Food Science, and Philosophy
+Philosophy, Economics, Investing, Gardening, and Cooking and Food Science
 
 **Sports**<br>
 Snowboarding, Hiking, Gym, and in the past tennis and basketball

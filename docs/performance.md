@@ -8,21 +8,22 @@ How the site stays fast, and what to do when adding to it.
 - **Never resample a finished halftone.** Resizing the dot grid creates moiré. Only the codec changes, never the pixel dimensions.
 - Quality: AVIF **60**, WebP **75**. At AVIF 50 and below the dot grid starts to smear, so 60 is the floor. Both are set in `scripts/image_variants.py`.
 - People portraits: `python3 scripts/build_people_portraits.py` renders a lossless master per person and writes both formats. The data in `people/people-data.json` keeps the `.webp` path; the page derives the `.avif` path from it.
-- Other images (homepage hero, brand portrait preview): add the master to `MASTERS` in `scripts/build_site_images.py` and run it.
+- Other images (the mountain banner on the Brand page and in articles, brand portrait preview): add the master to `MASTERS` in `scripts/build_site_images.py` and run it.
+- The homepage mountain is drawn live in dots by `<mcc-dots kind="photo">`, so it reads a plain greyscale source instead of a finished halftone: `public/images/bg/mountains-dots.webp` (960 × 274, about 72 KB). It deliberately skips the shader pipeline, because the element does the halftone in the browser. Source: Miguel's own photograph, `public/images/bg/mountains.jpg`. Recipe: `magick public/images/bg/mountains.jpg -resize 960x -colorspace Gray -clahe 12.5x25%+128+2.2 -gamma 1.15 -sigmoidal-contrast 4x45% -quality 78 public/images/bg/mountains-dots.webp`. Without JavaScript the page shows the finished halftone, `mountains-after-hours`.
 - Below-the-fold images use `loading="lazy"` and `decoding="async"`. Every `<img>` has `width` and `height`.
 - The hero has no `fetchpriority="high"`. Tested on Vercel, raising it made the image compete with the render-blocking CSS for the first round trip; at default priority both first paint and LCP were the same or better.
-- People portraits fade in once decoded (`revealWhenLoaded` in `public/people/people.js`, styles in `public/collections.css`). Cached images never go transparent, and reduced motion shortens the fade to 80ms.
+- People portraits are drawn live in dots from a 320px greyscale WebP per person (about 13 KB each, `public/images/people/dots/`). They are static (`still`), so they cost one draw each, not an animation loop.
 
 ## Fonts
 
-- JetBrains Mono ships as WOFF2: a Latin subset per weight (about 22 KB) and a full font that downloads only if a character outside the subset appears. The old 270 KB TTFs remain for the CV and social-image scripts.
+- JetBrains Mono ships as WOFF2: a Latin subset per weight (about 22 KB) and a full font that downloads only if a character outside the subset appears. The CV and social-image scripts read the 270 KB TTFs from the kit package in `node_modules`; pages never load them.
 - Fonts are **not** preloaded. Preloading 45 KB of fonts alongside the CSS overflowed the first TCP round trip on a new connection and delayed first paint by about 100 ms. Fonts are requested as soon as the CSS arrives, and `font-display: swap` shows text in the fallback monospace (near-identical metrics) meanwhile.
-- The `@font-face` rules live in the vendored `public/assets/personal-style/personal-style.css`. Port this change to the maintained `miguel-personal-style` checkout so the next sync does not undo it.
+- The `@font-face` rules live in `src/styles/fonts.css` and point at `public/fonts/`. They are loaded after the kit's CSS and replace its TTF rules, because the kit package ships TTF only. Remove this override once the kit ships WOFF2 itself.
 - A new font version needs a new filename, because font files are cached for a year.
 
 ## Stylesheets
 
-`SiteLayout.astro` inlines the shared base styles (`reset`, `personal-style`, `motion`, `homepage`; about 4 KB compressed) because they are identical everywhere and come first in the cascade. Only a leading run is inlined, so the order against the linked page, `collections.css` and `site.css` never changes. A page has 3 render-blocking stylesheet requests instead of 7. The inlined CSS is read with Vite `?raw` imports, and relative `url()`s are rewritten to absolute paths.
+`SiteLayout.astro` imports the kit's CSS, the font rules and `src/styles/site.css`; each page imports its own stylesheet from `src/styles/`. Astro bundles them in import order, so the kit always comes first and a page needs one or two stylesheet requests. Small page stylesheets are inlined by Astro.
 
 ## Caching (`vercel.json`)
 

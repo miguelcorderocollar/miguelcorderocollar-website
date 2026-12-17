@@ -8,7 +8,7 @@ The collection works without JavaScript. JavaScript adds category filters with s
 
 Sources for the proposed additions are the linked public repositories, their READMEs and demo links. Review states were checked on 19 October 2026. Endless AI Quiz is marked in development based on Miguel's assessment. Earlier work comes from the existing homepage and CV. The homepage selection and the general note about innovation work follow Miguel's feedback in this chat.
 
-Presentation follows the [Miguel Personal Style](https://github.com/miguelcorderocollar/miguel-personal-style) collection row and filter examples, with the site's existing vendored typography, tokens and motion helper. Homepage entries use the same native disclosures as Education and Experience.
+Presentation follows the [Miguel Personal Style](https://github.com/miguelcorderocollar/miguel-personal-style) collection row and filter examples, with typography, tokens and the motion helper from the pinned kit package. Homepage entries use the same native disclosures as Education and Experience.
 
 ## Project images
 

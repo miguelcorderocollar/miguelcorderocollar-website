@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageOpener from '../../components/PageOpener.astro';
 import Projects from '../../components/Projects.astro';
 import StructuredData from '../../components/StructuredData.astro';
 import projectData from '../../../projects/projects.json';
@@ -17,22 +18,19 @@ const schema = {
   },
 };
 ---
-<SiteLayout title="Projects | Miguel Cordero Collar" description="Apps, reusable tools, agent skills and open source contributions by Miguel Cordero Collar." bodyClass="mcc-style mcc-dark projects-page" styles={["/reset.css", "/assets/personal-style/personal-style.css", "/assets/personal-style/motion.css", "/homepage.css", "/projects/projects.css"]}>
+<SiteLayout page="projects" title="Projects | Miguel Cordero Collar" description="Apps, reusable tools, agent skills and open source contributions by Miguel Cordero Collar.">
 <StructuredData slot="head" value={schema} />
 
-
-
-    <main id="main-content">
-      <header class="projects-heading">
-        <div><h1 class="mcc-title">Projects<span class="title-period">.</span></h1></div>
-        <p>Apps, reusable tools, and contributions<br class="desktop-break" /> to the software I use.</p>
-      </header>
+    <PageOpener form="cube" kicker="Something built" title="Projects" period>
+      <p>Apps, reusable tools, and contributions<br class="desktop-break" /> to the software I use.</p>
+    </PageOpener>
+    <main id="main-content" class="shell">
       <Projects />
-      <footer class="projects-footer">
+      <footer class="page-end">
         <a href="/#projects">← Back to the CV</a>
         <a href="https://github.com/miguelcorderocollar">More on GitHub <span aria-hidden="true">↗</span></a>
       </footer>
     </main>
-    <script is:inline type="module" src="/projects/projects.js"></script>
+    <script>import '../../scripts/projects.js';</script>
 
 </SiteLayout>

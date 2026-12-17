@@ -1,0 +1,15 @@
+---
+// A native dialog in the kit's frame: a small label, a title and a close control.
+interface Props { id: string; label: string; title: string; labelId?: string; closeLabel: string; contentId?: string; contentClass?: string }
+const { id, label, title, labelId, closeLabel, contentId, contentClass = 'dialog-content' } = Astro.props;
+---
+<dialog id={id} class="mcc-dialog site-dialog" aria-labelledby={`${id}-heading`}>
+  <div class="dialog-heading-row">
+    <div>
+      <p id={labelId} class="mcc-kicker">{label}</p>
+      <h2 id={`${id}-heading`} class="mcc-dialog-title">{title}</h2>
+    </div>
+    <form method="dialog" class="dialog-close-row"><button type="submit" class="dialog-close" aria-label={closeLabel}></button></form>
+  </div>
+  <div id={contentId} class={`${contentClass} mcc-prose`}><slot /></div>
+</dialog>

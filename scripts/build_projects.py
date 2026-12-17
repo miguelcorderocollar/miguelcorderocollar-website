@@ -23,7 +23,7 @@ def main():
         if project['group'] not in data['groups']:
             raise ValueError(f'Unknown project group: {project["group"]}')
     lookup = {p['id']: p for p in projects + data['homepageHighlights']}
-    markdown = f'## Selected Projects\n\n{data["workNote"]} [More about my work](#experience)\n\n'
+    markdown = f'## Selected Projects\n\n{data["workNote"]}\n\n'
     for project_id in data['homepage']:
         project = lookup[project_id]
         markdown += f'### {project["name"]}\n\n**{project["type"]}**'

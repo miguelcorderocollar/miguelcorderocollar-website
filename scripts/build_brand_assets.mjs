@@ -22,7 +22,7 @@ const files = new Map([
   ['/__sources/website-banner.png', path.join(publicDir, 'images/bg/mountains-after-hours.png')],
   ['/scripts/brand-renderer.js', path.join(root, 'scripts/brand-renderer.js')],
   ...['halftone.js', 'image-rendering.js', 'mark.svg'].map(name => [
-    `/assets/personal-style/${name}`, path.join(publicDir, 'assets/personal-style', name),
+    `/assets/personal-style/${name}`, path.join(root, 'node_modules/miguel-personal-style/skills/miguel-personal-style/assets', name),
   ]),
 ]);
 const expected = {
@@ -78,7 +78,7 @@ try {
       rendered.set(name, Buffer.from(png, 'base64'));
     }
   }
-  rendered.set('logo.svg', await fs.readFile(path.join(publicDir, 'assets/personal-style/mark.svg')));
+  rendered.set('logo.svg', await fs.readFile(path.join(root, 'node_modules/miguel-personal-style/skills/miguel-personal-style/assets/mark.svg')));
   const output = path.join(publicDir, 'brand/assets');
   await fs.mkdir(output, {recursive:true});
   // Finish rendering everything before replacing the public exports.

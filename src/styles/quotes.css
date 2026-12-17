@@ -1,0 +1,50 @@
+/* Quotes: a ruled notebook to browse, or one large quote at a time. */
+.mode-switcher { margin-top: var(--mcc-space-6); border-top: 0; }
+.result-count { font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); }
+/* Real borders: the list draws top and left, each card its right and bottom. An empty last cell stays paper. */
+.quote-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid var(--mcc-rule); border-width: 1px 0 0 1px; }
+.quote-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--mcc-space-5); min-width: 0; padding: var(--mcc-space-6); border: solid var(--mcc-rule); border-width: 0 1px 1px 0; }
+.quote-card.is-hidden { display: none; }
+.quote-card blockquote p, .random-quote blockquote p { font-weight: 800; letter-spacing: var(--mcc-tracking-snug); line-height: 1.3; text-wrap: pretty; white-space: pre-line; }
+.quote-card blockquote p { max-width: 34ch; font-size: clamp(var(--mcc-size-h3), 1.7vw, var(--mcc-size-h2)); }
+/* Long quotes are set smaller, so they read as text and do not tower over their neighbours. */
+.quote-card:is(.is-long, [data-length="long"]) blockquote p { max-width: 46ch; font-size: var(--mcc-size-h3); line-height: 1.4; }
+.quote-card:is(.is-very-long, [data-length="very-long"]) blockquote p { max-width: 56ch; font-size: var(--mcc-size-lead); font-weight: 600; line-height: 1.55; letter-spacing: 0; }
+.quote-card blockquote p::before, .random-quote blockquote p::before { content: "“"; }
+.quote-card blockquote p::after, .random-quote blockquote p::after { content: "”"; }
+.quote-card blockquote footer, .random-quote blockquote footer { margin-top: var(--mcc-space-4); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.quote-author { font-style: normal; }
+.quote-actions { display: flex; justify-content: end; align-items: center; gap: var(--mcc-space-3); min-height: 28px; font-size: var(--mcc-size-label); }
+/* Copy and the translation switch are icons, and they only show on the quote you are on. Touch screens have no hover, so there it stays visible. */
+.quote-copy-button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--mcc-muted); cursor: pointer; }
+.quote-copy-button:hover { color: var(--mcc-ink); }
+@media (hover: hover) {
+  .quote-card .quote-actions button { opacity: 0; transition: opacity 120ms var(--mcc-ease-out, ease-out); }
+  /* The translation switch stays in view while the original is showing, so you can always switch back. */
+  .quote-card:hover .quote-actions button, .quote-card:focus-within .quote-actions button, .quote-card .quote-actions button[aria-pressed="true"] { opacity: 1; }
+}
+.quote-actions .mcc-text-button { font-size: var(--mcc-size-label); color: var(--mcc-muted); }
+.quote-actions .mcc-text-button:hover, .quote-actions .mcc-text-button[aria-pressed="true"] { color: var(--mcc-ink); }
+.quote-list .empty-state, .quote-list .error-state { padding-inline: var(--mcc-space-6); }
+
+/* Random: the kit's pull quote, as large as the page allows. The orange rule marks the one quote on screen. */
+.random-mode { padding-top: var(--mcc-space-7); }
+.random-topline { display: flex; justify-content: space-between; align-items: baseline; gap: var(--mcc-space-4); }
+.random-quote { display: flex; flex-direction: column; justify-content: center; gap: var(--mcc-space-5); min-height: min(52vh, 460px); margin-block: var(--mcc-space-6); padding: var(--mcc-space-2) 0 var(--mcc-space-2) var(--mcc-space-6); border-left: 3px solid var(--mcc-accent); }
+.random-quote blockquote p { max-width: 24ch; font-size: clamp(28px, 5.2vw, 72px); letter-spacing: var(--mcc-tracking-tight); line-height: 1.1; }
+.random-quote.is-long blockquote p { max-width: 40ch; font-size: clamp(20px, 2.6vw, 36px); line-height: 1.25; }
+.random-quote blockquote footer { margin-top: var(--mcc-space-5); font-size: var(--mcc-size-lead); }
+.random-quote .quote-actions { justify-content: start; }
+.random-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mcc-space-3) var(--mcc-space-5); }
+.keyboard-hint { font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.keyboard-hint kbd { font: inherit; font-size: var(--mcc-size-label); border: 1px solid var(--mcc-rule-strong); border-bottom-width: 2px; padding: 0 var(--mcc-space-1); }
+
+@media (max-width: 700px) {
+  .quote-list { grid-template-columns: minmax(0, 1fr); }
+  .quote-card { padding: var(--mcc-space-5) var(--mcc-space-4); }
+  .random-quote { padding-left: var(--mcc-space-4); min-height: 0; }
+  .keyboard-hint { display: none; }
+}
+
+/* "A文" is an icon. The text font has no CJK glyphs, so asking it would fetch the full font files for nothing. */
+.quote-translation-glyph { font-family: system-ui, sans-serif; }
