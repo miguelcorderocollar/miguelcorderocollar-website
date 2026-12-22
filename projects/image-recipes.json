@@ -31,6 +31,14 @@
       "inset": 36
     },
     {
+      "id": "wordcount",
+      "source": "images/projects/source/wordcount.svg",
+      "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/wordcount/5f877b2a525ab3b0a5abfcf46b27f98aa876cf72/public/icon.svg",
+      "credit": "Miguel Cordero Collar, Wordcount project icon",
+      "sourcePage": "https://github.com/miguelcorderocollar/wordcount/blob/5f877b2a525ab3b0a5abfcf46b27f98aa876cf72/public/icon.svg",
+      "inset": 36
+    },
+    {
       "id": "omatinta",
       "source": "images/projects/source/omatinta.svg",
       "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/omatinta/7ad7d877715cceb5e3c1a490d088618a2b8a7263/assets/omatinta.svg",
