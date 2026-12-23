@@ -93,6 +93,36 @@
       "homepageNote": "Curated questions across 14 categories, with a weekly challenge and a related mobile app."
     },
     {
+      "id": "wordcount",
+      "name": "Wordcount",
+      "group": "apps",
+      "type": "Web app · PWA",
+      "summary": "Find out how many English words you know, with a likely range and a CEFR level.",
+      "tags": [
+        "Language",
+        "Learning"
+      ],
+      "details": [
+        "Four test lengths, from 24 words in about 3 minutes to one that stops when it is sure enough. Results sit next to published figures for native speakers and learners, and a link challenges a friend with the same words. Practice mode brings back the words you miss.",
+        "The bank has 1,698 words sampled from the 43,000 most common, written and checked by AI agents using open dictionaries. No accounts and no database: scoring runs in the browser. Built with Next.js."
+      ],
+      "links": [
+        {
+          "label": "Take the test",
+          "url": "https://wordcount.miguelcorderocollar.com"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/wordcount"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/481Gqg8G6FQ"
+        }
+      ],
+      "image": "images/projects/processed/wordcount.webp"
+    },
+    {
       "id": "omatinta",
       "name": "Omatinta",
       "group": "linux",
