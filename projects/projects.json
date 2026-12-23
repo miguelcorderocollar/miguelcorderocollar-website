@@ -114,6 +114,10 @@
         {
           "label": "Source",
           "url": "https://github.com/miguelcorderocollar/wordcount"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/481Gqg8G6FQ"
         }
       ],
       "image": "images/projects/processed/wordcount.webp"
