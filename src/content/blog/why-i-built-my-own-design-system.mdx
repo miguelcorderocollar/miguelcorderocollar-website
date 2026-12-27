@@ -1,0 +1,58 @@
+---
+title: "Constraints are beautiful: why I built my own design system"
+description: One typeface, one orange and a grid of dots. I decided once what my projects look like, so I can spend the time on the ideas.
+published: 2026-12-27
+tags:
+  - design
+  - ai
+draft: false
+slug: why-i-built-my-own-design-system
+---
+
+import YouTubeVideo from '../../components/YouTubeVideo.astro';
+
+When I was learning Photoshop, [no letter was safe](/blog/preparing-for-ai-my-whole-life/). I filled them with stripes, dots and anything else that would fit. Now everything I design starts from one typeface, black, white and a single orange.
+
+Those choices are my design system: a set of decisions about how things look, with the parts to build them. I made it so that I only had to decide once. Here it is in 76 seconds, told by an orange pixel.
+
+<YouTubeVideo id="KEcq7lAySOo" title="My design system: constraints are beautiful">
+  The video is made with the design system too.
+</YouTubeVideo>
+
+## Too much choice
+
+Choosing a look is fun, and it always comes at the worst moment. The idea is fresh, I should be building it, and I'm comparing fonts.
+
+AI added a new problem. Models have become good at design, but ask one for a website and you'll often get the page it gives everybody: polished, pleasant and impossible to remember. Ask for something different and it will happily invent a new style every time. I didn't want my projects to look generic, and I didn't want each one to look like it came from a different person.
+
+With most of the choices gone, I look harder at the ones that are left: what goes first, how much space it needs, what I can remove. That's what I find beautiful about constraints. A page with one font and one colour is only good if the order and the spacing are right.
+
+## A few rules
+
+**One typeface.** JetBrains Mono was drawn for reading code, and I've been looking at it on my own computer for so long that it feels like home.
+
+**One orange.** I'd love to tell you what it means, but I just like it. It marks the thing you should look at. If two things are orange, I have to decide which one matters.
+
+**Black first.** I use dark mode everywhere, and when a website doesn't have one, my own browser extension forces it. I blame all those nights studying for exams. In low light I can focus, and my eyes thank me. If you prefer white, there's a switch at the top of this page.
+
+**Dots that stay in place.** Every drawing sits on a fixed grid, and a dot can only grow or shrink. So a mountain and a face are made of the same thing. Move your pointer over this sphere: the light follows it, but no dot ever leaves its spot.
+
+<figure class="article-dots">
+  <mcc-dots kind="sphere" light="pointer" pointer="body" accent="scan" label="A sphere drawn in dots. The light follows the pointer and an orange slice passes through it."></mcc-dots>
+</figure>
+
+There's also a list of things to leave out: shadows, glow, rounded cards, a second font. Much of the look comes from what isn't there.
+
+## Agents read it too
+
+Most of what I make now, I make with AI agents, and an agent doesn't know my taste. So the design system is also a skill: a folder with the rules, the examples and the code, which an agent reads before it draws anything. What it brings back usually looks like mine from the first version.
+
+It's also where my corrections go. The page that presents the system used to be full of nice sentences that said nothing. I cut them, and now there's a rule that every line has to add something. With luck, I won't have to give that note again.
+
+## Where it came from, and where it goes
+
+It started on this website. In September I wrote a small [shader](/shader/) that turns photos into dots, and with the font and a bit of orange the site began to have a look of its own. In October I moved those decisions to their own repository, so that other projects could use them. In December I rebuilt the website from it, so the place it came from is now one more project that uses it.
+
+The browser extension follows it too, and so do my videos and the theme on my computer. But it isn't for everything. [Loadglass](https://loadglass.miguelcorderocollar.com), my app for seeing what coding agents load, looks different, because it's a product with a personality of its own.
+
+You can [play with the whole system](https://style.miguelcorderocollar.com) or [read the source](https://github.com/miguelcorderocollar/miguel-personal-style). I still have the Photoshop files with the patterned letters. None of them would pass the rules, and I love them anyway.

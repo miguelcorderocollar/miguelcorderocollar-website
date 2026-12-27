@@ -1,0 +1,9 @@
+---
+// A YouTube video that loads only when the reader gets near it, from the domain that sets no cookies before playing.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<figure class="article-video">
+  <iframe src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`} title={title} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><slot /> <a href={`https://youtu.be/${id}`}>Watch on YouTube</a></figcaption>
+</figure>
