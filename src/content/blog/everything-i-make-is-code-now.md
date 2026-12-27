@@ -9,11 +9,14 @@ draft: true
 slug: everything-i-make-is-code-now
 ---
 
-My aunt makes ceramics, and this week I designed a stamp so she can sign them. An AI agent traced her signature from a photo and wrote the model for a 3D printer. I never opened a design program. The whole stamp is a text file, and these are two of its lines:
+My aunt makes ceramics, and this week I designed a stamp so she can sign them. An AI agent traced her signature from a photo and wrote the model for a 3D printer. I never opened a design program. The whole stamp is a text file, and these are two of its settings:
 
 ```
-ancho_final = 35;   // width of the signature on the finished piece, in mm
-merma = 10;         // how much the clay shrinks when it's fired, in %
+// width of the signature, in mm
+ancho_final = 35;
+
+// how much the clay shrinks, in %
+merma = 10;
 ```
 
 If her clay shrinks a bit more, I change the 10 to a 12 and I have a new stamp.

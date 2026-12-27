@@ -122,6 +122,8 @@ html:not(.has-js) .article-copy-md { display: none; }
 .article-prose pre { margin-block: 32px; padding: 20px 24px; border: 1px solid var(--mcc-rule); background: var(--mcc-surface) !important; overflow-x: auto; font-size: .9375rem; line-height: 1.75; tab-size: 2; }
 .article-prose pre[data-language]:not([data-language="plaintext"])::before { content: attr(data-language); display: block; margin: -20px -24px 18px; padding: 8px 24px; border-bottom: 1px solid var(--mcc-rule); color: var(--mcc-muted); font-size: .875rem; }
 .article-prose pre code { font-size: 1em; }
+.article-prose .astro-code, .article-prose .astro-code span { color: var(--shiki-dark); }
+.mcc-light .article-prose .astro-code, .mcc-light .article-prose .astro-code span { color: var(--shiki-light); }
 .article-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: 32px; font-size: .9375rem; line-height: 1.65; }
 .article-prose th, .article-prose td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--mcc-rule); min-width: 120px; }
 .article-prose th { color: var(--mcc-ink); font-weight: 600; border-color: var(--mcc-ink); }
