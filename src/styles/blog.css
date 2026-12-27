@@ -119,6 +119,17 @@ html:not(.has-js) .article-copy-md { display: none; }
 .article-prose blockquote strong { color: var(--mcc-ink); }
 .article-prose :not(pre) > code { font-family: inherit; font-size: .9em; background: var(--mcc-surface); border: 1px solid var(--mcc-rule); padding: 1px 6px; }
 .article-prose .mcc-code { margin-block: 32px; font-size: .9375rem; }
+/* A picture that stands alone: smaller than the text, and the popup shows the rest. */
+.image-popup--caption { max-width: min(400px, 72%); margin-block: 40px; }
+.article-prose .image-popup--caption .mcc-thumb img { margin: 0; height: auto; }
+.article-prose .image-popup-caption, .article-prose .image-popup-caption p { margin: 0; font-size: .875rem; line-height: 1.6; color: var(--mcc-muted); }
+.article-prose .image-popup-caption { margin-top: 12px; }
+/* A code block with a small picture beside it; the picture drops below on a phone. */
+.article-beside { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 16px; margin-block: 32px; }
+.article-prose .article-beside > .mcc-code { margin: 0; }
+.article-beside .image-popup, .article-beside .mcc-thumb { height: 100%; }
+.article-beside .mcc-thumb { position: relative; }
+.article-prose .article-beside .mcc-thumb img { position: absolute; inset: 0; height: 100%; margin: 0; }
 .article-prose .mcc-code-head { margin: 0; font-size: .8125rem; }
 .article-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: 32px; font-size: .9375rem; line-height: 1.65; }
 .article-prose th, .article-prose td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--mcc-rule); min-width: 120px; }
@@ -196,6 +207,8 @@ html:not(.has-js) .article-copy-md { display: none; }
   .blog-article-page .article-prose h2 { font-size: 1.375rem; margin-top: 48px; padding-top: 24px; }
   .blog-article-page .article-prose h3 { font-size: 1.1875rem; }
   .article-prose .mcc-code { font-size: .875rem; }
+  .article-beside { grid-template-columns: minmax(0, 1fr); }
+  .article-beside .mcc-thumb { height: auto; aspect-ratio: 3 / 2; }
   .article-prose blockquote { padding-left: 18px; font-size: 1rem; }
   .article-pager { grid-template-columns: 1fr; gap: 0; }
   .article-pager-newer { grid-column: auto; text-align: left; }

@@ -64,8 +64,6 @@ html:not(.has-js) .js-only { display: none !important; }
 .mcc-dialog.site-dialog { max-width: 560px; max-height: min(86dvh, 720px); overflow: auto; }
 .dialog-heading-row { display: flex; align-items: start; justify-content: space-between; gap: var(--mcc-space-4); }
 .dialog-heading-row .mcc-dialog-title { margin-top: var(--mcc-space-3); }
-.dialog-close { flex: none; width: 32px; height: 32px; border: 1px solid var(--mcc-rule-strong); background: none; cursor: pointer; background-image: linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); background-size: 12px 12px; background-position: center; background-repeat: no-repeat; }
-.dialog-close:hover { border-color: var(--mcc-ink); }
 .site-dialog .mcc-prose { font-size: var(--mcc-size-small); }
 .site-dialog .mcc-prose h3 { margin: var(--mcc-space-5) 0 var(--mcc-space-2); font-size: var(--mcc-size-label); font-weight: 500; letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
 .site-dialog .mcc-prose h3:first-child { margin-top: 0; }

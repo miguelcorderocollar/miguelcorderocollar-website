@@ -1,0 +1,39 @@
+---
+// A small picture that opens a large one with its details. `src` is a path without extension:
+// `<src>.avif` and `<src>.webp` are the large picture, `<src>-thumb.webp` the small one.
+// `caption` also shows the text under the small picture, for one that stands alone in an article.
+interface Props { src: string; alt: string; title: string; width: number; height: number; caption?: boolean; facts?: Record<string, string> }
+const { src, alt, title, width, height, caption = false, facts = {} } = Astro.props;
+const headingId = `image-${src.split('/').pop()}`;
+---
+<div class:list={['image-popup', { 'image-popup--caption': caption }]}>
+  <a class="mcc-thumb" href={`${src}.webp`} aria-haspopup="dialog" aria-label={`Open the image: ${title}`} data-image-popup><img src={`${src}-thumb.webp`} alt="" loading="lazy" decoding="async" /></a>
+  {caption && <div class="image-popup-caption"><slot /></div>}
+  <dialog class="mcc-dialog mcc-dialog--image" style={`--mcc-image-ratio:${(width / height).toFixed(3)}`} aria-labelledby={headingId}>
+    <picture>
+      <source srcset={`${src}.avif`} type="image/avif" />
+      <img src={`${src}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    </picture>
+    <div class="mcc-dialog-details">
+      <h2 class="mcc-dialog-title" id={headingId}>{title}</h2>
+      <div class="mcc-dialog-text"><slot /></div>
+      {Object.keys(facts).length > 0 && <dl class="mcc-facts">{Object.entries(facts).map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
+    </div>
+    <form method="dialog"><button class="mcc-dialog-close" aria-label="Close the image"></button></form>
+  </dialog>
+</div>
+
+<script>
+  import { bindDialogs, openDialog } from '../scripts/motion.js';
+  document.querySelectorAll<HTMLAnchorElement>('[data-image-popup]').forEach(link => {
+    const dialog = link.parentElement!.querySelector('dialog')!;
+    // Out of the article, so its text styles do not reach the popup.
+    document.body.append(dialog);
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      openDialog(dialog);
+    });
+  });
+  bindDialogs();
+</script>

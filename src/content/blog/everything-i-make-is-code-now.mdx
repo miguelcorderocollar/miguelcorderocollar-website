@@ -9,7 +9,11 @@ draft: false
 slug: everything-i-make-is-code-now
 ---
 
-My aunt makes ceramics, and this week I designed a stamp so she can sign them. An AI agent traced her signature from a photo and turned it into a model for a 3D printer. I never opened a design program. The whole stamp is a text file, and these are two of its settings:
+import ImagePopup from '../../components/ImagePopup.astro';
+
+My aunt makes ceramics, and this week I designed a stamp so she can sign them. An [AI agent](https://en.wikipedia.org/wiki/AI_agent) traced her signature from a photo and turned it into a model for a 3D printer. I never opened a design program. The whole stamp is a text file, and these are two of its settings:
+
+<div class="article-beside">
 
 ```scad title="stamp.scad" {5}
 // width of the signature, in mm
@@ -18,6 +22,12 @@ ancho_final = 35;
 // how much the clay shrinks, in %
 merma = 10;
 ```
+
+<ImagePopup src="/images/blog/stamp" title="The stamp" alt="A 3D render of two blue stamps beside a white clay tile. One stands on its handle, the other lies back to show the raised, mirrored signature. The tile has the same signature pressed into it." width={960} height={520} facts={{ Signature: '35 mm', 'Clay shrinks': '10%', 'Made with': 'OpenSCAD', Picture: 'Blender render' }}>
+  The letters are mirrored, so they read the right way once pressed into the clay.
+</ImagePopup>
+
+</div>
 
 If her clay shrinks a bit more, I change the 10 to a 12 and I have a new stamp.
 
@@ -29,7 +39,7 @@ Code is what agents handle best, and that would be reason enough. But it also fi
 
 Email templates taught me this long before AI. The ones made in a visual editor broke when you moved the wrong box, and nobody could tell you why. The ones written in HTML broke too, but you could look inside and find the problem.
 
-I loved Premiere, but only Premiere knows what's going on in a Premiere project. [My last video](/blog/why-i-built-my-own-design-system/) is 300 lines of code, plus the parts it borrows from my design system. They take up 26 kilobytes, for a film of 70 megabytes, and all you need to open them is a browser. If a scene feels short, I say so, and the agent finds the line. Git, which keeps the history of every file, shows me exactly what changed, so I can try a bad idea and go back.
+I loved Premiere, but only Premiere knows what's going on in a Premiere project. [My last video](/blog/why-i-built-my-own-design-system/) is 300 lines of code, plus the parts it borrows from my design system. They take up 26 kilobytes, for a film of 70 megabytes, and all you need to open them is a browser. If a scene feels short, I say so, and the agent finds the line. [Git](https://git-scm.com/), which keeps the history of every file, shows me exactly what changed, so I can try a bad idea and go back.
 
 ## Say it once
 
@@ -45,7 +55,7 @@ A script then puts a virtual camera where the photographer stood and draws the e
 
 ## Every project leaves something behind
 
-I made that house on Christmas Eve. Before midnight, what the agents had learned was already a skill: a folder of instructions and scripts that any agent can pick up. It says where to find the data, how to measure a wall from a photo and which mistakes to avoid. Two days later another project needed a whole town centre, so now the skill can do that too.
+I made that house on Christmas Eve. Before midnight, what the agents had learned was already a [skill](https://agentskills.io/home): a folder of instructions and scripts that any agent can pick up. It says where to find the data, how to measure a wall from a photo and which mistakes to avoid. Two days later another project needed a whole town centre, so now the skill can do that too.
 
 I have a small library of these now, so new projects rarely start from zero.
 
