@@ -103,6 +103,7 @@ const blogPages = () => ['blog/index.html', ...walk(path.join(out, 'blog')).map(
 const articles = () => blogPages().filter(file => file !== 'blog/index.html');
 const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] ?? [data]; });
 const meta = (html, name) => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+const decode = text => text.replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(code)).replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 
 test('collection datasets include Google-required descriptions, typed creators and the existing license', () => {
@@ -137,7 +138,7 @@ test('every article has consistent canonical, social, and valid BlogPosting + br
     const post = nodes.find(node => node['@type'] === 'BlogPosting');
     const crumbs = nodes.find(node => node['@type'] === 'BreadcrumbList');
     assert.ok(post && crumbs, page);
-    assert.equal(post.headline, html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, '').trim(), `${page} headline must match the visible h1`);
+    assert.equal(post.headline, decode(html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, '').trim()), `${page} headline must match the visible h1`);
     assert.equal(post.url, canonical);
     assert.equal(post.mainEntityOfPage['@id'], canonical);
     assert.match(post.datePublished, iso);

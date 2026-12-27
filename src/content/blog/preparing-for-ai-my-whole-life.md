@@ -5,7 +5,7 @@ published: 2026-12-27
 tags:
   - ai
   - personal
-draft: true
+draft: false
 slug: preparing-for-ai-my-whole-life
 ---
 
