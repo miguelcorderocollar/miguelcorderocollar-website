@@ -34,7 +34,7 @@ The blog is hidden until there is a real article, and sample posts only exist ou
 | --- | --- | --- |
 | `npm run dev` (local development) | shown | shown |
 | Vercel preview and development deployments (`VERCEL_ENV`) | shown | shown |
-| Vercel production, GitHub Pages, a plain `npm run build` | **hidden** | shown |
+| Vercel production, a plain `npm run build` | **hidden** | shown |
 
 `BLOG_SAMPLES=1` forces the samples on (`npm test` sets it so the fixtures are exercised).
 

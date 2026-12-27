@@ -7,7 +7,7 @@ export const isSample = (post: BlogPost) => post.data.tags.includes('sample');
 
 /**
  * Sample posts are visible in local development and on Vercel preview/development
- * deployments, and hidden everywhere else (production, GitHub Pages, a plain
+ * deployments, and hidden everywhere else (production, a plain
  * `npm run build`). `BLOG_SAMPLES=1` forces them on, which the test suite uses.
  */
 /** Drafts (except test fixtures) are previewable in local development only, never in a build. */

@@ -14,7 +14,7 @@ No AI-specific permission or prohibition is currently asserted for search indexi
 
 ## Hosting limitation
 
-The site currently uses GitHub Pages. It serves explicit `.md` representations but does not negotiate the HTML page URL based on `Accept: text/markdown`. Add `Vary: Accept` negotiation only after the hosting layer supports it, keeping HTML as the default response.
+The site is static files on Vercel. It serves explicit `.md` representations but does not negotiate the HTML page URL based on `Accept: text/markdown`. Add `Vary: Accept` negotiation only after the hosting layer supports it, keeping HTML as the default response.
 
 ## Maintaining representations
 

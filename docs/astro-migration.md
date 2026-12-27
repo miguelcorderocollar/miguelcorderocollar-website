@@ -22,21 +22,8 @@ Approved static assets moved to `public/` without changing their public URLs. Pr
 
 The build publishes normal files. No request-time server or Vercel adapter is required. Future-dated articles appear only after a new build following their publication date; there is no scheduler.
 
-## Later Vercel preview
+## Hosting
 
-Local review must finish before deployment. Do not change the production branch or domain as part of creating a preview.
-
-- Import the existing repository as a Vercel Astro project. Use Node.js 24, `npm run build`, and `dist`.
-- Deploy the migration branch as a Preview deployment.
-- Verify directory paths and legacy explicit `index.html` requests, 404 status, image/font loading, brand ZIP, PDF downloads and CV copy.
-- Verify JSON, RSS, sitemap and Markdown responses and their content types. The development server's endpoint headers do not by themselves prove Vercel's static-file headers.
-- Check draft and future routes return 404 and are absent from all feeds and discovery output.
-- Review Hobby eligibility and usage against the site's intended personal use.
-
-## Later production cutover
-
-The repository currently uses `master`, even though discussion referred to main. Confirm the intended production branch at merge time.
-
-After the preview is approved, merge into that branch, verify its Vercel deployment, attach the custom domain and use the exact DNS records Vercel supplies. Preserve unrelated records. Verify apex/www behavior, HTTPS, public assets and deep links before disabling GitHub Pages and removing stale Pages/CNAME settings.
+The move is done. Vercel builds `master` and serves the custom domain, and GitHub Pages was turned off on 27 December 2026.
 
 The custom domain stays `https://miguelcorderocollar.com`. Preview builds intentionally retain this production canonical URL. Header-based `Accept: text/markdown` negotiation remains a separate hosting enhancement; explicit `.md` routes work without it.

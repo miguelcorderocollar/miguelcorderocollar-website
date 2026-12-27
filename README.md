@@ -4,7 +4,7 @@ Personal website, portfolio and Markdown blog, built with Astro. Pages are gener
 
 ## Local development
 
-Use Node.js 22.23.4 or newer. Node.js 24 LTS is suitable for a future Vercel project.
+Use Node.js 22.23.4 or newer. Node.js 24 LTS also works.
 
 ```sh
 npm ci
@@ -37,11 +37,9 @@ Keep homepage profile facts aligned with the full Markdown profile. The curated 
 
 `python3 scripts/build_agent_content.py` remains a compatibility command and now runs the Astro build. It no longer rewrites Markdown files in the source tree.
 
-## Hosting migration
+## Hosting
 
-This branch is for local review. It does not change DNS, disable GitHub Pages, or create a Vercel project. The production branch is currently `master`.
-
-After local approval, import this repository into Vercel with the Astro preset, build command `npm run build`, output directory `dist`, and Node.js 24. `vercel.json` records the static build configuration. First deploy this branch as a preview and verify page paths, Markdown/JSON content types, downloads, HTTPS and domain redirects. Keep the current host until that preview is approved and the domain cutover is verified. See [docs/astro-migration.md](docs/astro-migration.md).
+Vercel hosts the site at <https://miguelcorderocollar.com> and deploys every push to `master`. `vercel.json` records the static build configuration and headers. GitHub Pages is turned off. See [docs/astro-migration.md](docs/astro-migration.md) for the move from Pages.
 
 For repeatable HTTP checks against a running production preview:
 
@@ -51,7 +49,7 @@ node scripts/verify_http.mjs http://127.0.0.1:8001
 python3 scripts/validate_agent_content.py http://127.0.0.1:8001
 ```
 
-The HTTP checker can also inspect the eventual Vercel preview URL.
+The HTTP checker can also inspect a Vercel preview URL.
 
 
 ## Readability checks
