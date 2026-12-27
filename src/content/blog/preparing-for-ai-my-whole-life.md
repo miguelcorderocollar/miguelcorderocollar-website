@@ -17,6 +17,14 @@ I wasn't trying to become a designer. I liked making things, and over the years 
 
 At 18 I got Photoshop, discovered that you could fill a letter with a pattern, and couldn't stop. I made wallpapers, logos and YouTube banners for myself and my friends. At my university residence it was posters and sweatshirts.
 
+<figure>
+  <picture>
+    <source srcset="/images/blog/early-designs.avif" type="image/avif" />
+    <img src="/images/blog/early-designs.webp" alt="Dozens of overlapping stickers made from early designs, with a big hand-drawn plane and the Eiffel Tower on top, surrounded by logos, theatre posters and university sweatshirts." width="1440" height="1320" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>Some of my designs from 2011 to 2019. The plane is where it started.</figcaption>
+</figure>
+
 Video was the same. I made music videos, films for school and, during my internships, clips for social media. Any excuse to open Premiere was a good one. At university I learned some 3D modelling, then followed Blender tutorials on my own just to see how it worked.
 
 Code was the one I wanted more of. My engineering degree had a single programming subject, and I loved it. My next real chance came with my bachelor's thesis, when I built an app and wrote all the CSS inline because I was scared of the stylesheet. Internships as a developer followed, but I had never studied it properly, and making a career of it seemed unlikely.
