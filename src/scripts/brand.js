@@ -1,5 +1,5 @@
 // The kit ships this helper but does not list it in its package exports yet (kit gap), so it is imported by path.
-import { displayImage } from "../../node_modules/miguel-personal-style/skills/miguel-personal-style/assets/image-rendering.js";
+import { displayImage } from "../../node_modules/miguel-personal-style/skills/mikelon-design-system/assets/image-rendering.js";
 
 const formats = {
   linkedin: { src: "/brand/assets/banner-linkedin.png", width: 1584, height: 396, label: "LinkedIn" },

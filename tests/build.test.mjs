@@ -43,6 +43,12 @@ test('Markdown/JSON representations have exact file paths and stay aligned with 
 test('published Markdown becomes an article with headings, code, image, table and metadata', () => {
   const html = read('blog/sample-post/index.html');
   for (const pattern of [/<h1/, /id="start-with-the-task"/, /<pre/, /<table/, /og-default\.jpg/, /application\/ld\+json/, /property="og:type" content="article"/, /rel="canonical" href="https:\/\/miguelcorderocollar.com\/blog\/sample-post\/"/]) assert.match(html, pattern);
+  // Code blocks: title, Copy button and marked line come from the fence's parameters, and each is optional.
+  const blocks = html.match(/<figure class="mcc-code">[\s\S]*?<\/figure>/g);
+  const [titled, plain, command] = blocks;
+  assert.match(titled, /mcc-code-title">example\.js</); assert.match(titled, /data-copy-code/); assert.match(titled, /<mark class="line mcc-code-mark">/);
+  assert.doesNotMatch(plain, /mcc-code-head|data-copy-code|<mark/);
+  assert.match(command, /data-copy-code/); assert.doesNotMatch(command, /mcc-code-head/);
   assert.match(read('blog/sample-post/index.md'), /slug: sample-post/);
   assert.match(read('blog/index.html'), /href="\/blog\/sample-post\/"/);
   assert.match(read('rss.xml'), /https:\/\/miguelcorderocollar.com\/blog\/sample-post\//);

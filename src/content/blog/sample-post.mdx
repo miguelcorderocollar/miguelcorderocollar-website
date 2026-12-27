@@ -51,7 +51,7 @@ Use deeper headings sparingly. Most articles need only two or three levels.
 
 Syntax highlighting works in fenced code blocks. This JavaScript is an illustrative function:
 
-```js
+```js title="example.js" copy {2}
 function describeTask(input) {
   return {
     source: input,
@@ -74,7 +74,7 @@ Configuration can have its own language:
 
 And commands remain easy to copy:
 
-```sh
+```sh copy
 npm ci
 npm run dev
 ```

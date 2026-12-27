@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { shikiConfig } from './src/lib/code-block.mjs';
 
 export default defineConfig({
+  markdown: { shikiConfig },
   integrations: [mdx()],
   site: 'https://miguelcorderocollar.com',
   output: 'static',
