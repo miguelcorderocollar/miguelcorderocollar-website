@@ -27,14 +27,32 @@ export to the adjacent month before the entered boundary; keep that point rather
 than trimming it away. For example, a personal start of `2021-03-01` should use a
 chart beginning no later than `2020-12-01`.
 
-The snapshot workflow remains browser-based:
+### Refresh every signal
 
-1. Open the `sourceUrl` for a signal.
-2. Set the custom date range through the visible date input using the rule above.
-3. Confirm the query type, geography, date range, category, and search property.
-4. Use the chart’s `Download CSV` control.
-5. Convert the CSV into a point list with `python3 scripts/parse_google_trends_csv.py export.csv --query Tesla --url 'EXACT_URL'`.
-6. Update `trends/trends-data.json`, keeping `retrievedAt` and `partialLast` honest.
+Explore needs a Google sign-in, so the values are read in a browser that is already
+signed in. One script reads every chart in about two minutes. It uses the values the
+chart publishes in its accessibility labels, so there are no files to download.
+
+1. Run `python3 scripts/refresh_trends.py collector` to print the script. It takes the
+   queries and start dates from `trends/trends-data.json` and ends every range today.
+2. Open <https://trends.google.com/explore?hl=en-US> while signed in and run the script
+   in the browser console. An agent can run it through the Claude in Chrome extension.
+3. Save the JSON it logs when it finishes. It is also in `window.__trends`. The
+   extension cuts strings at 1,000 characters, so an agent should read one string per
+   signal: `Object.entries(__trends.signals).map(s => JSON.stringify(s))`.
+4. Run `python3 scripts/refresh_trends.py apply FILE`. It updates the values, ranges,
+   source URLs, `partialLast` and `retrievedAt`, and leaves the written text alone.
+
+`apply` writes nothing unless every signal passes. It checks the query, the range, the
+0 to 100 scale, a checksum of the values, and that the shape matches the last snapshot.
+If a shape really changed, look at the chart and pass `--allow-changed ID`. If Google
+shows a CAPTCHA or refuses requests, stop and try again later.
+
+A new signal needs its entry in the JSON first, with a placeholder series.
+
+To refresh one signal by hand, open its `sourceUrl`, check the filters, use the chart’s
+`Download CSV` control and convert it with
+`python3 scripts/parse_google_trends_csv.py export.csv --query Tesla --url 'EXACT_URL'`.
 
 Google’s official Trends API is currently an alpha program with limited access. The page therefore does not call undocumented widget endpoints from the browser. See the reusable `google-trends` skill in the local Codex skills directory for URL parameters, the compact series format, and the reasons not to compare separately scaled requests numerically.
 
