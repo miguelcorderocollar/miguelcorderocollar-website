@@ -29,11 +29,6 @@ His dictation tells you what he means. It is not the text, and it is not a list 
 - **After two or three corrections of the same kind, rewrite the whole piece.** Patching sentence by sentence keeps the old shape.
 - **Freedom of wording is not freedom of facts.** Mark any feeling, motive or claim you added and ask him to confirm it.
 
-An example. He explained that he used to feel limited by deep technical knowledge, naming a cloud platform, and that years of videos about architecture now let him steer AI and ask questions.
-
-- Too close: "Deep technical topics, like [that platform], used to be where I got stuck. Years of watching videos about software architecture gave me enough of the map to steer."
-- Better: "There's plenty I don't know. But I understand enough about how software is built to steer, and to ask for an explanation when I'm lost."
-
 ## Workflow
 
 0. **Prepare.** Fetch and work on a branch from the latest `origin/master`, so he previews the current design. Read the post's GitHub issue if there is one, then his earlier posts, profile and old articles, so you only ask what they don't answer.
@@ -60,8 +55,7 @@ An example. He explained that he used to feel limited by deep technical knowledg
 Add a visual only when it explains something faster than text.
 
 - **Animated or static SVG** (preferred): inline in `.mdx` inside `<figure className="article-diagram-frame">` with `className="article-diagram"`, a `<title>`, `role="img"` and `currentColor` strokes. See `src/content/blog/sample-post.mdx`. Use the site's design system (`miguel-personal-style`: mono type, thin rules, square corners, orange only as a marker). Animate with CSS, keep it subtle, and stop motion under `prefers-reduced-motion`.
-- **Collage or illustration from his own work**: his archives (`~/Pictures/Diseño` for early designs) are often better than anything new. Look through them with contact sheets. Leave out photos of people, phone numbers, names and anything built on someone else's photo, and ask him to confirm he made each piece. Flat graphics keep their colours and skip the shader. Commit the build script, not the sources.
-- **Delegating a visual**: give the subagent the idea of the post, the exact sources, what must stay out, and freedom over the composition. Ask for three different sketches and show them to Miguel before anyone builds a final: the direction is a question of his taste, not yours. Then look at the result up close and send one round of ranked, concrete direction: what to keep, what is wrong, how it should read at 720 and 360 px, on black and on white paper.
+- **Direction first**: show him rough options before building a final visual. The look is a question of his taste.
 - **Images**: photographs go through the shader pipeline in `AGENTS.md` with credit and source documented.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.
