@@ -49,7 +49,7 @@ I made that house on Christmas Eve. Before midnight, what the agents had learned
 
 I have a small library of these now, so new projects rarely start from zero.
 
-Small lessons count as much as big ones. A misspelled name once ruined a whole render of the film, and now a script catches that mistake in a second. If I give the same correction twice, it becomes a rule. And when I saw agents comparing a 3D character with its drawing by staring at pictures, over and over, they got a tool that measures both and says what's wrong in ten lines.
+Small lessons count too. If I give the same correction twice, it becomes a rule. If an agent does the same check by hand again and again, it gets a tool.
 
 One of my skills is about this very habit. It asks agents to finish the job and then make the next one easier: look for a good tool that already exists, and if there isn't one, propose building it. And to think big, because a repeated step can become a script, a script can become a tool, and now and then a tool should become an app.
 
@@ -59,10 +59,10 @@ A finished video doesn't give you much to build on. The code that made it does.
 
 ## The part that isn't code
 
-A script can tell me that a window is ten centimetres off. It can't tell me that a scene is boring.
+A script can tell me that a window is ten centimetres off. It can't tell me if the result is any good.
 
-At one point the film had five shots of people raising their arms. Nothing was broken, but it was the same shot five times. And for the voices, the ones that sounded like a phone video were better than the ones that sounded like actors. No test would have caught either of those.
+That's my job, and it's most of what I do now. It takes taste to feel that something isn't right, and knowledge to say what to do about it. I can turn some of that into rules, but somebody has to notice first.
 
-You need taste to notice, and enough knowledge to say what you want instead. I can turn some of that into rules, but first somebody has to see it. The easier it gets to make things, the more I think that matters. Mine comes from years of making things for fun, which turned out to be [the best preparation I could have had](/blog/preparing-for-ai-my-whole-life/).
+The easier it gets to make things, the more I think this matters. We'll all have the same agents. The difference will be in what we ask them for and what we refuse to accept. My own taste comes from years of making things for fun, which turned out to be [the best preparation I could have had](/blog/preparing-for-ai-my-whole-life/).
 
 My aunt's stamp hasn't touched clay yet. If it comes out wrong, I know which number to change. And the next stamp will start from there.
