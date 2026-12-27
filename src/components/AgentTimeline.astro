@@ -1,0 +1,38 @@
+---
+// An afternoon of agent work as bars, with each message that started it as an orange line below.
+interface Props { start: number; end: number; binMinutes: number; agents: number[]; messages: number[]; ready?: number; readyLabel?: string; label: string }
+const { start, end, binMinutes, agents, messages, ready, readyLabel, label } = Astro.props;
+const at = (minute: number) => `${((minute - start) / (end - start) * 100).toFixed(2)}%`;
+const top = Math.max(...agents);
+const hours = Array.from({ length: Math.floor((end - start) / 60) + 1 }, (_, i) => start + i * 60);
+const clock = (minute: number) => `${Math.floor(minute / 60)}:${String(minute % 60).padStart(2, '0')}`;
+---
+<figure class="agent-timeline">
+  <div role="img" aria-label={label}>
+    <p class="agent-timeline__label">Agents working <span>up to {Math.round(top)} at once</span></p>
+    <div class="agent-timeline__plot">
+      {ready && <span class:list={['agent-timeline__ready', { 'is-late': ready > (start + end) / 2 }]} style={`left:${at(ready)}`}><b>{readyLabel}</b></span>}
+      {agents.map((count, i) => count > 0 && <i style={`left:${at(start + i * binMinutes)};width:${(binMinutes / (end - start) * 100).toFixed(2)}%;height:${(count / top * 100).toFixed(1)}%`} />)}
+    </div>
+    <div class="agent-timeline__messages">{messages.map(minute => <i style={`left:${at(minute)}`} />)}</div>
+    <p class="agent-timeline__label"><span class="agent-timeline__key" />My messages <span>{messages.length}, all from the phone</span></p>
+    <div class="agent-timeline__hours">{hours.map(minute => <span style={`left:${at(minute)}`}>{clock(minute)}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .agent-timeline__label { margin: 0; font-size: .875rem; line-height: 1.6; color: var(--mcc-ink); }
+  .agent-timeline__label > span:not(.agent-timeline__key) { color: var(--mcc-muted); margin-left: .5em; }
+  .agent-timeline__key { display: inline-block; width: 3px; height: .9em; margin-right: .6em; vertical-align: -.1em; background: var(--mcc-accent); }
+  .agent-timeline__plot { position: relative; height: 180px; margin-top: 16px; border-bottom: 1px solid var(--mcc-ink); }
+  .agent-timeline__plot i { position: absolute; bottom: 0; background: var(--mcc-ink); border-right: 2px solid var(--mcc-paper); }
+  .agent-timeline__ready { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--mcc-muted); }
+  .agent-timeline__ready b { position: absolute; top: -4px; left: 8px; width: max-content; font-size: .8125rem; line-height: 1.4; font-weight: 700; color: var(--mcc-ink); }
+  .agent-timeline__ready.is-late b { left: auto; right: 8px; text-align: right; }
+  .agent-timeline__messages { position: relative; height: 28px; margin: 12px 0 10px; }
+  .agent-timeline__messages i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mcc-accent); }
+  .agent-timeline__hours { position: relative; height: 2.4em; margin-top: 14px; border-top: 1px solid var(--mcc-rule); padding-top: 6px; font-size: .8125rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
+  .agent-timeline__hours span { position: absolute; transform: translateX(-50%); }
+  .agent-timeline__hours span:first-child { transform: none; }
+  .agent-timeline__hours span:last-child { transform: translateX(-100%); }
+</style>

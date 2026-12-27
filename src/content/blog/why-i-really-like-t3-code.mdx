@@ -1,0 +1,66 @@
+---
+title: "Why I really like T3 Code"
+description: I made a film from my phone on Christmas Day while my computer did the work at home. This is the app that made it easy.
+published: 2026-12-27
+tags:
+  - tooling
+  - ai
+draft: true
+slug: why-i-really-like-t3-code
+---
+
+import AgentTimeline from '../../components/AgentTimeline.astro';
+import AgentDots from '../../components/AgentDots.astro';
+import usage from '../../data/t3-code-usage.json';
+
+On Christmas Day my family starred in an animated film. We were all toy characters, standing on the roof of our own house and setting off far too many fireworks. It lasts 84 seconds, and I made it that afternoon from my phone, sitting at the table with the cast.
+
+They gave me photos and ideas, and I passed them on. At home, my computer was full of agents modelling the characters, animating them, placing the cameras and mixing the sound. I watched each new version and asked for changes. A bit after six the film was ready, and we saw it together on the big screen.
+
+<AgentTimeline {...usage.film} readyLabel="Film ready" label="Bar chart of Christmas afternoon, 15:00 to 19:00. Up to seven agents worked at once while I sent 26 messages from my phone. The film was ready at 18:14.">
+  Christmas Day, 15:00 to 19:00. Bars are five-minute averages.
+</AgentTimeline>
+
+The app I was using is [T3 Code](https://t3.codes). It's free and [open source](https://github.com/pingdotgg/t3code), and it runs coding agents on your own computer. I try a lot of AI tools, and this is the one that makes it easy to keep trying the others.
+
+## The computer stays, I don't
+
+That afternoon the phone was only a window. The threads were the same ones I'd see at my desk, and the work happened on the computer, with my files and my tools. The house in the film was already there because I'd asked for it the evening before, also from the phone, and agents had built it in 3D from maps and public land records.
+
+[T3 Connect](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md) links your devices without touching the router. Other assistants can get in too, through [an MCP server](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md). I've connected Grok Bot to see how it works, but I haven't done much with it yet.
+
+## Every agent in one place
+
+I like to work with the best model available, and that keeps changing. I started with ChatGPT and Codex, and now I mostly use Claude. At work I have GitHub Copilot. I use OpenCode to try open models on my own projects, because a benchmark can't tell me how a model will do there.
+
+T3 Code doesn't ask me to pick a side. It works with the accounts I already have, and trying another model means choosing it from a menu. My projects and my way of working stay the same.
+
+The sidebar holds it all together. It lists the threads from every project and shows which ones are working and which need me, so I can answer one and go to the next. And it's fast: I have a thread with two thousand messages, and it opens right away.
+
+## One conversation, 560 agents
+
+For anything big, I talk to a single agent, the coordinator. It divides the work, starts other agents, reviews what they bring back and only comes to me when there's a decision to make. I'm not the only one who works like this. Anthropic [built its research system that way](https://www.anthropic.com/engineering/multi-agent-research-system), and Thoughtworks [suggests it](https://www.thoughtworks.com/en-us/radar/techniques/subagents-for-better-context-management) because the details stay with the subagents and the coordinator can keep its attention on the plan.
+
+In T3 Code those agents can come from different companies. My biggest example is Cancha, an app I'm building to organise amateur tournaments. One thread there has 196 messages from me, and in a month it led to 560 agents.
+
+<AgentDots agents={usage.thread.agents} groups={[{ key: 'c', name: 'Claude', tone: 'ink' }, { key: 'x', name: 'Codex', tone: 'accent' }, { key: 'o', name: 'OpenCode and Grok', tone: 'hollow' }]} label="560 dots, one per agent: 362 on Claude, 191 on Codex and 7 on OpenCode or Grok.">
+  One thread, November 11 to December 10. Each dot is an agent, in the order it started.
+</AgentDots>
+
+Not all of them did a good job, and catching that is part of what the coordinator is for. When it works, I come back to a lot of finished work. One night in December I wrote nothing for ten hours, while my agents ran for about sixteen hours between them.
+
+## What I'd still improve
+
+The design could use more polish. Anthropic's and OpenAI's own apps look better, and you can tell that designers worked on them. I still prefer T3 Code, because it's quicker to use and I trust it to keep working.
+
+I'd also like better computer use, where an agent controls the apps on your screen. Codex has its own, and the team is [working on one for every agent](https://github.com/pingdotgg/t3code/pull/54979).
+
+And the computer at home has to stay awake. If it goes to sleep, so do the agents.
+
+## The people behind it
+
+I've been [following Theo Browne since 2022](/trends/), and that's how I found T3 Code. I first used it in March, three weeks after it opened to everyone. He's the face of it, but this is the work of a team. [Julius Marminge](https://github.com/juliusmarminge) has written more of it than anyone. [maria](https://github.com/maria-rcks), [shivam](https://github.com/shivamhwp) and [Yash Singh](https://github.com/Yash-Singh1) are all over the project too, and the [latest release](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) lists 262 contributors.
+
+This month MacStories named it [App of the Year](https://www.macstories.net/stories/macstories-selects-2026-recognizing-the-best-apps-of-the-year/). I use the nightly version, so I see the work behind that: new things keep arriving, and you can tell they're made by people who use the app themselves.
+
+By next Christmas my favourite model will probably be a different one. I expect to be talking to it from the same app.

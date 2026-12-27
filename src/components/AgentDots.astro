@@ -1,0 +1,25 @@
+---
+// One dot per agent, in the order they started. `agents` holds one letter per agent, matched to a group.
+interface Group { key: string; name: string; tone: 'ink' | 'accent' | 'hollow' }
+interface Props { agents: string; groups: Group[]; label: string }
+const { agents, groups, label } = Astro.props;
+const tone = Object.fromEntries(groups.map(group => [group.key, group.tone]));
+const count = (key: string) => [...agents].filter(agent => agent === key).length;
+---
+<figure class="agent-dots">
+  <div class="agent-dots__grid" role="img" aria-label={label}>{[...agents].map(agent => <i class={tone[agent]} />)}</div>
+  <p class="agent-dots__legend">{groups.map(group => <span><i class={group.tone} />{group.name} <b>{count(group.key)}</b></span>)}</p>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .agent-dots__grid { display: grid; grid-template-columns: repeat(40, 1fr); gap: 5px; }
+  .agent-dots i { display: block; aspect-ratio: 1; border-radius: 50%; }
+  .agent-dots .ink { background: var(--mcc-ink); }
+  .agent-dots .accent { background: var(--mcc-accent); }
+  .agent-dots .hollow { border: 1.5px solid var(--mcc-ink); }
+  .agent-dots__legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 20px 0 0; font-size: .875rem; line-height: 1.6; }
+  .agent-dots__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .agent-dots__legend i { width: 11px; }
+  .agent-dots__legend b { font-weight: 400; color: var(--mcc-muted); }
+  @media (max-width: 600px) { .agent-dots__grid { grid-template-columns: repeat(28, 1fr); gap: 4px; } }
+</style>
