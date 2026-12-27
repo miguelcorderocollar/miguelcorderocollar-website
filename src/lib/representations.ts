@@ -22,7 +22,7 @@ const quotesMd = blocks(['# Quotes', '', 'A notebook of lines Miguel Cordero Col
   `— ${q.author}, ${q.sourceUrl ? `[${q.source}](${q.sourceUrl})` : q.source}`, '',
 ])]);
 const trendsMd = blocks(['# Trends', '', 'Personal interests alongside Google Trends search interest. Values are relative within each query, geography, property and time range; they are not search counts.', '', `Snapshot retrieved: ${trends.retrievedAt}`, `Geography: ${trends.defaultGeo} · Property: ${trends.defaultProperty}`, '', `Source data: [JSON](${base}/trends/trends-data.json)`, '', ...trends.signals.flatMap(s => [
-  `## ${s.label}`, '', `**Category:** ${s.categoryLabel}`, `**Personal marker:** ${s.personalInterestLabel}`, `**Query:** ${s.query} · ${s.dateRange}`, '', `[Open this Google Trends query](${s.sourceUrl})`, '',
+  `## ${s.label}`, '', `**Category:** ${s.categoryLabel}`, `**Personal marker:** ${s.personalInterestLabel}`, ...('milestones' in s && s.milestones ? [`**Milestones:** ${s.milestones.map(m => `${m.label}, ${m.date.slice(0, 7)}`).join('; ')}`] : []), `**Query:** ${s.query} · ${s.dateRange}`, '', `[Open this Google Trends query](${s.sourceUrl})`, '',
   s.aboutMarkdown || '', '', s.contextMarkdown || '', '',
   `Snapshot series (${s.series.interval}, starting ${s.series.start}, relative values 0–100): ${s.series.values.join(', ')}.`, '',
 ])]);

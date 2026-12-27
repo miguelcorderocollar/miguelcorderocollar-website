@@ -11,6 +11,11 @@ small bullet list of links for the question-mark button on each card. The
 `contextMarkdown` field is reserved for the personal story shown by the Info
 button.
 
+An optional `milestones` list marks more moments between the start and the end, each
+with a `date` and a `label` of one or two words. Keep them in date order, and to about
+three, so the chart stays readable. A label that would run into another one stays hidden
+until the reader reaches its marker.
+
 ### Date-window rule
 
 When a signal has a known personal start date, do not leave Google Trends on the

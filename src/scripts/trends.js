@@ -52,6 +52,33 @@ function visibleMarker(points, date) {
   return firstAtOrAfter(points, date);
 }
 
+/** Every highlight on a chart: the start, any milestones after it, and the month interest ended. */
+function chartMarkers(signal, points) {
+  return [
+    { date: signal.personalInterestDate, text: signal.markerLabel || 'personal' },
+    ...(signal.milestones || []).map(({ date, label }) => ({ date, text: label })),
+    { date: signal.personalInterestEndDate, text: signal.endMarkerLabel || 'stopped', isEnd: true },
+  ].map(marker => ({ ...marker, index: visibleMarker(points, markerDate(marker.date)) })).filter(marker => marker.index >= 0);
+}
+
+/**
+ * Places the marker labels on one row. A label that would run into an earlier one, or over its line,
+ * stays hidden until the reader reaches its marker. Labels stand to the right of their line unless
+ * they would leave the chart.
+ */
+function placeMarkers(markers, x, right) {
+  const placed = [];
+  for (const marker of markers) {
+    // The labels are uppercase 11px mono with .07em tracking, so their width follows from the character count.
+    const mx = x(marker.index), size = marker.text.length * 7.4, flip = mx + 8 + size > right;
+    const item = { ...marker, mx, flip, left: flip ? mx - 8 - size : mx, right: flip ? mx : mx + 8 + size };
+    item.quiet = placed.some(other => !other.quiet && overlaps(item, other));
+    placed.push(item);
+  }
+  return placed;
+}
+const overlaps = (a, b) => a.left < b.right + 6 && b.left < a.right + 6;
+
 /**
  * The chart is drawn at its real size, so labels stay 11px on a phone and on a wide screen.
  * It follows the kit's chart rules: the whole series is a quiet line, and orange marks one thing,
@@ -61,7 +88,7 @@ function createChart(signal, points, readout) {
   const frame = document.createElement('div');
   frame.className = 'chart-draw';
   const start = markerDate(signal.personalInterestDate), end = markerDate(signal.personalInterestEndDate);
-  const startMarker = visibleMarker(points, start), endMarker = visibleMarker(points, end);
+  const startMarker = visibleMarker(points, start), markers = chartMarkers(signal, points);
   const from = start ? firstAtOrAfter(points, start) : 0;
   const to = end ? lastAtOrBefore(points, end) : points.length - 1;
   const hasWindow = from >= 0 && from < points.length && to >= from;
@@ -70,8 +97,9 @@ function createChart(signal, points, readout) {
 
   function draw() {
     const width = Math.max(260, Math.round(frame.clientWidth));
-    const height = Math.round(Math.max(200, Math.min(320, width * 0.3)));
     const x = index => pad.left + (points.length <= 1 ? 0 : index / (points.length - 1) * (width - pad.left - pad.right));
+    const placed = placeMarkers(markers, x, width);
+    const height = Math.round(Math.max(200, Math.min(320, width * 0.3)));
     const y = value => height - pad.bottom - value / 100 * (height - pad.top - pad.bottom);
     const path = (a, b) => points.slice(a, b + 1).map((point, offset) => `${offset ? 'L' : 'M'}${x(a + offset).toFixed(1)} ${y(point.value).toFixed(1)}`).join('');
 
@@ -89,18 +117,25 @@ function createChart(signal, points, readout) {
     svg.append(svgElement('path', { class: `mcc-chart-series chart-line${hasWindow ? ' chart-line--all' : ' mcc-chart-series--focus'}`, d: path(0, points.length - 1), pathLength: 1, 'aria-hidden': 'true' }));
     if (hasWindow) svg.append(svgElement('path', { class: 'mcc-chart-series mcc-chart-series--focus chart-line chart-line--window', d: path(from, to), pathLength: 1, 'aria-hidden': 'true' }));
 
-    const marker = (index, text, isEnd) => {
-      if (index < 0) return;
-      const mx = x(index), flip = mx > width - 150;
+    for (const marker of placed) {
+      const { index, text, isEnd, mx, flip } = marker;
       svg.append(svgElement('line', { class: `chart-marker${isEnd ? ' chart-marker--end' : ''}`, x1: mx, x2: mx, y1: pad.top - 8, y2: height - pad.bottom, 'aria-hidden': 'true' }));
-      // The orange square is the mark for "this one": here, the month it started.
+      // The orange square is the mark for "this one": here, a month that mattered.
       svg.append(svgElement('rect', { class: `chart-marker-point${isEnd ? ' chart-marker-point--end' : ''}`, x: mx - 4, y: y(points[index].value) - 4, width: 8, height: 8, 'aria-hidden': 'true' }));
       const label = svgElement('text', { class: 'chart-marker-label', x: flip ? mx - 8 : mx + 8, y: pad.top - 14, 'text-anchor': flip ? 'end' : 'start', 'aria-hidden': 'true' });
-      label.textContent = text || (isEnd ? 'stopped' : 'personal');
+      label.textContent = text;
+      marker.label = label;
       svg.append(label);
-    };
-    marker(startMarker, signal.markerLabel, false);
-    marker(endMarker, signal.endMarkerLabel, true);
+    }
+    /** Shows the label of the marker nearest to `at`, in place of any it would run into. */
+    function showLabels(at) {
+      const near = at === null ? undefined : placed.filter(marker => Math.abs(marker.mx - at) <= 10)
+        .sort((a, b) => Math.abs(a.mx - at) - Math.abs(b.mx - at))[0];
+      for (const marker of placed) {
+        const shown = marker === near || (!marker.quiet && !(near?.quiet && overlaps(marker, near)));
+        marker.label.setAttribute('visibility', shown ? 'visible' : 'hidden');
+      }
+    }
 
     [0, Math.floor((points.length - 1) / 2), points.length - 1]
       .filter((index, position, all) => all.indexOf(index) === position)
@@ -140,6 +175,7 @@ function createChart(signal, points, readout) {
       const ty = py - 34 < 0 ? py + 10 : py - 34;
       tag.setAttribute('transform', `translate(${Math.round(tx)} ${Math.round(ty)})`);
       for (const element of [crosshair, focusPoint, tag]) element.setAttribute('visibility', visible ? 'visible' : 'hidden');
+      showLabels(visible ? px : null);
       hitArea.setAttribute('aria-valuenow', point.value);
       hitArea.setAttribute('aria-valuetext', `${point.label}, ${point.value} out of 100`);
       if (visible) readout.textContent = `${point.label} · ${point.value}/100${point.partial ? ' · partial' : ''}`;
@@ -232,6 +268,12 @@ function createTrendCard(signal) {
   readout.className = 'chart-readout visually-hidden';
   readout.setAttribute('aria-live', 'polite');
   chartFrame.append(createChart(signal, points, readout), readout);
+  if (signal.milestones?.length) {
+    const milestones = document.createElement('p');
+    milestones.className = 'visually-hidden';
+    milestones.textContent = `Milestones: ${signal.milestones.map(({ date, label }) => `${label}, ${formatPeriod(markerDate(date), 'month')}`).join('; ')}.`;
+    chartFrame.append(milestones);
+  }
 
   card.append(top, chartFrame);
   return card;

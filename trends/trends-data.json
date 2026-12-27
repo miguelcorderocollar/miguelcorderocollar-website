@@ -40,7 +40,12 @@
       "personalInterestDate": "2021-11-01",
       "personalInterestLabel": "Discovered, Nov 2021",
       "markerLabel": "discovered",
-      "contextMarkdown": "### From autocomplete to ChatGPT\n\nI was always interested in coding, but I started with the normal tools: Stack Overflow, documentation, and a lot of trial and error.\n\nIn November 2021, while writing my master’s thesis, an early GPT-style autocomplete tool appeared. It was not a chat interface yet, but the idea of software completing code felt important.\n\nChatGPT in November 2022 was the real break. I became obsessed with asking it questions, using it at work, exploring coding tools such as [v0](https://v0.dev), and talking about it with everyone.\n\nI kept watching the conversation move through YouTube and Hacker News. The shift felt different from the skepticism around crypto: people I respected began treating AI as a real change in how software and knowledge work could happen.",
+      "milestones": [
+        { "date": "2022-11-01", "label": "heavy use" },
+        { "date": "2025-01-01", "label": "building" },
+        { "date": "2026-01-01", "label": "my job" }
+      ],
+      "contextMarkdown": "### From autocomplete to ChatGPT\n\nI was always interested in coding, but I started with the normal tools: Stack Overflow, documentation, and a lot of trial and error.\n\nIn November 2021, while writing my master’s thesis, an early GPT-style autocomplete tool appeared. It was not a chat interface yet, but the idea of software completing code felt important.\n\nChatGPT in November 2022 was the real break. I used it heavily, at work and for my own questions, followed everything that came out, tried every tool I could, and talked about it with everyone.\n\nI kept watching the conversation move through YouTube and Hacker News. The shift felt different from the skepticism around crypto: people I respected began treating AI as a real change in how software and knowledge work could happen.\n\nIn January 2025 I went from using it to building with it, and started putting my own apps online. A year later it became my job, when I moved to an innovation role leading AI pilots.",
       "series": {
         "start": "2021-08",
         "interval": "month",

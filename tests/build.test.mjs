@@ -228,3 +228,14 @@ test('llms.txt lists every published article with its raw source and leaves no t
     assert.match(read(page), new RegExp(`<link rel="alternate" type="text/markdown" href="https://miguelcorderocollar\\.com/blog/${slug}/index\\.md"`));
   }
 });
+
+test('trend milestones are in order and fall inside their chart', () => {
+  for (const signal of JSON.parse(fs.readFileSync('trends/trends-data.json', 'utf8')).signals) {
+    const dates = [signal.personalInterestDate, ...(signal.milestones ?? []).map(milestone => milestone.date)];
+    assert.deepEqual(dates, [...new Set(dates)].sort(), signal.id);
+    for (const { date, label } of signal.milestones ?? []) {
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/); assert.ok(label, signal.id);
+      assert.ok(date <= (signal.displayUntil ?? signal.dateRange.split(' ')[1]), `${signal.id}: ${date}`);
+    }
+  }
+});
