@@ -64,6 +64,22 @@ Every fenced block becomes the design system's `.mcc-code`. Parameters after the
 
 For example, ` ```js title="app.js" copy {2} `. `src/lib/code-block.mjs` builds the markup.
 
+## Image popup
+
+`src/components/ImagePopup.astro` shows a small picture that opens a large one with a title, a text and optional facts. It needs an `.mdx` article:
+
+```mdx
+<ImagePopup src="/images/blog/stamp" title="The stamp" alt="What the picture shows" width={1680} height={910} facts={{ Signature: '35 mm' }}>
+  One or two sentences about it.
+</ImagePopup>
+```
+
+Use it for any picture that would otherwise fill the text column: keep it small in the article and let the reader open it. Add `caption` to a picture that stands alone, which also shows the text under it.
+
+Save three files in `public/images/blog/`: `stamp.avif` and `stamp.webp` (large) and `stamp-thumb.webp` (about 480px, 3:2, with the subject in the middle). To put it beside a code block, wrap both in `<div class="article-beside">`, with blank lines around the block. Without JavaScript the picture is a link to the large file.
+
+`stamp` and its thumbnail are Miguel's own Blender renders of the stamp he designed, in colour on purpose: they show an object, so they skip the shader.
+
 ## Rich articles with MDX
 
 Use `.md` for ordinary writing and `.mdx` when an article needs component imports or expressions. Both share the same collection schema, stable URLs, draft rules and feed. Astro's official MDX integration is installed. React is not installed or required for the current components.

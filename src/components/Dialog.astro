@@ -9,7 +9,7 @@ const { id, label, title, labelId, closeLabel, contentId, contentClass = 'dialog
       <p id={labelId} class="mcc-kicker">{label}</p>
       <h2 id={`${id}-heading`} class="mcc-dialog-title">{title}</h2>
     </div>
-    <form method="dialog" class="dialog-close-row"><button type="submit" class="dialog-close" aria-label={closeLabel}></button></form>
+    <form method="dialog" class="dialog-close-row"><button type="submit" class="mcc-dialog-close" aria-label={closeLabel}></button></form>
   </div>
   <div id={contentId} class={`${contentClass} mcc-prose`}><slot /></div>
 </dialog>

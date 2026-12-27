@@ -50,6 +50,7 @@ His dictation tells you what he means. It is not the text, and it is not a list 
 - Headings are plain labels a skimmer can follow. Paragraphs carry one idea each.
 - End with something specific: a prediction, an open question, or what he will do next. No "In conclusion".
 - Link generously to the site instead of repeating it: `/projects/`, `/trends/`, `/people/`, `/quotes/`, and earlier posts. Use root-relative links. Check every external link works.
+- Link the first mention of a term readers may not know (a skill, an AI agent, Git) to a page that explains it, such as [Agent Skills](https://agentskills.io/home). Once per article, on the words already there.
 
 ## Visuals
 
@@ -58,6 +59,7 @@ Add a visual only when it explains something faster than text.
 - **Animated or static SVG** (preferred): inline in `.mdx` inside `<figure className="article-diagram-frame">` with `className="article-diagram"`, a `<title>`, `role="img"` and `currentColor` strokes. See `src/content/blog/sample-post.mdx`. Use the site's design system (`miguel-personal-style`: mono type, thin rules, square corners, orange only as a marker). Animate with CSS, keep it subtle, and stop motion under `prefers-reduced-motion`.
 - **Charts from his own data**: see [Real data](#real-data).
 - **Direction first**: show him rough options before building a final visual. The look is a question of his taste.
+- **Picture size**: keep pictures smaller than the text column and let the reader click for the large one, with the image popup in `docs/blog.md`.
 - **Images**: photographs go through the shader pipeline in `AGENTS.md` with credit and source documented.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.

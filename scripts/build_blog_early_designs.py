@@ -525,6 +525,9 @@ def main() -> None:
         raise SystemExit("The stickers do not cover the whole picture.")
     avif = write_avif(image, OUTPUT.with_suffix(".avif"), AVIF_QUALITY)
     webp = write_webp(image, OUTPUT.with_suffix(".webp"), WEBP_QUALITY)
+    # the small picture in the article; the popup shows the large one
+    thumb = image.resize((840, 840 * image.height // image.width), Image.Resampling.LANCZOS)
+    write_webp(thumb, OUTPUT.with_name("early-designs-thumb.webp"), WEBP_QUALITY)
     print(f"{image.width}x{image.height}: avif {avif / 1024:.0f} KB, webp {webp / 1024:.0f} KB")
 
 
