@@ -39,8 +39,9 @@ His dictation tells you what he means. It is not the text, and it is not a list 
 5. **Show the work in progress.** Start `npm run dev` in the background if it isn't running and open `http://localhost:8000/blog/<slug>/` in the host's integrated browser so Miguel can read it as it will look. Drafts are visible only in local dev, with a Draft label. Fall back to `xdg-open` if there is no integrated browser. After each round of edits, tell him to refresh.
 6. **Review** against the checklist below and report what you changed or still doubt. Do not silently accept everything he said.
 7. **Get a second opinion.** Once the text has settled (and again after any major rewrite), ask a different model for a critical, read-only review. Give it the draft and this skill, and ask for the weakest sentences with rewrites, structure, cuts, unclear claims and precision. Weigh its points yourself, apply the ones you agree with, and tell Miguel which you took, which you rejected and why.
-8. **Open a PR** when he asks for one to review, with the post still `draft: true`. Run `npm run check` and `npm test` first.
-9. **Publish** only when Miguel says so: set `draft: false` and the real `published` date, run `npm run check` and `npm test`, and inspect the diff.
+8. **Open a PR** when he asks for one. Merging it is what publishes the article, so once he has approved the text, set `draft: false` and the real `published` date in the PR itself. If he wants to review the text in the PR first, leave `draft: true` and say so in the description. Run `npm run check` and `npm test` first.
+9. **Before merging, look at the frontmatter.** An approved article must have `draft: false` and the date it goes live. If `draft: true` is still there, remove it before the merge, unless Miguel wants the article to stay hidden. Merge only when he says so.
+10. **After merging, check that it's live.** Open the article and `/blog/` on the public site, then tell him the link.
 
 ## Shape
 
@@ -55,10 +56,23 @@ His dictation tells you what he means. It is not the text, and it is not a list 
 Add a visual only when it explains something faster than text.
 
 - **Animated or static SVG** (preferred): inline in `.mdx` inside `<figure className="article-diagram-frame">` with `className="article-diagram"`, a `<title>`, `role="img"` and `currentColor` strokes. See `src/content/blog/sample-post.mdx`. Use the site's design system (`miguel-personal-style`: mono type, thin rules, square corners, orange only as a marker). Animate with CSS, keep it subtle, and stop motion under `prefers-reduced-motion`.
+- **Charts from his own data**: see [Real data](#real-data).
 - **Direction first**: show him rough options before building a final visual. The look is a question of his taste.
 - **Images**: photographs go through the shader pipeline in `AGENTS.md` with credit and source documented.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.
+
+## Real data
+
+When a post is about something he does or uses, his own records often tell the story better than an adjective. Look for them before drafting.
+
+- **Read only.** Never change the source. Work from a copy or a read-only connection, and skip credentials and message text unless he asks for them.
+- **Let the story choose the number.** Look at several candidates, then keep the one or two that prove the point. One chart per idea.
+- **Show him well and tell the truth.** Choosing a strong moment is fine. Pretending it is typical is not. State the period, use the same definition throughout and don't write a sentence that the rest of the data contradicts.
+- **Tell him what you left out.** Gaps, weak numbers and anything that could embarrass him go in the chat, never in the repository.
+- **Check the numbers twice.** Recompute every published figure from the source with a second query, and compare dates and times with what he remembers. Ask when they disagree.
+- **Commit only what the chart draws.** Remove names, titles and identifiers from the data file.
+- **Draw it in the site's design system.** Mono type, thin rules, ink for the context and orange for the one thing to notice. Put the labels in HTML so they stay readable on a phone, write an `aria-label` that states the finding, and check it on black paper, on white paper and at 360px.
 
 ## Review checklist
 
@@ -72,6 +86,7 @@ Run through this on every draft and say what failed:
 - [ ] **Private:** nothing he wanted only hinted at, and no employer, client or family detail he hasn't cleared. Remember that the repository is public, drafts and images included.
 - [ ] **Voice:** sounds like Miguel speaking carefully. Read it aloud; rewrite anything stiff, corporate or AI-flavoured.
 - [ ] **Honesty:** claims, dates and facts are his or are sourced. Predictions are framed as his predictions.
+- [ ] **Numbers:** every figure was recomputed from its source and has a period, and the text and the chart agree.
 - [ ] **Links:** internal links resolve; external links work and point to the right page.
 - [ ] **Title and description:** the title is specific, the `description` is one plain sentence for the listing and feed.
 - [ ] **Visuals:** each one earns its place, has alt text or a `<title>`, and works in light, dark and reduced-motion modes.
