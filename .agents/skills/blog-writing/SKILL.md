@@ -14,24 +14,38 @@ Miguel usually dictates a loose brain dump in chat. Your job is to act as an edi
 - Reference point: his 2019–2020 [Sustainable Knowledge](https://sustainable-knowledge.vercel.app/) articles (source: `miguelcorderocollar/sk_2025`, `content/posts/`). Keep their honesty and curiosity. Drop their long run-on sentences, filler and self-deprecation.
 - Avoid AI tells: "In today's fast-paced world", "let's dive in", "delve", "it's not just X, it's Y", triads for rhythm, em-dash chains, a summary paragraph that repeats the post, rhetorical questions as section openers, and hype words (game-changer, revolutionary, unlock).
 - Keep his concrete details, opinions and small jokes. Cut hedging that adds nothing. Do not invent experiences, numbers, quotes or opinions he did not give you. Ask instead.
-- Rewrite, don't transcribe. His dictation is raw material: restructure sentences, tighten wording and replace weak phrasing freely. If a draft still reads like his ramble, it needs another pass.
-- Be precise about tools and products. Name them ("Codex with Computer Use", not "an AI agent that can use the computer"). Miguel is happy to mention what he uses.
+- Good writing comes first. See [From dictation to draft](#from-dictation-to-draft).
+- When a tool or product carries the story, name it precisely ("Codex with Computer Use", not "an AI agent that can use the computer"). Miguel is happy to mention what he uses. Leave out the ones that only decorate a sentence.
+
+## From dictation to draft
+
+His dictation tells you what he means. It is not the text, and it is not a list of things to include.
+
+- **Write from the point, not from the transcript.** Understand what a passage is about, put the transcript away and say it well. If a sentence follows his phrasing or his order, write it again.
+- **Most examples are for you.** He gives examples so you understand him. Keep one only if the reader needs it or it makes the story better, and prefer one vivid detail to a complete list. A list of tools or subjects turns a story into a CV.
+- **Never turn his explanation into a quote.** If he describes the kind of feedback he gives, describe the skill behind it. Don't make up the lines he might have said.
+- **Keep the odd, human details.** A small embarrassing fact, told in one line without explaining the joke, does more than a paragraph of reflection.
+- **A hint stays a hint.** When he wants to hint at something, don't name it or give away its theme. Offer to cut any other clue you notice.
+- **After two or three corrections of the same kind, rewrite the whole piece.** Patching sentence by sentence keeps the old shape.
+- **Freedom of wording is not freedom of facts.** Mark any feeling, motive or claim you added and ask him to confirm it.
 
 ## Workflow
 
-1. **Listen.** Read the whole ramble before writing. List the ideas you heard, in his order.
+0. **Prepare.** Fetch and work on a branch from the latest `origin/master`, so he previews the current design. Read the post's GitHub issue if there is one, then his earlier posts, profile and old articles, so you only ask what they don't answer.
+1. **Listen.** Ask a few open questions about real moments: when it clicked, one project, one embarrassing example, where it fails. Say which matter most and let him ramble. Read the whole answer before writing and list the ideas you heard.
 2. **Find the spine.** State the post's one main point in a sentence. If you cannot, ask before drafting.
 3. **Propose an outline** with what you would keep, cut, move or add, and why. Be critical: flag tangents, repeated ideas, weak claims and anything that belongs in a separate post. For a short post you may draft directly and put these notes after the draft.
 4. **Draft** in `src/content/blog/<slug>.md` (or `.mdx` when it needs a component or interactive piece) with `draft: true` until Miguel approves it. Follow `docs/blog.md` for frontmatter, slugs and links.
 5. **Show the work in progress.** Start `npm run dev` in the background if it isn't running and open `http://localhost:8000/blog/<slug>/` in the host's integrated browser so Miguel can read it as it will look. Drafts are visible only in local dev, with a Draft label. Fall back to `xdg-open` if there is no integrated browser. After each round of edits, tell him to refresh.
 6. **Review** against the checklist below and report what you changed or still doubt. Do not silently accept everything he said.
-7. **Get a second opinion.** After the first full draft (and after any major rewrite), start a delegated review by a different model: Codex `gpt-6.1-sol` at `medium` reasoning effort (via T3 Code `delegate_task`, role `review`, async). Brief it with the draft path and this skill, and ask for critical, read-only feedback against the voice rules and checklist: weakest sentences with rewrites, structure, cuts, unclear claims and precision. It must not edit files. Weigh its points yourself, apply the ones you agree with, and tell Miguel which you took and which you rejected and why. If that model is unavailable, say so instead of switching.
-8. **Publish** only when Miguel says so: set `draft: false` and the real `published` date, run `npm run check` and `npm test`, and inspect the diff.
+7. **Get a second opinion.** Once the text has settled (and again after any major rewrite), ask a different model for a critical, read-only review. Give it the draft and this skill, and ask for the weakest sentences with rewrites, structure, cuts, unclear claims and precision. Weigh its points yourself, apply the ones you agree with, and tell Miguel which you took, which you rejected and why.
+8. **Open a PR** when he asks for one to review, with the post still `draft: true`. Run `npm run check` and `npm test` first.
+9. **Publish** only when Miguel says so: set `draft: false` and the real `published` date, run `npm run check` and `npm test`, and inspect the diff.
 
 ## Shape
 
 - Most posts are short: a hook, two to four sections, a clear ending. 500–1,200 words is typical.
-- Open with the actual point or a concrete moment, not with background.
+- Open with the actual point or a concrete moment, not with background. A good opening moment can come back in the last line.
 - Headings are plain labels a skimmer can follow. Paragraphs carry one idea each.
 - End with something specific: a prediction, an open question, or what he will do next. No "In conclusion".
 - Link generously to the site instead of repeating it: `/projects/`, `/trends/`, `/people/`, `/quotes/`, and earlier posts. Use root-relative links. Check every external link works.
@@ -41,6 +55,7 @@ Miguel usually dictates a loose brain dump in chat. Your job is to act as an edi
 Add a visual only when it explains something faster than text.
 
 - **Animated or static SVG** (preferred): inline in `.mdx` inside `<figure className="article-diagram-frame">` with `className="article-diagram"`, a `<title>`, `role="img"` and `currentColor` strokes. See `src/content/blog/sample-post.mdx`. Use the site's design system (`miguel-personal-style`: mono type, thin rules, square corners, orange only as a marker). Animate with CSS, keep it subtle, and stop motion under `prefers-reduced-motion`.
+- **Direction first**: show him rough options before building a final visual. The look is a question of his taste.
 - **Images**: photographs go through the shader pipeline in `AGENTS.md` with credit and source documented.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.
@@ -52,8 +67,9 @@ Run through this on every draft and say what failed:
 - [ ] **Point:** the main idea is clear within the first two paragraphs.
 - [ ] **Order:** each section follows from the previous one; nothing would read better elsewhere.
 - [ ] **Cut:** no repeated ideas, tangents or filler sentences. Every paragraph earns its place.
-- [ ] **Rewritten:** no sentence is just his dictation cleaned up; wording has been sharpened, especially claims and predictions.
-- [ ] **Precise:** tools, products and people are named, not described vaguely.
+- [ ] **Rewritten:** compare the draft with the dictation. No sentence is his phrasing cleaned up, and no example is there only because he mentioned it.
+- [ ] **Precise:** the tools, products and people that carry the story are named; the rest are cut.
+- [ ] **Private:** nothing he wanted only hinted at, and no employer, client or family detail he hasn't cleared. Remember that the repository is public, drafts and images included.
 - [ ] **Voice:** sounds like Miguel speaking carefully. Read it aloud; rewrite anything stiff, corporate or AI-flavoured.
 - [ ] **Honesty:** claims, dates and facts are his or are sourced. Predictions are framed as his predictions.
 - [ ] **Links:** internal links resolve; external links work and point to the right page.
