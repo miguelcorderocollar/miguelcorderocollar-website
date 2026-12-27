@@ -47,11 +47,11 @@ A script then puts a virtual camera where the photographer stood and draws the e
 
 I made that house on Christmas Eve. Before midnight, what the agents had learned was already a skill: a folder of instructions and scripts that any agent can pick up. It says where to find the data, how to measure a wall from a photo and which mistakes to avoid. Two days later another project needed a whole town centre, so now the skill can do that too.
 
-I have 16 of these. One knows how to plan a film, another finds music I'm allowed to use, another checks that the colours and the sound come out right. No project starts from zero any more.
+I have a small library of these now, so new projects rarely start from zero.
 
 Small lessons count as much as big ones. A misspelled name once ruined a whole render of the film, and now a script catches that mistake in a second. If I give the same correction twice, it becomes a rule. And when I saw agents comparing a 3D character with its drawing by staring at pictures, over and over, they got a tool that measures both and says what's wrong in ten lines.
 
-One of the 16 is about this very habit. It asks agents to finish the job and then make the next one easier: look for a good tool that already exists, and if there isn't one, propose building it. And to think big, because a repeated step can become a script, a script can become a tool, and now and then a tool should become an app.
+One of my skills is about this very habit. It asks agents to finish the job and then make the next one easier: look for a good tool that already exists, and if there isn't one, propose building it. And to think big, because a repeated step can become a script, a script can become a tool, and now and then a tool should become an app.
 
 Not long ago, building something to save myself an hour made no sense. Now it can be ready before the hour is over. I think this is where most of the value will be: in everything a project leaves behind, more than in the project itself.
 
