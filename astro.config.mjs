@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { shikiConfig } from './src/lib/code-block.mjs';
 
 export default defineConfig({
-  // Code blocks carry a colour for each paper; blog.css picks one.
-  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false } },
+  markdown: { shikiConfig },
   integrations: [mdx()],
   site: 'https://miguelcorderocollar.com',
   output: 'static',

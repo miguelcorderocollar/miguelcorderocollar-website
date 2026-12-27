@@ -5,13 +5,13 @@ published: 2026-12-27
 tags:
   - ai
   - tooling
-draft: true
+draft: false
 slug: everything-i-make-is-code-now
 ---
 
 My aunt makes ceramics, and this week I designed a stamp so she can sign them. An AI agent traced her signature from a photo and turned it into a model for a 3D printer. I never opened a design program. The whole stamp is a text file, and these are two of its settings:
 
-```
+```scad title="stamp.scad" {5}
 // width of the signature, in mm
 ancho_final = 35;
 

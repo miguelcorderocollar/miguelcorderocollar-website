@@ -3,7 +3,7 @@
 ## Personal design system
 
 - Use [Miguel Personal Style](https://github.com/miguelcorderocollar/miguel-personal-style) for this site's visual identity, components, and interaction patterns.
-- Find the maintained local checkout first, currently `/home/mikelon797/dev/miguel-personal-style`, and read `skills/miguel-personal-style/SKILL.md` and its relevant references before UI work. Locate the checkout again if that path moves.
+- Find the maintained local checkout first, currently `/home/mikelon797/dev/miguel-personal-style`, and read `skills/mikelon-design-system/SKILL.md` and its relevant references before UI work. Locate the checkout again if that path moves.
 - Prefer that maintained source over a potentially stale installed copy. If no local checkout is available, consult the source repository or install its skill using the README instructions. Do not install another copy just for this site when the maintained checkout is available.
 - The site consumes the kit as the pinned npm dependency `miguel-personal-style` (a Git tag in `package.json`). Import `miguel-personal-style/css` and `miguel-personal-style/element`; do not copy kit files into `public/`. To take a newer kit, change the tag and review every page.
 - Reuse its tokens, typography, components, dot forms and motion guidance. Site CSS in `src/styles/` only lays pages out. Something the kit lacks is a kit gap: open an issue in the design-system repo instead of forking it here.

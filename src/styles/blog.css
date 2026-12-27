@@ -117,13 +117,9 @@ html:not(.has-js) .article-copy-md { display: none; }
 .article-prose blockquote p { margin: 0; }
 .article-prose blockquote p + p { margin-top: 12px; }
 .article-prose blockquote strong { color: var(--mcc-ink); }
-.article-prose code { font-family: inherit; font-size: .9em; }
-.article-prose :not(pre) > code { background: var(--mcc-surface); border: 1px solid var(--mcc-rule); padding: 1px 6px; }
-.article-prose pre { margin-block: 32px; padding: 20px 24px; border: 1px solid var(--mcc-rule); background: var(--mcc-surface) !important; overflow-x: auto; font-size: .9375rem; line-height: 1.75; tab-size: 2; }
-.article-prose pre[data-language]:not([data-language="plaintext"])::before { content: attr(data-language); display: block; margin: -20px -24px 18px; padding: 8px 24px; border-bottom: 1px solid var(--mcc-rule); color: var(--mcc-muted); font-size: .875rem; }
-.article-prose pre code { font-size: 1em; }
-.article-prose .astro-code, .article-prose .astro-code span { color: var(--shiki-dark); }
-.mcc-light .article-prose .astro-code, .mcc-light .article-prose .astro-code span { color: var(--shiki-light); }
+.article-prose :not(pre) > code { font-family: inherit; font-size: .9em; background: var(--mcc-surface); border: 1px solid var(--mcc-rule); padding: 1px 6px; }
+.article-prose .mcc-code { margin-block: 32px; font-size: .9375rem; }
+.article-prose .mcc-code-head { margin: 0; font-size: .8125rem; }
 .article-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: 32px; font-size: .9375rem; line-height: 1.65; }
 .article-prose th, .article-prose td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--mcc-rule); min-width: 120px; }
 .article-prose th { color: var(--mcc-ink); font-weight: 600; border-color: var(--mcc-ink); }
@@ -131,12 +127,12 @@ html:not(.has-js) .article-copy-md { display: none; }
 .article-prose td:first-child { color: var(--mcc-ink); }
 .article-prose hr { border: 0; border-top: 1px solid var(--mcc-ink); margin-block: 64px 48px; }
 .article-prose kbd { border: 1px solid var(--mcc-rule); border-bottom-width: 2px; padding: 1px 7px; font: inherit; font-size: .875rem; background: var(--mcc-surface); }
-.article-prose mark { background: var(--mcc-accent); color: #000; padding: 1px 4px; }
+.article-prose mark:not([class]) { background: var(--mcc-accent); color: #000; padding: 1px 4px; }
 .blog-article-page .article-prose details { border-block: 1px solid var(--mcc-rule); margin-block: 32px; }
 .blog-article-page .article-prose details > summary { font-size: 1rem; padding: 14px 0; }
 .blog-article-page .article-prose details > p { margin: 0 0 18px 26px; font-size: 1rem; line-height: 1.75; }
-.article-prose pre, .article-prose table { scroll-margin-top: 24px; overscroll-behavior-x: contain; }
-.article-prose pre:focus-visible, .article-prose table:focus-visible { outline: 2px solid var(--mcc-accent); outline-offset: 4px; }
+.article-prose .mcc-code pre, .article-prose table { scroll-margin-top: 24px; overscroll-behavior-x: contain; }
+.article-prose table:focus-visible { outline: 2px solid var(--mcc-accent); outline-offset: 4px; }
 .article-diagram-frame { max-width: 100%; overflow-x: auto; }
 .article-diagram-frame:focus-visible { outline: 2px solid var(--mcc-accent); outline-offset: 4px; }
 .article-diagram { display: block; width: 100%; min-width: 36rem; height: auto; color: var(--mcc-ink); }
@@ -199,8 +195,7 @@ html:not(.has-js) .article-copy-md { display: none; }
   .article-prose { font-size: 1.0625rem; line-height: 1.8; }
   .blog-article-page .article-prose h2 { font-size: 1.375rem; margin-top: 48px; padding-top: 24px; }
   .blog-article-page .article-prose h3 { font-size: 1.1875rem; }
-  .article-prose pre { padding: 16px; font-size: .875rem; }
-  .article-prose pre[data-language]:not([data-language="plaintext"])::before { margin: -16px -16px 14px; padding: 6px 16px; }
+  .article-prose .mcc-code { font-size: .875rem; }
   .article-prose blockquote { padding-left: 18px; font-size: 1rem; }
   .article-pager { grid-template-columns: 1fr; gap: 0; }
   .article-pager-newer { grid-column: auto; text-align: left; }

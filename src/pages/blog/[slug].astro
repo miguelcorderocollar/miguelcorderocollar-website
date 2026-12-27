@@ -94,6 +94,23 @@ const modified = modifiedDate(post);
       });
     }
 
+    // Code blocks that ask for a Copy button (see src/lib/code-block.mjs).
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach(button => {
+      let reset = 0;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.closest('.mcc-code')!.querySelector('code')!.textContent!);
+          button.textContent = 'Copied';
+        } catch (error) {
+          console.error(error);
+          button.textContent = 'Could not copy';
+        }
+        clearTimeout(reset);
+        reset = window.setTimeout(() => { button.textContent = 'Copy'; }, 2400);
+      });
+    });
+
     // Progressive enhancement: the contents start collapsed (useful on small screens) and are
     // kept open beside the article on wide screens. The current section is marked while reading.
     const toc = document.querySelector<HTMLDetailsElement>('[data-article-toc]');

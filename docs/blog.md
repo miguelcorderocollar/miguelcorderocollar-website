@@ -52,6 +52,18 @@ Everything below is derived from the published-post selection and the frontmatte
 
 `tests/build.test.mjs` and `tests/publishing.test.mjs` enforce all of this (valid JSON-LD that matches the visible `h1`, consistent canonical/Open Graph URLs, ISO dates, `lastmod` equal to `dateModified`, feed identity, `llms.txt` coverage, and the `updated` rules).
 
+## Code blocks
+
+Every fenced block becomes the design system's `.mcc-code`. Parameters after the language are all optional, so choose them by context:
+
+| Parameter | Adds | Use it when |
+| --- | --- | --- |
+| `title="app.js"` | A title bar | The file name helps the reader |
+| `copy` | A Copy button | Readers will paste the code, such as a command |
+| `{2}` or `{2,4-6}` | An orange bar beside those lines | The text talks about one line |
+
+For example, ` ```js title="app.js" copy {2} `. `src/lib/code-block.mjs` builds the markup.
+
 ## Rich articles with MDX
 
 Use `.md` for ordinary writing and `.mdx` when an article needs component imports or expressions. Both share the same collection schema, stable URLs, draft rules and feed. Astro's official MDX integration is installed. React is not installed or required for the current components.
