@@ -31,7 +31,9 @@ When models got good at 3D and games, it happened again.
 
 This Christmas I made short animated films for my family. I'm also working on something bigger that needs 3D models, music, code, design and even a trailer. More on that soon.
 
-At work I'm leading a project on using AI for communication. It began as a plugin that helps people make videos, presentations and training material, and it's turning into a project for the whole company. Much of what I know about design and video ends up in there.
+My job has moved in the same direction. I'm now on an innovation team, looking for places where AI can help the rest of the company. To see a need before anyone asks, you have to be curious about how other people work. Then it helps if you can also plan the idea, design it and build a first version. It's a job that uses the whole mix.
+
+One example is a project I'm leading on AI for communication. It began as a plugin that helps people make videos, presentations and training material, and now it's growing into something for the whole company.
 
 ## From intern to employee
 
