@@ -80,6 +80,16 @@ Save three files in `public/images/blog/`: `stamp.avif` and `stamp.webp` (large)
 
 `stamp` and its thumbnail are Miguel's own Blender renders of the stamp he designed, in colour on purpose: they show an object, so they skip the shader.
 
+## Audio player
+
+`src/components/AudioPlayer.astro` is the design system's `<mcc-player>`: play, title, time and a seek bar drawn from the track's loudness. `src` is any URL the browser can stream, so the host can change without touching the component. `levels` holds about 120 loudness values from 0 to 1. Two extras are optional: `lanes` (`{ name, levels }` for each song inside the track) shows one row per song, and `notes` (`[second, text]` pairs) adds a line saying what is happening.
+
+Published audio lives in `public/audio/<name>/`. The DJ article's files are there because Miguel decided to publish them on 2026-12-28; the songs in them belong to their owners and we have no licence, so remove the files if a rights holder asks. Keep audio we don't publish in the ignored `/work/` folder, for example `/work/audio/<name>/mix.mp3`. The development server plays it, and a build leaves it out and says that the audio isn't here yet.
+
+`src/data/till-its-over.json` holds the measurements drawn in the DJ article: the loudness of the mix, of its songs and of one song's four parts. They come from the private `ai-ultra-dj` project.
+
+`pelican-before.webp` and `pelican-after.webp` are stills from Alex Albert's post of 21 December 2026 (https://x.com/alexalbert__/status/2135100921264971953), cropped from Miguel's screenshots. They skip the shader because the article compares how they look. We have no licence for them beyond quoting the post with credit.
+
 ## Rich articles with MDX
 
 Use `.md` for ordinary writing and `.mdx` when an article needs component imports or expressions. Both share the same collection schema, stable URLs, draft rules and feed. Astro's official MDX integration is installed. React is not installed or required for the current components.

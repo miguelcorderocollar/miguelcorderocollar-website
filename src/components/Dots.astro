@@ -1,0 +1,7 @@
+---
+// Draws the paths from src/lib/dots.ts in the current text colour.
+import type { DotPath } from '../lib/dots';
+interface Props { paths: DotPath[]; width: number; height: number; class?: string }
+const { paths, width, height, class: name } = Astro.props;
+---
+<svg class={name} viewBox={`0 0 ${width} ${height}`} fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">{paths.map(path => <path d={path.d} stroke-width={path.width} />)}</svg>

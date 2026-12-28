@@ -1,0 +1,144 @@
+---
+// A short passage of a song and the parts a separation model finds in it, one playable row each.
+// The name plays and pauses, the dots seek, and switching rows keeps the position. Without audio (or when it is only on this computer, under /work/) it is a picture.
+import Dots from './Dots.astro';
+import { lane, spread } from '../lib/dots';
+interface Props { song: string; duration: number; parts: { name: string; src?: string; levels: { wide: number[]; narrow: number[] } }[] }
+const { song, duration, parts } = Astro.props;
+const pitch = 7;
+const rows = parts.map((part, i) => ({
+  name: part.name,
+  src: part.src && (import.meta.env.DEV || !part.src.startsWith('/work/')) ? part.src : undefined,
+  // Pressed first, a part starts just before its first sound instead of in silence.
+  from: Math.max(0, part.levels.wide.findIndex(level => level > .1) / part.levels.wide.length * duration - .5),
+  views: (['wide', 'narrow'] as const).map(name => ({ name, width: part.levels[name].length * pitch, height: (i ? 5 : 7) * pitch, paths: lane(spread(part.levels[name]), i ? 5 : 7, pitch) })),
+}));
+const playable = rows.every(row => row.src);
+---
+<figure class="song-split">
+  <song-split data-duration={duration} role="group" aria-label={`${song} and its parts: ${parts.slice(1).map(part => part.name.toLowerCase()).join(', ')}`}>
+    {rows.map((row, i) => <div class:list={['song-split__row', { 'song-split__row--whole': i === 0 }]} style={`--row:${i}`} data-src={row.src} data-from={row.from.toFixed(2)}>
+      {playable ? <button type="button" class="song-split__name" aria-pressed="false"><i aria-hidden="true"></i>{row.name}</button> : <span class="song-split__name">{row.name}</span>}
+      <div class="song-split__track">
+        {row.views.map(view => <div class={`song-split__dots song-split__dots--${view.name}`}>
+          <Dots paths={view.paths} width={view.width} height={view.height} />
+          <Dots class="song-split__played" paths={view.paths} width={view.width} height={view.height} />
+        </div>)}
+        {playable && <input type="range" min="0" max={duration} step="0.1" value="0" aria-label={`Position, ${row.name.toLowerCase()}`} />}
+      </div>
+    </div>)}
+  </song-split>
+  {playable && <figcaption><slot /></figcaption>}
+  {!playable && <figcaption>Fifteen seconds of {song}, and the parts inside it.</figcaption>}
+</figure>
+
+<script>
+  class SongSplit extends HTMLElement {
+    #audio = new Map<HTMLElement, HTMLAudioElement>();
+    #row?: HTMLElement; // the row being played or paused
+    #time?: number; // where it is; unset until something plays, and again at the end
+    #playing = false;
+    #frame = 0;
+
+    connectedCallback() {
+      if (this.#audio.size) return;
+      this.querySelectorAll<HTMLElement>('[data-src]').forEach(row => {
+        const audio = new Audio();
+        audio.preload = 'none';
+        audio.src = row.dataset.src!;
+        audio.addEventListener('ended', () => { if (row === this.#row) { this.#pause(); this.#time = undefined; this.#row = undefined; this.#paint(); } });
+        this.#audio.set(row, audio);
+        row.querySelector('button')!.addEventListener('click', () => row === this.#row && this.#playing ? this.#pause() : void this.#play(row));
+        const seek = row.querySelector('input')!;
+        seek.addEventListener('input', () => {
+          this.#time = Math.min(Number(seek.value), Number(this.dataset.duration) - .2);
+          if (row === this.#row && this.#playing) audio.currentTime = this.#time;
+          else void this.#play(row, true);
+          this.#paint();
+        });
+      });
+      document.addEventListener('mcc-audio-start', event => { if ((event as CustomEvent).detail !== this) this.#pause(); });
+      new IntersectionObserver((entries, watch) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.classList.add('is-split');
+        watch.disconnect();
+      }, { threshold: .5 }).observe(this);
+    }
+    disconnectedCallback() { this.#pause(); }
+
+    // The next row starts silently, catches up with the one playing and then takes over.
+    async #play(row: HTMLElement, moved = false) {
+      const next = this.#audio.get(row)!;
+      const before = this.#playing && this.#row !== row ? this.#audio.get(this.#row!) : undefined;
+      document.dispatchEvent(new CustomEvent('mcc-audio-start', { detail: this }));
+      if (before && !moved) this.#time = before.currentTime;
+      this.#time ??= Number(row.dataset.from);
+      this.#row = row;
+      this.#playing = true;
+      next.muted = true;
+      next.currentTime = this.#time;
+      this.#mark();
+      try { await next.play(); } catch (error) { if (this.#row === row) this.#pause(); return; }
+      if (this.#row !== row || !this.#playing) return next.pause();
+      if (before && !moved && Math.abs(next.currentTime - before.currentTime) > .03) next.currentTime = before.currentTime;
+      next.muted = false;
+      before?.pause();
+      this.#paint();
+    }
+    #pause() {
+      this.#playing = false;
+      this.#audio.forEach(audio => audio.pause());
+      this.#mark();
+    }
+    #mark() {
+      this.#audio.forEach((_, row) => {
+        row.toggleAttribute('data-current', row === this.#row);
+        row.querySelector('button')!.setAttribute('aria-pressed', String(row === this.#row && this.#playing));
+      });
+    }
+    #paint = () => {
+      cancelAnimationFrame(this.#frame);
+      const audio = this.#row && this.#audio.get(this.#row);
+      if (audio && this.#playing && !audio.paused && !audio.muted && !audio.seeking) this.#time = audio.currentTime;
+      this.style.setProperty('--split-position', String(Math.min(1, (this.#time ?? 0) / Number(this.dataset.duration))));
+      this.querySelectorAll('input').forEach(seek => { seek.value = String(this.#time ?? 0); });
+      this.#mark();
+      if (this.#playing) this.#frame = requestAnimationFrame(this.#paint);
+    };
+  }
+  if (!customElements.get('song-split')) customElements.define('song-split', SongSplit);
+</script>
+
+<style is:global>
+  song-split { display: block; padding: 8px 16px; border: 1px solid var(--mcc-rule); --split-position: 0; }
+  .song-split__row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 16px; align-items: center; padding: 4px 0; }
+  .song-split__row--whole { margin-bottom: 8px; padding: 8px 0 16px; border-bottom: 1px solid var(--mcc-rule); }
+  .song-split__name { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .875rem; line-height: 1.4; color: var(--mcc-muted); text-align: left; }
+  button.song-split__name { cursor: pointer; }
+  .song-split__name i { flex: none; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  button.song-split__name:hover, [data-current] .song-split__name { color: var(--mcc-ink); }
+  [data-current] .song-split__name { font-weight: 600; }
+  .song-split__name[aria-pressed="true"] i { background: var(--mcc-accent); clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+  .song-split__track { position: relative; }
+  .song-split__track input { position: absolute; inset: -6px 0; width: 100%; height: calc(100% + 12px); min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .song-split__track:has(input:focus-visible) { outline: 2px solid var(--mcc-accent); outline-offset: 4px; }
+  .song-split__dots { position: relative; }
+  .song-split__dots svg { display: block; width: 100%; height: auto; }
+  /* While one row plays, the others step back. */
+  song-split:has([data-current]) .song-split__dots svg { color: var(--mcc-rule-strong); }
+  .song-split__dots .song-split__played { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
+  song-split [data-current] .song-split__dots svg { color: var(--mcc-ink); }
+  song-split [data-current] .song-split__dots .song-split__played { color: var(--mcc-accent); clip-path: inset(0 calc(100% - var(--split-position) * 100%) 0 0); }
+  .song-split__dots--narrow { display: none; }
+  @media (max-width: 600px) {
+    song-split { padding: 8px 12px; }
+    .song-split__row { grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
+    .song-split__name { gap: 8px; padding: 0 4px; }
+    .song-split__dots--wide { display: none; }
+    .song-split__dots--narrow { display: block; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .has-js .song-split__row:not(.song-split__row--whole) { opacity: 0; transform: translateY(calc(var(--row) * -44px - 8px)); }
+    .has-js song-split.is-split .song-split__row { opacity: 1; transform: none; transition: transform 700ms cubic-bezier(.23, 1, .32, 1), opacity 200ms linear; transition-delay: calc(var(--row) * 90ms + 200ms); }
+  }
+</style>
