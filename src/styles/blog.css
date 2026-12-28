@@ -51,7 +51,8 @@
 
 /* ---------- Article layout and contents ---------- */
 .article-grid { padding-top: 48px; }
-.article-aside { grid-column: 1; grid-row: 1; justify-self: end; width: min(100%, 240px); align-self: start; position: sticky; top: 24px; max-height: calc(100dvh - 48px); overflow-y: auto; font-size: .875rem; scrollbar-width: thin; }
+/* It scrolls, so it clips: the space at the bottom keeps the last button's border and focus ring whole at any screen scale. */
+.article-aside { grid-column: 1; grid-row: 1; justify-self: end; width: min(100%, 240px); align-self: start; position: sticky; top: 24px; max-height: calc(100dvh - 48px); overflow-y: auto; padding-bottom: 6px; font-size: .875rem; scrollbar-width: thin; }
 .blog-article-page .article-toc { border: 0; }
 .blog-article-page .article-toc > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 0; font-size: .875rem; font-weight: 600; color: var(--mcc-ink); }
 .article-toc > summary > span { white-space: nowrap; }
@@ -190,7 +191,7 @@ html:not(.has-js) .article-copy-md { display: none; }
   .blog-article-page { --article-gutter: minmax(0, 1fr); }
   .article-heading, .article-grid, .article-footer { column-gap: 0; }
   .article-grid { row-gap: 32px; padding-top: 0; }
-  .article-aside { grid-column: 2; justify-self: stretch; width: auto; position: static; max-height: none; overflow: visible; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; border-bottom: 1px solid var(--mcc-rule); }
+  .article-aside { grid-column: 2; justify-self: stretch; width: auto; position: static; max-height: none; overflow: visible; padding-bottom: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; border-bottom: 1px solid var(--mcc-rule); }
   .blog-article-page .article-toc { flex: 1 1 100%; order: 0; }
   .blog-article-page .article-toc > summary { padding: 16px 0; font-size: .9375rem; }
   .article-toc ol { margin: 0 0 20px; }
