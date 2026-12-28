@@ -79,5 +79,14 @@ const canonical = new URL(canonicalPath, Astro.site);
     {footer && <SiteFooter />}
     <div id="site-toast" role="status" aria-live="polite"></div>
     <script>import '../scripts/site.js';</script>
+    <script>
+      // Vercel Web Analytics: page views without cookies. Off in local development.
+      // Vercel sets both variables when it builds; without them the script uses its default paths.
+      import { inject } from '@vercel/analytics';
+      if (import.meta.env.PROD) inject(
+        { framework: 'astro', basePath: import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_BASEPATH },
+        import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG,
+      );
+    </script>
   </body>
 </html>
