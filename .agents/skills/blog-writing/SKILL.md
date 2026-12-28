@@ -64,6 +64,15 @@ Add a visual only when it explains something faster than text.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.
 
+## Social card
+
+The picture people see when the article is shared. The build draws one for every article from its title and description, so there is nothing to design or export.
+
+- Choose the picture with `card` in the frontmatter (options in `docs/blog.md`). Without it the article gets the default, the sphere. Pick another only when it says something about the article.
+- Look at `/social/blog/<slug>.png` on the development server before the PR, and again after changing the title or description. The card shows only the whole sentences of the description that fit, so the first one must work alone.
+- A title that is too long stops the build. Shorten the title, not the type.
+- Add a new kind of picture in `src/lib/social-card.ts` only when the article has a strong image of its own. Don't export or commit card images.
+
 ## Real data
 
 When a post is about something he does or uses, his own records often tell the story better than an adjective. Look for them before drafting.
@@ -91,5 +100,6 @@ Run through this on every draft and say what failed:
 - [ ] **Numbers:** every figure was recomputed from its source and has a period, and the text and the chart agree.
 - [ ] **Links:** internal links resolve; external links work and point to the right page.
 - [ ] **Title and description:** the title is specific, the `description` is one plain sentence for the listing and feed.
+- [ ] **Social card:** you looked at it, the text reads well alone and the picture suits the article.
 - [ ] **Visuals:** each one earns its place, has alt text or a `<title>`, and works in light, dark and reduced-motion modes.
 - [ ] **Suggestions:** you told Miguel what you would add, remove or question, even if the draft is good.
