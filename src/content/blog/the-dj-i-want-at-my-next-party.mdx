@@ -1,0 +1,93 @@
+---
+title: "The DJ I want at my next party"
+description: One that plays what the people in the room want to hear. I've been teaching AI to mix, and the first set I approved is here to play.
+published: 2026-12-28
+tags:
+  - ai
+  - music
+draft: false
+slug: the-dj-i-want-at-my-next-party
+---
+
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import SongSplit from '../../components/SongSplit.astro';
+import DjSteps from '../../components/DjSteps.astro';
+import OverlapDemo from '../../components/OverlapDemo.astro';
+import mix from '../../data/till-its-over.json';
+
+I'm Spanish and I live in Austria, and the parties I go to tend to be very international and very Latin: Spaniards, Italians, Portuguese, Latin Americans. Fun people, in other words. By the end of the night everybody wants a song they can shout, and the DJ is often playing for some other party.
+
+It's a hard job: one person guessing the taste of a whole room. But some of my happiest parties had no DJ at all, only Spotify. Nobody mixed anything, and it worked because the songs were ours.
+
+I'd like to have both: real mixing, with the songs that the people in the room want. So I've been teaching AI to be a DJ, and this is the first set I've approved.
+
+<AudioPlayer src={mix.src} name={mix.title} by={mix.by} duration={mix.duration} levels={mix.levels} lanes={mix.songs} notes={mix.notes} note="Press play and this line will tell you what the AI is doing." />
+
+The four songs tell one story: tonight will be good, the city falls, there's a dream, and wake me up when it's all over. Claude Opus 5.6 mixed them. I listened and complained.
+
+## Giving it hands
+
+AI models already know a lot about music. They can explain what a drop is, or why two songs clash. What they can't do on their own is touch a record.
+
+It was the same with other crafts. Models knew how films and 3D models are made before they could make a good one, and they got there once they had the right tools. For music, I've been building those tools.
+
+The first step is taking a song apart. [A model that runs on my computer](https://github.com/adefossez/demucs) listens to the finished record and separates the voice, the bass, the drums and everything else.
+
+<SongSplit song={mix.split.song} duration={mix.split.duration} parts={mix.split.parts}>
+  Fifteen seconds of Wake Me Up. Play a row, then switch to another to hear the same moment without the rest.
+</SongSplit>
+
+Now the AI can work like a DJ: hold on to the drums of one song while the singer of the next one arrives. Other scripts find the beat, compare the notes of two songs and look for mistakes. The [skills](https://agentskills.io/home) around them hold the knowledge: how to choose songs, which transitions worked and which ideas have already failed.
+
+<DjSteps label="The six steps of a mix" returnTo={4} returnLabel="The tool behind each step. My notes send it back to Arrange." steps={[
+  { name: 'Pick', question: 'Which songs tell one story at a similar speed?', by: 'scout' },
+  { name: 'Split', question: 'Which sound is the voice, and which is the bass?', by: 'stem-prep' },
+  { name: 'Fit', question: 'Where do two songs play the same notes?', by: 'blend_finder' },
+  { name: 'Arrange', question: 'Who plays, when and how loud?', by: 'stem-set' },
+  { name: 'Check', question: 'Is a word cut in half? Is a band off the beat?', by: 'mix_xray' },
+  { name: 'Listen', question: 'Is it any good?', by: 'me', person: true },
+]} />
+
+That last step matters most, because the AI measures the music and I hear it. This set took several rounds of feedback, and there were about ten other mixes before it. Each one left something behind for the next: a rule, a new check, or an idea to never try again.
+
+## A mix you can edit
+
+Underneath, the mix is a text file. It lists which part of which song plays, when, and how loud. The AI writes the list and a script turns it into sound.
+
+So when I said that Wake Me Up arrived too suddenly, we didn't have to start again. The AI made that one change 15 seconds longer, and everything before it stayed exactly the same.
+
+Here is a small version to play with. The slider changes one number, and the mix follows:
+
+<OverlapDemo duration={mix.overlap.duration} leaves={mix.overlap.leaves} arrives={mix.overlap.arrives} max={16} value={1}>
+  The bigger the number, the more gently Wake Me Up arrives.
+</OverlapDemo>
+
+That's what I love about [everything becoming code](/blog/everything-i-make-is-code-now/): I can fix one thing without risking the rest, and use what works again in the next mix.
+
+[Suno](https://suno.com/) is a different idea. It generates new songs from a description, and you can edit them, but what you get is a recording. I wanted the recipe.
+
+## Now add the guests
+
+So far everything is prepared in advance, and nobody can ask for a song. The DJ from my first paragraph doesn't exist yet.
+
+Many of its pieces do. Spotify's DJ [takes requests](https://newsroom.spotify.com/2026-05-07/dj-expansion-4-new-languages/), Jam [suggests songs](https://newsroom.spotify.com/2026-01-07/listening-activity-request-to-jam-messages-updates/) from the combined taste of the people in the group, and playlists can have [transitions you edit yourself](https://newsroom.spotify.com/2025-08-19/mix-your-favorite-playlists-seamlessly-by-adding-your-own-transitions/).
+
+I want all of that in one DJ. Before the party, the guests send the songs they're hoping for, or let it see what they listen to. No human DJ could take all of that in. An AI can, and then find the songs that make the most people in that room happy.
+
+## My prediction
+
+A year changes a lot. In December, Alex Albert from Anthropic [gave the same prompt](https://x.com/alexalbert__/status/2135100921264971953) to the company's best models from the start and the end of 2026: a pelican riding a bicycle, taken as far as it can go.
+
+<figure class="article-pair">
+  <img src="/images/blog/pelican-before.webp" alt="A flat cartoon pelican floating above a simple red bicycle on a grey road." width="600" height="350" loading="lazy" />
+  <img src="/images/blog/pelican-after.webp" alt="A realistic pelican with detailed feathers riding a green bicycle with a basket along the coast, with birds flying behind it." width="600" height="350" loading="lazy" />
+  <figcaption>Opus 4.5 and Opus 5.6. Stills from the videos in [Alex Albert's post](https://x.com/alexalbert__/status/2135100921264971953).</figcaption>
+</figure>
+
+The second one is code as well: the model [wrote it in Python and Blender](https://x.com/alexalbert__/status/2135104254306369714), feather by feather.
+
+Music is moving too. I first tried to make an AI DJ this autumn, soon after [GPT-6 Astra](https://openai.com/index/gpt-6-astra-next-generation-work) came out, and the mixes were horrible. A few months later, with Opus 5.6 and better tools, I have one I like.
+
+So here's my prediction: by the end of June 2027, AI will easily make a mix like this one for a party, prepared in advance. It will still need somebody with taste to steer it, because no script can tell you when a mix is good.
+
+If I'm right, next summer the DJ at my party could be an AI that knows who is in the room. And the last song of the night will be one that all of us can shout.

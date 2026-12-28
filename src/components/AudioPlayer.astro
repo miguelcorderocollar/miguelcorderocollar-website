@@ -1,0 +1,8 @@
+---
+// The kit's <mcc-player>. Files under /work/ exist only on this computer, so a build leaves the audio out and says so.
+interface Props { src?: string; name: string; by?: string; duration: number; levels: number[]; lanes?: { name: string; levels: number[] }[]; notes?: (string | number)[][]; note?: string }
+const { src, name, by, duration, levels, lanes = [], notes = [], note } = Astro.props;
+const audio = src && (import.meta.env.DEV || !src.startsWith('/work/')) ? src : undefined;
+---
+<mcc-player src={audio} name={name} by={by} duration={String(duration)} levels={levels.join(' ')} note={audio ? note : 'The audio isn’t here yet.'} lanes-only={lanes.length > 0 ? '' : undefined}><script is:inline type="application/json" set:html={JSON.stringify({ lanes, notes: audio ? notes : [] }).replaceAll('<', '\\u003c')} /></mcc-player>
+<script>import 'miguel-personal-style/player';</script>

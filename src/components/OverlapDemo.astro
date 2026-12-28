@@ -1,0 +1,156 @@
+---
+// One number in a mix, to play with: the slider changes the overlap in the code, the picture and the sound at once.
+// `leaves` and `arrives` are two songs on the same beat, each `duration` seconds long. The overlap sits in the middle.
+// Without audio (or when it is only on this computer, under /work/) the code and the picture still work.
+interface Props { duration: number; leaves: { name: string; src?: string }; arrives: { name: string; src?: string }; min?: number; max: number; value: number }
+const { duration, leaves, arrives, min = 1, max, value } = Astro.props;
+const playable = [leaves, arrives].every(({ src }) => src && (import.meta.env.DEV || !src.startsWith('/work/')));
+---
+<figure class="overlap">
+  <overlap-demo data-duration={duration} data-value={value} data-leaves={playable ? leaves.src : undefined} data-arrives={playable ? arrives.src : undefined}>
+    <div class="mcc-code">
+      <div class="mcc-code-head"><span class="mcc-code-title">mix.json</span></div>
+      <pre aria-label="mix.json"><code>{'{\n'}  "leaves": "{leaves.name}",{'\n'}  "arrives": "{arrives.name}",{'\n'}<mark class="mcc-code-mark">  "overlap_seconds": <output data-number>{value}</output></mark>{'\n}'}</code></pre>
+    </div>
+    <div class="overlap__controls">
+      {playable && <button type="button" class="mcc-button" data-play><i aria-hidden="true"></i><span>Play</span></button>}
+      <label><span>Overlap</span><input type="range" min={min} max={max} step="1" value={value} data-overlap /></label>
+    </div>
+    <div class="overlap__songs">
+      <p>{leaves.name}</p><div data-song="leaves"></div>
+      <p>{arrives.name}</p><div data-song="arrives" class="is-new"></div>
+      {playable && <><span class="overlap__head" aria-hidden="true"></span><input type="range" min="0" max={duration} step="0.1" value="0" aria-label="Position" data-seek /></>}
+    </div>
+  </overlap-demo>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<script>
+  import { lane } from '../lib/dots';
+  const COLUMNS = 48, ROWS = 5, PITCH = 15;
+
+  class OverlapDemo extends HTMLElement {
+    #overlap = 0;
+    #time = 0;
+    #startedAt = 0;
+    #frame = 0;
+    #playing = false;
+    #context?: AudioContext;
+    #loading?: Promise<AudioBuffer[]>;
+    #sources: AudioBufferSourceNode[] = [];
+    #volumes: GainNode[] = [];
+
+    connectedCallback() {
+      if (this.#overlap) return;
+      const overlap = this.querySelector<HTMLInputElement>('[data-overlap]')!;
+      const set = () => {
+        this.#overlap = Number(overlap.value);
+        overlap.setAttribute('aria-valuetext', `${overlap.value} seconds`);
+        this.querySelector('[data-number]')!.textContent = overlap.value;
+        this.#draw();
+        this.#mix();
+      };
+      overlap.addEventListener('input', set);
+      set();
+      this.querySelector('[data-play]')?.addEventListener('click', () => this.#playing ? this.#pause() : void this.#play());
+      const seek = this.querySelector<HTMLInputElement>('[data-seek]');
+      seek?.addEventListener('input', () => {
+        const playing = this.#playing, time = Number(seek.value); // read first: pausing resets the control
+        this.#pause();
+        this.#time = Math.min(time, this.#duration - .1);
+        this.#show();
+        if (playing) void this.#play();
+      });
+      document.addEventListener('mcc-audio-start', event => { if ((event as CustomEvent).detail !== this) this.#pause(); });
+    }
+    disconnectedCallback() { this.#pause(); }
+
+    get #duration() { return Number(this.dataset.duration); }
+    // How loud each song is at a moment, from 0 to 1. The two curves keep the total loudness even.
+    #levels(time: number) {
+      const step = Math.max(0, Math.min(1, (time - (this.#duration - this.#overlap) / 2) / this.#overlap)) * Math.PI / 2;
+      return [Math.cos(step), Math.sin(step)];
+    }
+    #draw() {
+      const levels = Array.from({ length: COLUMNS }, (_, i) => this.#levels((i + .5) / COLUMNS * this.#duration));
+      ['leaves', 'arrives'].forEach((song, i) => {
+        const paths = lane(levels.map(level => level[i]), ROWS, PITCH).map(path => `<path d="${path.d}" stroke-width="${path.width}"/>`).join('');
+        this.querySelector(`[data-song="${song}"]`)!.innerHTML = `<svg viewBox="0 0 ${COLUMNS * PITCH} ${ROWS * PITCH}" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">${paths}</svg>`;
+      });
+    }
+    #mix() {
+      this.#levels(this.#time).forEach((level, i) => this.#volumes[i]?.gain.setTargetAtTime(level, this.#context!.currentTime, .015));
+    }
+    #show() {
+      this.style.setProperty('--overlap-position', String(this.#time / this.#duration));
+      this.querySelector<HTMLInputElement>('[data-seek]')!.value = String(this.#time);
+      const button = this.querySelector('[data-play]')!;
+      button.toggleAttribute('data-playing', this.#playing);
+      button.querySelector('span')!.textContent = this.#playing ? 'Pause' : 'Play';
+    }
+    async #play() {
+      this.#playing = true;
+      document.dispatchEvent(new CustomEvent('mcc-audio-start', { detail: this }));
+      this.#show();
+      const context = this.#context ??= new AudioContext();
+      void context.resume();
+      this.#loading ??= Promise.all([this.dataset.leaves!, this.dataset.arrives!].map(async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Audio request failed (${response.status})`);
+        return context.decodeAudioData(await response.arrayBuffer());
+      }));
+      let buffers: AudioBuffer[];
+      try { buffers = await this.#loading; } catch (error) { console.error(error); this.#loading = undefined; this.#pause(); return; }
+      if (!this.#playing || this.#sources.length) return;
+      const start = context.currentTime + .03;
+      this.#startedAt = start - this.#time;
+      const levels = this.#levels(this.#time);
+      this.#volumes = levels.map(level => { const volume = context.createGain(); volume.gain.value = level; volume.connect(context.destination); return volume; });
+      this.#sources = buffers.map((buffer, i) => {
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(this.#volumes[i]);
+        source.start(start, this.#time);
+        return source;
+      });
+      this.#tick();
+    }
+    #tick = () => {
+      this.#time = Math.max(0, this.#context!.currentTime - this.#startedAt);
+      if (this.#time >= this.#duration) { this.#pause(); this.#time = 0; this.#show(); return; }
+      this.#mix();
+      this.#show();
+      this.#frame = requestAnimationFrame(this.#tick);
+    };
+    #pause() {
+      cancelAnimationFrame(this.#frame);
+      this.#sources.forEach(source => source.stop());
+      this.#sources = [];
+      if (!this.#playing) return;
+      this.#playing = false;
+      this.#show();
+    }
+  }
+  if (!customElements.get('overlap-demo')) customElements.define('overlap-demo', OverlapDemo);
+</script>
+
+<style is:global>
+  overlap-demo { display: block; border: 1px solid var(--mcc-rule); --overlap-position: 0; }
+  .article-prose .overlap .mcc-code { margin: 0; border-width: 0 0 1px; }
+  .overlap output { color: var(--mcc-accent); }
+  .overlap__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px; border-bottom: 1px solid var(--mcc-rule); }
+  .overlap__controls .mcc-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 104px; }
+  .overlap__controls i { width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .overlap__controls [data-playing] i { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+  .overlap__controls label { flex: 1 1 200px; display: flex; align-items: center; gap: 16px; font-size: .875rem; }
+  .overlap__controls input { flex: 1; min-width: 0; min-height: 32px; margin: 0; accent-color: var(--mcc-accent); cursor: pointer; }
+  html:not(.has-js) .overlap__controls { display: none; }
+  .overlap__songs { position: relative; margin: 16px; }
+  .blog-article-page .article-prose .overlap__songs p { margin: 0 0 4px; font-size: .8125rem; line-height: 1.6; color: var(--mcc-muted); }
+  .overlap__songs div + p { margin-top: 12px !important; }
+  .overlap__songs svg { display: block; width: 100%; height: auto; }
+  .overlap__songs .is-new { color: var(--mcc-accent); }
+  .overlap__head { position: absolute; inset-block: 0; left: calc(var(--overlap-position) * 100%); width: 1px; background: var(--mcc-ink); pointer-events: none; }
+  .overlap__songs input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .overlap__songs:has(input:focus-visible) { outline: 2px solid var(--mcc-accent); outline-offset: 6px; }
+</style>

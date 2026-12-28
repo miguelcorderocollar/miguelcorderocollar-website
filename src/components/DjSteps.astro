@@ -1,0 +1,27 @@
+---
+// The six steps of a mix as questions, with the script or person that answers each one. The last step goes back to `returnTo`.
+interface Step { name: string; question: string; by: string; person?: boolean }
+interface Props { steps: Step[]; returnTo: number; returnLabel: string; label: string }
+const { steps, returnTo, returnLabel, label } = Astro.props;
+---
+<figure class="dj-steps">
+  <ol aria-label={label}>
+    {steps.map((step, i) => <li class:list={[{ 'is-person': step.person, 'in-loop': i + 1 >= returnTo, 'is-return': i + 1 === returnTo, 'is-last': i + 1 === steps.length }]}>
+      <strong>{step.name}</strong><span>{step.question}</span><code>{step.by}</code>
+    </li>)}
+  </ol>
+  <figcaption>{returnLabel}</figcaption>
+</figure>
+<style is:global>
+  .article-prose .dj-steps ol { position: relative; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--mcc-ink); }
+  .blog-article-page .article-prose .dj-steps li { position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; margin: 0; padding: 12px 0 12px 32px; border-bottom: 1px solid var(--mcc-rule); font-size: 1rem; line-height: 1.5; }
+  .dj-steps span { color: var(--mcc-muted); }
+  .article-prose .dj-steps code { padding: 0; border: 0; background: none; font-size: .875rem; }
+  .dj-steps .is-person code { color: var(--mcc-accent); font-weight: 600; }
+  /* The way back, drawn beside the steps that repeat. */
+  .dj-steps .in-loop::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 1px solid var(--mcc-muted); }
+  .dj-steps .is-return::before { top: 24px; width: 14px; border-top: 1px solid var(--mcc-muted); }
+  .dj-steps .is-return::after { content: ''; position: absolute; left: 14px; top: 21px; width: 6px; height: 6px; border: solid var(--mcc-muted); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+  .dj-steps .is-last::before { bottom: calc(100% - 24px); width: 14px; border-bottom: 1px solid var(--mcc-muted); }
+  @media (max-width: 600px) { .blog-article-page .article-prose .dj-steps li { grid-template-columns: minmax(0, 1fr) auto; } .dj-steps li span { grid-column: 1 / -1; grid-row: 2; } }
+</style>
