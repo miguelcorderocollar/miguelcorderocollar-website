@@ -11,6 +11,7 @@ description: A concise summary for the listing, metadata, and feed.
 published: 2026-11-08
 tags:
   - tooling
+card: cube
 draft: false
 slug: a-post-title
 ---
@@ -48,7 +49,7 @@ Everything below is derived from the published-post selection and the frontmatte
 - **Structured data** (`src/lib/seo.ts`): each article emits `BlogPosting` (headline, description, `image`, `datePublished`, `dateModified`, `author`, `publisher`, `inLanguage`, `wordCount`, `keywords`) plus a `BreadcrumbList`. `/blog/` emits `Blog` with its `blogPost` entries. The author is the same Person as the homepage (`/#miguel-cordero-collar`), repeated inline because search engines do not resolve an `@id` defined on another page.
 - **Per-page head:** canonical URL, Open Graph `article` tags (published/modified time, author, topics), a Twitter large card, and `<link rel="alternate" type="text/markdown">` pointing at `/blog/<slug>/index.md`.
 - **`/sitemap.xml`**, **`/rss.xml`** (RSS 2.0 with `atom:link rel="self"`, `language`, deterministic `lastBuildDate`, stable permalink GUIDs, categories and `dc:creator`), and **`/llms.txt`** are all generated from the same posts, so a draft or future post can never leak into them. `llms.txt` lists every published article with a `.md` link; its static text lives in `src/data/llms.txt` (the `{{BLOG}}` placeholder is replaced at build time). Machine-facing links always use `.md` because static hosts serve it as `text/markdown`, while `.mdx` has no reliable MIME type.
-- Articles use the site-wide 1200×630 card `/images/social/og-default.jpg` (see `docs/brand-assets.md`). Add a per-article image field if posts need their own preview.
+- **Social card:** each article gets its own 1200×630 preview at `/social/blog/<slug>.png`, drawn at build time from its title and description, so there is nothing to export. The optional `card` field picks the picture: `sphere` (default), `cube`, `cone`, `ring`, `diamond`, `cylinder`, `forms` (all six) or `mix` (the DJ article's songs). A title that is too long to fit stops the build. See `docs/brand-assets.md`.
 
 `tests/build.test.mjs` and `tests/publishing.test.mjs` enforce all of this (valid JSON-LD that matches the visible `h1`, consistent canonical/Open Graph URLs, ISO dates, `lastmod` equal to `dateModified`, feed identity, `llms.txt` coverage, and the `updated` rules).
 

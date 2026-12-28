@@ -6,7 +6,7 @@ import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { isBlogLive } from '../lib/blog';
-import { SOCIAL_IMAGE } from '../lib/seo';
+import { sectionImage, SOCIAL_SIZE } from '../lib/seo';
 interface Props {
   title: string;
   description?: string;
@@ -17,19 +17,16 @@ interface Props {
   footer?: boolean;
   noindex?: boolean;
   socialType?: string;
-  socialImage?: string;
+  socialImage?: { path: string; alt: string };
   twitterCard?: string;
-  socialImageWidth?: number;
-  socialImageHeight?: number;
-  socialImageAlt?: string;
   keywords?: string;
 }
 const {
   title, description = 'Personal website of Miguel Cordero Collar.',
   canonicalPath = Astro.url.pathname,
   page = 'page', bodyClass, header = true, footer = true, noindex = false,
-  socialType = 'website', socialImage = SOCIAL_IMAGE.path, twitterCard = 'summary_large_image',
-  socialImageWidth = SOCIAL_IMAGE.width, socialImageHeight = SOCIAL_IMAGE.height, socialImageAlt = SOCIAL_IMAGE.alt, keywords,
+  socialType = 'website', socialImage = sectionImage(page), twitterCard = 'summary_large_image',
+  keywords,
 } = Astro.props;
 const blogLive = await isBlogLive();
 const canonical = new URL(canonicalPath, Astro.site);
@@ -52,15 +49,15 @@ const canonical = new URL(canonicalPath, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={socialType} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(socialImage, Astro.site)} />
-    <meta property="og:image:width" content={String(socialImageWidth)} />
-    <meta property="og:image:height" content={String(socialImageHeight)} />
-    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:image" content={new URL(socialImage.path, Astro.site)} />
+    <meta property="og:image:width" content={String(SOCIAL_SIZE.width)} />
+    <meta property="og:image:height" content={String(SOCIAL_SIZE.height)} />
+    <meta property="og:image:alt" content={socialImage.alt} />
     <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(socialImage, Astro.site)} />
-    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <meta name="twitter:image" content={new URL(socialImage.path, Astro.site)} />
+    <meta name="twitter:image:alt" content={socialImage.alt} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     {/* Search engines need real files at stable URLs, so the mark is not inlined as a data URI. */}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

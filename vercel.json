@@ -4,6 +4,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/images/social/og-default.jpg",
+      "destination": "/social/home.png",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

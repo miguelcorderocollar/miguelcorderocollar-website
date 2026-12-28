@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import StructuredData from '../../components/StructuredData.astro';
 import { formatBlogDate, getPublishedPosts, modifiedDate, type BlogPost } from '../../lib/blog';
-import { postSchema, postSourceUrl, topics } from '../../lib/seo';
+import { postImage, postSchema, postSourceUrl, topics } from '../../lib/seo';
 import '../../styles/blog.css';
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -22,7 +22,7 @@ const tags = post.data.tags.filter(tag => tag !== 'sample');
 const schema = postSchema(post);
 const modified = modifiedDate(post);
 ---
-<SiteLayout title={`${post.data.title} | Miguel Cordero Collar`} description={post.data.description} canonicalPath={canonicalPath} socialType="article" page="article" bodyClass="blog-article-page">
+<SiteLayout title={`${post.data.title} | Miguel Cordero Collar`} description={post.data.description} canonicalPath={canonicalPath} socialType="article" socialImage={postImage(post)} page="article" bodyClass="blog-article-page">
   <Fragment slot="head">
     <link rel="alternate" type="text/markdown" href={postSourceUrl(post)} />
     <meta property="article:published_time" content={post.data.published.toISOString()} />

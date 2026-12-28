@@ -1,14 +1,27 @@
 import { modifiedDate, type BlogPost } from './blog';
+import type { Card } from './social-card';
 
 export const SITE = 'https://miguelcorderocollar.com';
 export const BLOG_DESCRIPTION = 'Notes on software, tools, and things worth understanding.';
-/** Default Open Graph card, built by scripts/build_social_image.py. */
-export const SOCIAL_IMAGE = {
-  path: '/images/social/og-default.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'Miguel Cordero Collar, IT Innovation Project Manager at Red Bull',
+/** Every social card has this size. They are drawn at build time by src/lib/social-card.ts. */
+export const SOCIAL_SIZE = { width: 1200, height: 630 };
+/** One card per part of the site. The name is the page's `page` prop; any other page uses `home`. */
+export const SECTION_CARDS: Record<string, Card> = {
+  home: { title: 'Miguel Cordero Collar', text: 'I build things with AI and write about what I learn.', art: 'mountain' },
+  blog: { title: 'Notes', text: 'What I build, what I try and what I learn along the way.', footer: 'miguelcorderocollar.com/blog', art: 'sphere' },
+  projects: { title: 'Projects', text: 'Apps, tools and agent skills I’ve made, and the open source I’ve helped with.', footer: 'miguelcorderocollar.com/projects', art: 'cube' },
+  people: { title: 'People', text: 'The public figures who shaped how I think and work.', footer: 'miguelcorderocollar.com/people', art: 'ring' },
+  trends: { title: 'Trends', text: 'When I got interested in something, and when everyone else did.', footer: 'miguelcorderocollar.com/trends', art: 'cone' },
+  quotes: { title: 'Quotes', text: 'Lines I keep coming back to.', footer: 'miguelcorderocollar.com/quotes', art: 'diamond' },
+  brand: { title: 'Brand', text: 'My logo, portrait and banners, ready to download.', footer: 'miguelcorderocollar.com/brand', art: 'cylinder' },
 };
+export const articleCard = ({ data }: BlogPost): Card => ({ title: data.title, text: data.description, footer: 'miguelcorderocollar.com/blog', art: data.card });
+
+export const sectionImage = (page: string) => {
+  const name = page in SECTION_CARDS ? page : 'home';
+  return { path: `/social/${name}.png`, alt: `${SECTION_CARDS[name].title}. ${SECTION_CARDS[name].text}` };
+};
+export const postImage = (post: BlogPost) => ({ path: `/social/blog/${post.data.slug}.png`, alt: `${post.data.title}. ${post.data.description}` });
 
 const abs = (path: string) => new URL(path, SITE).href;
 
@@ -68,7 +81,7 @@ export function postSchema(post: BlogPost) {
         description: post.data.description,
         url,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: [abs(SOCIAL_IMAGE.path)],
+        image: [abs(postImage(post).path)],
         datePublished: post.data.published.toISOString(),
         dateModified: modifiedDate(post).toISOString(),
         author,

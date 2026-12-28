@@ -16,7 +16,7 @@ How the site stays fast, and what to do when adding to it.
 
 ## Fonts
 
-- JetBrains Mono ships as WOFF2: a Latin subset per weight (about 22 KB) and a full font that downloads only if a character outside the subset appears. The CV and social-image scripts read the 270 KB TTFs from the kit package in `node_modules`; pages never load them.
+- JetBrains Mono ships as WOFF2: a Latin subset per weight (about 22 KB) and a full font that downloads only if a character outside the subset appears. The CV script and the social cards read the 270 KB TTFs from the kit package in `node_modules`; pages never load them.
 - Fonts are **not** preloaded. Preloading 45 KB of fonts alongside the CSS overflowed the first TCP round trip on a new connection and delayed first paint by about 100 ms. Fonts are requested as soon as the CSS arrives, and `font-display: swap` shows text in the fallback monospace (near-identical metrics) meanwhile.
 - The `@font-face` rules live in `src/styles/fonts.css` and point at `public/fonts/`. They are loaded after the kit's CSS and replace its TTF rules, because the kit package ships TTF only. Remove this override once the kit ships WOFF2 itself.
 - A new font version needs a new filename, because font files are cached for a year.
