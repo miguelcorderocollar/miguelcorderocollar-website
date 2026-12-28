@@ -17,6 +17,8 @@ const blog = defineCollection({
     // Set only when the article is materially revised; feeds dateModified, sitemap lastmod and the feed.
     updated: z.coerce.date().optional(),
     tags: z.array(z.string().trim().min(1)).default([]),
+    // The picture on the article's social card; see docs/blog.md.
+    card: z.enum(['sphere', 'cube', 'cone', 'ring', 'diamond', 'cylinder', 'forms', 'mix']).default('sphere'),
     draft: z.boolean().default(false),
     slug: z
       .string()

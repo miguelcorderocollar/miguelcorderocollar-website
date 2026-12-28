@@ -42,7 +42,7 @@ test('Markdown/JSON representations have exact file paths and stay aligned with 
 });
 test('published Markdown becomes an article with headings, code, image, table and metadata', () => {
   const html = read('blog/sample-post/index.html');
-  for (const pattern of [/<h1/, /id="start-with-the-task"/, /<pre/, /<table/, /og-default\.jpg/, /application\/ld\+json/, /property="og:type" content="article"/, /rel="canonical" href="https:\/\/miguelcorderocollar.com\/blog\/sample-post\/"/]) assert.match(html, pattern);
+  for (const pattern of [/<h1/, /id="start-with-the-task"/, /<pre/, /<table/, /social\/blog\/sample-post\.png/, /application\/ld\+json/, /property="og:type" content="article"/, /rel="canonical" href="https:\/\/miguelcorderocollar.com\/blog\/sample-post\/"/]) assert.match(html, pattern);
   // Code blocks: title, Copy button and marked line come from the fence's parameters, and each is optional.
   const blocks = html.match(/<figure class="mcc-code">[\s\S]*?<\/figure>/g);
   const [titled, plain, command] = blocks;
@@ -164,6 +164,20 @@ test('every article has consistent canonical, social, and valid BlogPosting + br
     assert.equal(crumbs.itemListElement.at(-1).item, canonical);
     for (const item of crumbs.itemListElement) assert.ok(item.item.startsWith('https://miguelcorderocollar.com/'));
   }
+});
+
+test('every page has its own 1200×630 social card, and pages without one use the home card', () => {
+  const pages = ['index.html', ...['blog', 'projects', 'people', 'trends', 'quotes', 'brand'].map(name => `${name}/index.html`), ...articles()];
+  const images = pages.map(page => {
+    const html = read(page), image = new URL(meta(html, 'og:image')).pathname, bytes = fs.readFileSync(path.join(out, image));
+    assert.equal(bytes.toString('latin1', 1, 4), 'PNG', page);
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1200, 630], page);
+    assert.ok(bytes.length < 300_000, `${page} card is small enough for every platform`);
+    assert.ok(meta(html, 'og:image:alt').length > 10, page);
+    return image;
+  });
+  assert.equal(new Set(images).size, images.length, 'no two pages share a card');
+  assert.match(meta(read('shader/index.html'), 'og:image'), /\/social\/home\.png$/);
 });
 
 test('blog index describes every article in structured data and advertises the feed', () => {
