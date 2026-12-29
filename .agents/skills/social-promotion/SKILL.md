@@ -16,15 +16,17 @@ For the voice, follow the [blog-writing skill](../blog-writing/SKILL.md#voice).
 - **Cringe:** it performs. Questions to get comments, life lessons, suspense, one dramatic sentence per line, being humbled or thrilled.
 - **Bland:** it announces. "I wrote about X and why it matters" says that something exists and gives no reason to care.
 
-Cutting the cringe often leaves the bland version. The way out of both is to say something specific.
+Cutting the cringe often leaves the bland version. The way out of both is to say something specific about the piece's main idea.
+
+A charming anecdote can fail too. If the reader enjoys it and still can't tell what the piece is about, it is the wrong teaser.
 
 ## How to write one
 
 1. **Read the whole piece.** Not the title and description: the link preview already shows those.
-2. **Collect three or four candidates:** an odd fact, a number, a small scene, an opinion somebody could disagree with, something that went wrong.
-3. **Pick one.** The one he would tell a friend first. If two are good, the second is another post.
-4. **Tell it plainly, starting with it.** No warm-up. It is usually short, but let the story set the length.
-5. **Connect it to the piece only if that isn't obvious.** The link already says there is more to read. Never close with "I wrote about it", "link below" or "check it out".
+2. **Say its main idea in one sentence**, as he would to a friend. That idea is the post.
+3. **Find what makes it concrete:** what he does differently now, an example, a number, an opinion somebody could disagree with. Use only what supports the idea. An opening scene that works in the piece is often a side story here.
+4. **Start with the idea or its strongest example.** No warm-up. It is usually short, but let the content set the length.
+5. **Don't announce the piece.** The link already says there is more to read. Never close with "I wrote about it", "link below" or "check it out".
 6. **Stop on a fact or a joke**, not on what it all means. Read it without the last sentence. If nothing is lost, cut that sentence.
 
 ## Rules
@@ -39,6 +41,7 @@ Cutting the cringe often leaves the bland version. The way out of both is to say
 
 ## Check before you show it
 
+- [ ] Somebody who reads only the post can say what the piece is about.
 - [ ] He could say it out loud to a friend without feeling silly.
 - [ ] It could only be about this piece. Swap in another title: if the text still works, it is bland.
 - [ ] The first sentence is interesting by itself.
