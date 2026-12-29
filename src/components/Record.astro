@@ -1,0 +1,10 @@
+---
+// Music's form: a record in the kit's dots. Each ring is one of the newest songs, and its dots follow how loud that song
+// is from the start of its piece (one turn) to the end. site.js brings the form in before the words, as on every section page.
+import { pieces } from '../lib/music';
+const RINGS = 5, STEPS = 60;
+const rings = pieces.flatMap(piece => piece.track.songs).slice(0, RINGS).map(({ levels }) =>
+  Array.from({ length: STEPS }, (_, i) => Math.round(100 * Math.max(...levels.slice(Math.floor(i * levels.length / STEPS), Math.ceil((i + 1) * levels.length / STEPS))))));
+---
+<canvas class="record" data-rings={JSON.stringify(rings)}></canvas>
+<script>import '../scripts/record.js';</script>

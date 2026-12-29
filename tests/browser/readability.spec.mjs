@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Larger type applies to the blog only; other pages keep their original sizes.
 const pages = [
-  {path:'/blog/',rules:[['.blog-row-copy > p',16],['.blog-row-date',14],['.blog-feed',14]]},
+  {path:'/blog/',rules:[['.blog-row-copy h2',16],['.blog-row-date',14],['.blog-feed',14]]},
   {path:'/blog/sample-post/',rules:[['.article-prose',17],['.article-meta',14],['.article-aside',14]]},
 ];
 

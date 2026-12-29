@@ -14,5 +14,6 @@ export default defineConfig({
   // /brand/ links to multi-megabyte downloads that must never be fetched on hover.
   prefetch: { defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
-  server: { host: '127.0.0.1', port: 8000 },
+  // .ts.net lets a phone in the same tailnet open the dev server through `npm run phone`.
+  server: { host: '127.0.0.1', port: 8000, allowedHosts: ['.ts.net'] },
 });

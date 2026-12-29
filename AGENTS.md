@@ -13,6 +13,7 @@
 - People entries and other small copy changes are data-driven. When adding a person or editing text in JSON/content files, do not run browser or visual UI verification unless the user asks for it or the implementation itself changes.
 - Follow [`docs/people-descriptions.md`](docs/people-descriptions.md) when writing or revising People summaries.
 - Follow [`docs/trends-descriptions.md`](docs/trends-descriptions.md) when writing or revising Trends descriptions. Every trend signal must have a concise, neutral `aboutMarkdown` description with at least one useful source link for the About this topic popup. Use `contextMarkdown` only when it adds specific, useful personal context; never add filler just to populate a button.
+- Follow [`docs/music.md`](docs/music.md) when adding or removing a Music piece.
 - Quote entries use English in `text`; when the original wording is not English, preserve it in `originalText` so the existing translation control can expose it.
 - If a quote's attribution is missing or unverified, use `Unknown author` rather than guessing or retaining an unverified attribution. Preserve the submitted wording, set `source` to `User-submitted`, and leave `sourceUrl` empty unless a reliable source is provided.
 - For these small updates, validate the changed JSON, run `git diff --check`, and inspect the diff for correctness. Run `python3 scripts/validate_people.py` for People entries. Keep the existing UI untouched.

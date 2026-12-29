@@ -26,3 +26,5 @@ setPaper(root.classList.contains('mcc-light'));
 const group = document.querySelectorAll('[data-reveal-group] > *');
 if (group.length) motion.revealOnce(group);
 document.querySelectorAll('.mcc-button, [data-press]').forEach(control => control.setAttribute('data-mcc-press', ''));
+const more = document.querySelector('.nav-more');
+if (more) motion.bindPopover(document.getElementById('nav-more'), more);

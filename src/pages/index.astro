@@ -3,16 +3,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import Projects from '../components/Projects.astro';
 import StructuredData from '../components/StructuredData.astro';
 import schemas from '../data/profile-schema.json';
-import { isBlogLive } from '../lib/blog';
+import HomeSections from '../components/HomeSections.astro';
 import '../styles/home.css';
-const blogLive = await isBlogLive();
-// One form per section of the site (see the kit's style guide).
-const collections = [
-  {href: '/trends/', form: 'cone', name: 'Trends', text: 'Ideas I’m following, and when I first noticed them.'},
-  {href: '/people/', form: 'ring', name: 'People', text: 'Public figures who have shaped how I think and work.'},
-  {href: '/quotes/', form: 'diamond', name: 'Quotes', text: 'Lines I return to, browsed or left to chance.'},
-  ...(blogLive ? [{href: '/blog/', form: 'sphere', name: 'Blog', text: 'Notes on things I build, try, and learn.'}] : []),
-];
 ---
 <SiteLayout page="home" title="Miguel Cordero Collar - IT Innovation Project Manager | Red Bull" description="IT Innovation Project Manager at Red Bull building AI agents, applications and internal tools, and leading pilots for coding and business workflows. MSc from TU Munich. Based in Salzburg, Austria." keywords="IT Innovation Project Manager, IT Project Manager, Agentic AI, AI, Innovation, Red Bull, Salzburg, TU Munich, Software Development, Miguel Cordero Collar">
 <Fragment slot="head">{schemas.map(schema => <StructuredData value={schema} />)}<link rel="alternate" type="text/markdown" href="https://miguelcorderocollar.com/index.md" /></Fragment>
@@ -27,14 +19,7 @@ const collections = [
       <noscript><picture><source srcset="/images/bg/mountains-after-hours.avif" type="image/avif" /><img src="/images/bg/mountains-after-hours.webp" alt="Mountain landscape, half photography and half halftone, with small orange corner marks" width="1500" height="500" /></picture></noscript>
     </figure>
 
-    <nav class={`home-collections shell${blogLive ? " home-collections--with-blog" : ""}`} aria-labelledby="homepage-collections-title">
-      <h2 id="homepage-collections-title" class="mcc-text-label mcc-text-muted">Beyond work</h2>
-      {collections.map(item => <a class="collection-link" data-astro-prefetch href={item.href}>
-        <mcc-dots kind={item.form} cell="3"></mcc-dots>
-        <strong>{item.name}</strong>
-        <span class="collection-text">{item.text}</span>
-      </a>)}
-    </nav>
+    <HomeSections />
 
     <div class="profile shell">
       <nav id="TOC" class="profile-toc" aria-label="Sections">
