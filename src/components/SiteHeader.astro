@@ -1,10 +1,10 @@
 ---
 import markUrl from 'miguel-personal-style/mark.svg?url';
-import { isBlogLive } from '../lib/blog';
+import { mainSections, deeperSections, type Section } from '../lib/sections';
 const path = Astro.url.pathname;
-const blog = await isBlogLive();
-const links = [['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/trends/', 'Trends'], ['/people/', 'People'], ['/quotes/', 'Quotes']]
-  .filter(([href]) => blog || href !== '/blog/');
+const current = (section: Section) => path.startsWith(section.href) ? 'page' : undefined;
+const deeperNow = deeperSections.find(current);
+const link = { 'data-astro-prefetch': true };
 ---
 <header class="site-header shell" id="top">
   <div class="mcc-masthead">
@@ -12,8 +12,12 @@ const links = [['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/trends/', 'Tre
       <img class="mcc-logo" src={markUrl} width="24" height="24" alt="" />
       <strong>Miguel Cordero Collar</strong>
     </a>
-    <nav class="mcc-nav" aria-label="Primary navigation">
-      {links.map(([href, label]) => <a href={href} data-astro-prefetch aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    <nav class="mcc-nav site-nav" aria-label="Primary navigation">
+      {mainSections.map(s => <a class="nav-main" href={s.href} {...link} aria-current={current(s)}>{s.name}</a>)}
+      <button type="button" class="nav-more" popovertarget="nav-more" data-current={deeperNow ? '' : undefined}>{deeperNow?.name ?? 'More'}</button>
+      <div id="nav-more" class="nav-popover" popover>
+        {deeperSections.map(s => <a href={s.href} {...link} aria-current={current(s)}><strong>{s.name}</strong><span>{s.text}</span></a>)}
+      </div>
     </nav>
     <button class="paper-switch js-only" type="button" data-paper-switch aria-label="Switch to light view" title="Switch to light view"><span class="paper-switch-mark" aria-hidden="true"></span></button>
   </div>

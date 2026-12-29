@@ -9,7 +9,7 @@ test('adding/editing Markdown publishes through normal builds, stable slugs surv
   const root = process.cwd();
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mcc-publishing-'));
   try {
-    for (const name of ['src','brand','people','quotes','trends','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+    for (const name of ['src','brand','people','quotes','trends','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
     for (const name of ['astro.config.mjs','tsconfig.json','package.json']) fs.copyFileSync(path.join(root,name),path.join(temp,name));
     for (const name of ['node_modules','public']) fs.symlinkSync(path.join(root,name),path.join(temp,name),'dir');
     const build = () => spawnSync(process.execPath, [path.join(root,'node_modules/astro/bin/astro.mjs'),'build'],{cwd:temp,encoding:'utf8',timeout:15000,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1'}});
@@ -68,7 +68,7 @@ test('the blog appears only when an article is visible: samples are development/
   const root = process.cwd();
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mcc-visibility-'));
   try {
-    for (const name of ['src','brand','people','quotes','trends','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+    for (const name of ['src','brand','people','quotes','trends','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
     for (const name of ['astro.config.mjs','tsconfig.json','package.json']) fs.copyFileSync(path.join(root,name),path.join(temp,name));
     for (const name of ['node_modules','public']) fs.symlinkSync(path.join(root,name),path.join(temp,name),'dir');
     // Start from samples and fixtures only, so real published articles don't affect the "no real article" case.
@@ -88,7 +88,7 @@ test('the blog appears only when an article is visible: samples are development/
     // Production with only sample posts: the blog does not exist anywhere.
     build({VERCEL_ENV:'production'});
     for (const file of ['blog','rss.xml','blog/sample-post','blog/sample-plain-markdown']) assert.ok(!exists(file),`${file} must not be published in production without a real article`);
-    for (const file of ['index.html','projects/index.html','quotes/index.html','people/index.html','trends/index.html','404.html']) assert.doesNotMatch(read(file),/href="\/blog\/"|rss\+xml|with-blog/,`${file} must not link the blog`);
+    for (const file of ['index.html','projects/index.html','quotes/index.html','people/index.html','trends/index.html','404.html']) assert.doesNotMatch(read(file),/href="\/blog\/"|rss\+xml|home-blog/,`${file} must not link the blog`);
     assert.doesNotMatch(read('sitemap.xml'),/\/blog\//);
     assert.doesNotMatch(read('llms.txt'),/blog|rss|\{\{/i);
     for (const file of ['index.md','documents/Miguel-Cordero-Profile.md']) assert.doesNotMatch(read(file),/## Blog|\/blog\//,`${file} must not mention the blog`);
@@ -100,7 +100,9 @@ test('the blog appears only when an article is visible: samples are development/
     assert.doesNotMatch(read('blog/index.html'),/A small, useful tool|plain Markdown note/);
     assert.ok(exists('blog/real-article/index.html') && !exists('blog/sample-post'));
     assert.ok(exists('rss.xml'));
-    assert.match(read('index.html'),/href="\/blog\/"[\s\S]*with-blog|with-blog[\s\S]*href="\/blog\/"/);
+    // The homepage links the blog as a section, never a particular article.
+    assert.match(read('index.html'),/<a class="collection-link home-blog" href="\/blog\/"/);
+    assert.doesNotMatch(read('index.html'),/\/blog\/real-article\//);
     assert.match(read('index.html'),/rel="alternate" type="application\/rss\+xml"/);
     assert.match(read('sitemap.xml'),/blog\/real-article\//);
     assert.doesNotMatch(read('sitemap.xml')+read('rss.xml')+read('llms.txt'),/sample-post|sample-plain-markdown/);

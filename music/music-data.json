@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-29",
+  "pieces": [
+    {
+      "id": "if-she-feels-it",
+      "title": "If She Feels It",
+      "type": "mashup",
+      "date": "2026-12-28",
+      "note": "C. Tangana asks “you feel me?” and The Weeknd answers “I feel it coming”.",
+      "songs": [
+        { "title": "I Feel It Coming", "artist": "The Weeknd and Daft Punk" },
+        { "title": "If She Don't", "artist": "C. Tangana" }
+      ]
+    },
+    {
+      "id": "till-its-over",
+      "title": "Till It's Over",
+      "type": "mix",
+      "date": "2026-12-28",
+      "note": "Four songs, one story: tonight will be good, the city falls, there’s a dream, and wake me up when it’s all over.",
+      "songs": [
+        { "title": "I Gotta Feeling", "artist": "The Black Eyed Peas" },
+        { "title": "Pompeii", "artist": "Bastille" },
+        { "title": "Sweet Disposition", "artist": "The Temper Trap" },
+        { "title": "Wake Me Up", "artist": "Avicii" }
+      ],
+      "article": { "title": "The DJ I want at my next party", "href": "/blog/the-dj-i-want-at-my-next-party/" }
+    }
+  ]
+}

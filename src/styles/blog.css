@@ -14,18 +14,20 @@
 .blog-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--mcc-rule); padding: 14px 0; }
 .blog-page .blog-list-heading h2 { font-size: .875rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
 .blog-list-heading > span { font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
-.blog-list { padding: 0; margin: 0; list-style: none; }
+.blog-list { padding: 18px 0 40px; margin: 0; list-style: none; }
 .blog-page .blog-list > li { margin: 0; }
 
 /* The whole row is one link target (stretched title link); the index and arrow carry the hover. */
-.blog-row { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 24px; padding: 36px 0 40px; border-bottom: 1px solid var(--mcc-rule); }
+.blog-row { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 24px; padding: 18px 0; }
+/* The title, then when and what about in a column at the right edge. */
+.blog-row-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: start; }
 .blog-row-index { font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; padding-top: .55em; }
-.blog-page .blog-row-copy h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; letter-spacing: -.04em; max-width: 40ch; text-wrap: balance; }
+.blog-page .blog-row-copy h2 { font-size: clamp(22px, 2.1vw, 26px); line-height: 1.3; letter-spacing: -.04em; text-wrap: balance; }
 .blog-row-copy h2 a { text-decoration: none; }
 .blog-row-copy h2 a::after { content: ''; position: absolute; inset: 0; }
 .blog-row-arrow { display: inline-block; margin-left: .45em; font-size: .75em; color: var(--mcc-accent); }
-.blog-page .blog-row-copy > p { margin: 14px 0 0; font-size: 1rem; line-height: 1.7; color: var(--mcc-muted); max-width: 62ch; }
-.blog-row-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 20px; }
+.blog-row-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 16px; max-width: 26ch; padding-top: .35em; }
+.blog-row-date { flex: 1 0 100%; text-align: right; }
 .blog-row-date { font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
 .blog-row:hover .blog-row-index { color: var(--mcc-accent); }
 .blog-row:hover h2 a { text-decoration: underline; text-decoration-color: var(--mcc-accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
@@ -205,9 +207,12 @@ html:not(.has-js) .article-copy-md { display: none; }
 }
 
 @media (max-width: 640px) {
-  .blog-row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 28px 0 32px; }
+  .blog-row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+  .blog-row-copy { grid-template-columns: minmax(0, 1fr); }
+  .blog-row-meta { justify-content: flex-start; gap: 4px 16px; max-width: none; padding-top: 0; }
+  .blog-row-date { flex: none; }
   .blog-row-index { padding-top: .35em; }
-  .blog-page .blog-row-copy h2 { font-size: 23px; }
+  .blog-page .blog-row-copy h2 { font-size: 20px; }
 
   .article-heading { padding: 28px 0 28px; }
   .article-topline { gap: 8px 24px; margin-bottom: 20px; }

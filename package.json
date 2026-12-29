@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 8000",
+    "phone": "tailscale serve --bg --http=8000 http://127.0.0.1:8000",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1 --port 8000",
     "check": "astro check && python3 scripts/validate_people.py && python3 scripts/build_projects.py --check",

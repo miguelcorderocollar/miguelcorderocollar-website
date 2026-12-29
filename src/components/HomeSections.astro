@@ -1,0 +1,16 @@
+---
+// The homepage between the picture and the CV: the blog as a place to go (never one article), the smaller collections beside it.
+import { mainSections, deeperSections } from '../lib/sections';
+const blog = mainSections.find(s => s.href === '/blog/');
+---
+<nav class:list={['home-next', 'shell', { 'home-next--blog': blog }]} aria-label="Beyond work">
+  {blog && <a class="collection-link home-blog" href={blog.href} data-astro-prefetch>
+    <mcc-dots kind={blog.form} cell="4"></mcc-dots>
+    <strong>{blog.name}</strong>
+    <span>{blog.text}</span>
+  </a>}
+  <div class="home-aside">
+    <h2>Dive deeper</h2>
+    {deeperSections.map(s => <a href={s.href} data-astro-prefetch><strong>{s.name}</strong><span>{s.text}</span></a>)}
+  </div>
+</nav>

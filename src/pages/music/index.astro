@@ -1,0 +1,47 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import Record from '../../components/Record.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { formatBlogDate } from '../../lib/blog';
+import { clock } from '../../lib/dots';
+import { isPublished, MUSIC_DESCRIPTION, pieces, updated } from '../../lib/music';
+import '../../styles/music.css';
+const url = new URL('/music/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#webpage`, url,
+  name: 'Music | Miguel Cordero Collar', description: MUSIC_DESCRIPTION, inLanguage: 'en', dateModified: updated,
+  hasPart: pieces.map(piece => ({
+    '@type': 'MusicRecording', '@id': `${url}#${piece.id}`, url: `${url}#${piece.id}`, name: piece.title, description: piece.note, datePublished: piece.date,
+    duration: `PT${Math.floor(piece.track.duration / 60)}M${Math.round(piece.track.duration % 60)}S`,
+    isBasedOn: piece.songs.map(song => ({ '@type': 'MusicRecording', name: song.title, byArtist: song.artist })),
+    ...(isPublished(piece.track) ? { audio: new URL(piece.track.src, Astro.site).href } : {}),
+  })),
+};
+---
+<SiteLayout page="music" title="Music | Miguel Cordero Collar" description={MUSIC_DESCRIPTION}>
+  <Fragment slot="head"><StructuredData value={schema} /><link rel="alternate" type="text/markdown" href={`${url}index.md`} /></Fragment>
+  <header class="opener shell">
+    <div class="opener-copy" data-opening>
+      <h1 class="mcc-text-display" id="page-title">Music<span class="mcc-accent">.</span></h1>
+      <p>Songs I love, put together in new ways. AI does the mixing and I decide when it’s good.</p>
+    </div>
+    <div class="opener-art" aria-hidden="true"><Record /></div>
+  </header>
+  <main id="main-content" class="shell">
+    {pieces.map(({ id, title, typeLabel, date, note, songs, track, ...piece }) => <article class="piece" id={id}>
+      <div class="piece-words">
+        <p class="piece-meta"><span>{typeLabel}</span><span>{clock(track.duration)}</span><time datetime={date}>{formatBlogDate(new Date(date))}</time></p>
+        <h2>{title}</h2>
+        <p class="piece-note">{note}</p>
+        <ul class="piece-songs" aria-label="Original songs">{songs.map(song => <li><strong>{song.title}</strong> <span>{song.artist}</span></li>)}</ul>
+        {piece.article && <p class="piece-article"><a href={piece.article.href} data-astro-prefetch>How it was made <span aria-hidden="true">→</span></a></p>}
+      </div>
+      <AudioPlayer src={track.src} name={title} by={track.by} duration={track.duration} levels={track.levels} lanes={track.songs} notes={track.notes} />
+    </article>)}
+    <footer class="page-end">
+      <p class="music-rights">The original songs belong to their owners. If one is yours and you want it removed, <a href="mailto:miguelcorderocollar@gmail.com">write to me</a>.</p>
+      <a href="/">← Back to the CV</a>
+    </footer>
+  </main>
+</SiteLayout>

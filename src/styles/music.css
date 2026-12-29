@@ -1,0 +1,17 @@
+/* Music: each piece is its words at the left and its player at the right. */
+.record { display: block; width: 100%; aspect-ratio: 1; }
+@media (prefers-reduced-motion: no-preference) { .record { animation: opener-word 1400ms ease-out both; } }
+.piece { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--mcc-space-5) var(--mcc-space-7); align-items: start; padding-block: var(--mcc-space-7); border-bottom: 1px solid var(--mcc-rule); scroll-margin-top: 0; }
+.piece-meta { display: flex; flex-wrap: wrap; gap: var(--mcc-space-1) var(--mcc-space-4); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.piece h2 { margin-top: var(--mcc-space-2); font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: 1.1; }
+.piece-note { max-width: 46ch; margin-top: var(--mcc-space-4); font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); }
+.piece-songs { margin-top: var(--mcc-space-5); font-size: var(--mcc-size-small); line-height: var(--mcc-leading-lead); color: var(--mcc-muted); }
+.piece-songs strong { color: var(--mcc-ink); }
+.piece-songs span::before { content: '· '; }
+.piece-article { margin-top: var(--mcc-space-4); font-size: var(--mcc-size-small); }
+.piece-article a { display: inline-block; padding-block: var(--mcc-space-2); text-decoration-color: var(--mcc-accent); text-underline-offset: 4px; }
+/* The heading beside the player already says the title. */
+.piece .mcc-player-title strong { display: none; }
+.music-rights { max-width: 60ch; }
+.music-rights a { text-decoration-color: var(--mcc-accent); }
+@media (max-width: 900px) { .piece { grid-template-columns: minmax(0, 1fr); padding-block: var(--mcc-space-6); } }

@@ -15,6 +15,7 @@ This site publishes professional profile information and personal collections. F
 - [People](https://miguelcorderocollar.com/people/index.md): Personal reflections on public figures; includes biography and source links. [JSON data](https://miguelcorderocollar.com/people/people-data.json).
 - [Quotes](https://miguelcorderocollar.com/quotes/index.md): Collected wording with author, source attribution and original wording when available. [JSON data](https://miguelcorderocollar.com/quotes/quotes-data.json).
 - [Trends](https://miguelcorderocollar.com/trends/index.md): Personal interest context and Google Trends snapshots, with query links and data. [JSON data](https://miguelcorderocollar.com/trends/trends-data.json).
+- [Music](https://miguelcorderocollar.com/music/index.md): Mixes and mashups made with AI, with the original songs and artists credited. [JSON data](https://miguelcorderocollar.com/music/music-data.json).
 
 {{BLOG}}
 

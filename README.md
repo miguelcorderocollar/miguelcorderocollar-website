@@ -13,6 +13,8 @@ npm run dev
 
 Open <http://localhost:8000>. Astro reloads changes automatically. Stop the dev server before running `npm run preview`, which uses the same port.
 
+To open it on a phone in the same Tailscale network, run `npm run phone` once and visit the `.ts.net` address it prints. The server itself stays on this computer only, so nobody else on the Wi-Fi can reach it. `tailscale serve --http=8000 off` stops sharing.
+
 ```sh
 npm run check
 npm test
