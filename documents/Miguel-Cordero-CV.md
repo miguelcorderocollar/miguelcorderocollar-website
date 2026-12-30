@@ -53,10 +53,6 @@ IT Innovation Project Manager at Red Bull, **building AI prototypes, agents and 
 
 - [**Niebla**](https://miguelcorderocollar.com/projects/#niebla). 3D browser game with 16 mini-games set in a real Asturian valley.
 - [**Loadglass**](https://miguelcorderocollar.com/projects/#loadglass). Rust tool for inspecting skills, MCP servers and plugins loaded by AI coding agents.
-- [**Omatinta**](https://miguelcorderocollar.com/projects/#omatinta). Omarchy plugin for AI wallpaper generation, image editing and upscaling, with fal.ai and OpenRouter integrations.
-- [**Zendesk applications**](https://miguelcorderocollar.com/projects/#zendesk-apps). Internal tools including an AI playground, an OCR file previewer and a Zendesk-SAP data validator.
-- [**ExtractMD**](https://miguelcorderocollar.com/projects/#extractmd). Chrome extension that turns webpages, YouTube transcripts and Hacker News threads into Markdown.
-- [**Endless AI Quiz**](https://miguelcorderocollar.com/projects/#endless-ai-quiz). Learning app about AI, with curated questions, adaptive difficulty and source-backed explanations. In development.
 
 ## Education
 
