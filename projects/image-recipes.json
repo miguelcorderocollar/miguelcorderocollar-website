@@ -15,6 +15,14 @@
   "normalization": "Contain, centred square canvas; inset in pixels. No cropping. Reverse-print adaptation of the existing halftone recipe with a coarser 7px dot grid for small dark thumbnails. Tuned in /shader/ with the ExtractMD logo. The coarser grid keeps individual dots visible at the 112px desktop and 64px mobile display sizes. Zero minimum dots keep dark backgrounds clear; contrast 1.1 preserves separation between a coloured logo background and its white symbol.",
   "images": [
     {
+      "id": "niebla",
+      "source": "images/projects/source/niebla.png",
+      "sourceUrl": "https://play.niebla.miguelcorderocollar.com/icon-512.png",
+      "credit": "Miguel Cordero Collar, Niebla game icon",
+      "sourcePage": "https://niebla.miguelcorderocollar.com/press",
+      "inset": 36
+    },
+    {
       "id": "extractmd",
       "source": "images/projects/source/extractmd.svg",
       "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/ExtractMD/4f5163e3a89f0b93277f304a248ae933e49c782e/extension/images/logo.svg",
