@@ -110,6 +110,16 @@ It comes from my childhood days in Cangas del Narcea. The villages, paths and mo
 
 [Play for free](https://play.niebla.miguelcorderocollar.com/) · [Website](https://niebla.miguelcorderocollar.com/) · [Instagram](https://www.instagram.com/nieblagame/) · [YouTube](https://www.youtube.com/@nieblagame) · [TikTok](https://www.tiktok.com/@niebla.game)
 
+### Norte
+
+**Web app and Claude Code plugin**
+
+A phone-first inbox where your AI agents' questions wait for you, and your answers go back to the work.
+
+Agents connect through MCP and a skill, and I answer from my phone. Norte is built this way too: the agents working on it ask me through it. It's open source, and you host your own.
+
+[Source](https://github.com/miguelcorderocollar/norte) · [Set up your own](https://github.com/miguelcorderocollar/norte#self-host-on-cloudflare)
+
 ### Loadglass
 
 **Desktop app, terminal UI, CLI and Omarchy plugin**
@@ -119,36 +129,6 @@ See which skills, MCP servers and plugins each AI coding agent on your machine a
 From the same view you can turn an item off for one agent, remove it or keep a single copy of a duplicate. Every change is shown as a dry run first. One Rust CLI powers the macOS and Linux desktop apps, the terminal UI and the Omarchy plugin.
 
 [Website](https://loadglass.miguelcorderocollar.com) · [Source](https://github.com/miguelcorderocollar/loadglass) · [Download](https://github.com/miguelcorderocollar/loadglass/releases/latest)
-
-### ExtractMD
-
-**Chrome extension**
-
-Turn webpages, YouTube transcripts and Hacker News threads into Markdown you can keep and reuse.
-
-I use it every day to save useful content as Markdown.
-
-[Chrome Web Store](https://chromewebstore.google.com/detail/extractmd/dbopkomdhgkkicbndimnooalbfcbhodp) · [Source](https://github.com/miguelcorderocollar/ExtractMD)
-
-### Zendesk applications
-
-**Internal tools · 2022–2025**
-
-A collection of applications built around the daily work of administering a Zendesk workspace.
-
-Includes an AI playground, an OCR file previewer and a Zendesk-SAP data validator.
-
-
-
-### Endless AI Quiz
-
-**Web app · PWA** · In development
-
-An endless stream of AI questions, with source-backed explanations and difficulty that adapts as you learn.
-
-Curated questions across 14 categories, with a weekly challenge and a related mobile app.
-
-[Try the current build](https://endless-ai-quiz.vercel.app/) · [Source](https://github.com/miguelcorderocollar/endless-ai-quiz)
 
 [All projects](https://miguelcorderocollar.com/projects/)
 

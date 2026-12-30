@@ -141,6 +141,14 @@
       "credit": "Miguel Cordero Collar, loadglass project icon",
       "sourcePage": "https://github.com/miguelcorderocollar/loadglass/blob/3b482f1fc357325324cd1b0f72df8f710ffe4731/assets/icon.svg",
       "inset": 36
+    },
+    {
+      "id": "norte",
+      "source": "images/projects/source/norte.svg",
+      "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/norte/1add99957fe8c4773819d579ee7518e0cefb39dc/design/brand/icons/icon.svg",
+      "credit": "Miguel Cordero Collar, Norte project icon",
+      "sourcePage": "https://github.com/miguelcorderocollar/norte/blob/1add99957fe8c4773819d579ee7518e0cefb39dc/design/brand/icons/icon.svg",
+      "inset": 36
     }
   ]
 }

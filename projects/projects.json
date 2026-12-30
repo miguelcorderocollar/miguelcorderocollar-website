@@ -47,6 +47,33 @@
       "homepageNote": "It comes from my childhood days in Cangas del Narcea. The villages, paths and mountains are real, built from public map data, and there are 16 mini-games to play from the start."
     },
     {
+      "id": "norte",
+      "name": "Norte",
+      "group": "apps",
+      "type": "Web app and Claude Code plugin",
+      "summary": "A phone-first inbox where your AI agents' questions wait for you, and your answers go back to the work.",
+      "tags": [
+        "AI agents",
+        "Open source"
+      ],
+      "details": [
+        "Coding agents stop to ask things, and the question sits in a terminal until you find it. Norte turns each one into a card with the choices and the agent's pick, so you can answer from your phone while the agent carries on with other work. It also works the other way: leave a note, typed or spoken, and your agents pick it up.",
+        "Agents connect through MCP, and a skill teaches them when to ask. For Claude Code, one plugin installs both. Norte is open source under the MIT license, and you host your own. The one I run is personal, so get in touch if you want to try it."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/norte"
+        },
+        {
+          "label": "Set up your own",
+          "url": "https://github.com/miguelcorderocollar/norte#self-host-on-cloudflare"
+        }
+      ],
+      "image": "images/projects/processed/norte.webp",
+      "homepageNote": "Agents connect through MCP and a skill, and I answer from my phone. Norte is built this way too: the agents working on it ask me through it. It's open source, and you host your own."
+    },
+    {
       "id": "loadglass",
       "name": "Loadglass",
       "group": "apps",
@@ -462,10 +489,8 @@
   ],
   "homepage": [
     "niebla",
-    "loadglass",
-    "extractmd",
-    "zendesk-apps",
-    "endless-ai-quiz"
+    "norte",
+    "loadglass"
   ],
   "homepageHighlights": [
     {
