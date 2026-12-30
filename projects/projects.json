@@ -77,6 +77,32 @@
       "image": "images/projects/processed/loadglass.webp"
     },
     {
+      "id": "miguel-personal-style",
+      "name": "Miguel personal style",
+      "group": "tools",
+      "type": "Interactive design system",
+      "summary": "An interactive field guide to the mikelon visual identity, with typography, colour, components, backgrounds and motion.",
+      "tags": [
+        "Design systems",
+        "UI components"
+      ],
+      "details": [
+        "Browse working examples of the type system, colour palette, reusable interface components, procedural backgrounds and motion studies.",
+        "The page includes controls for theme variants, background exports, component states and motion settings."
+      ],
+      "links": [
+        {
+          "label": "Open design system",
+          "url": "https://style.miguelcorderocollar.com/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/miguel-personal-style"
+        }
+      ],
+      "image": "images/projects/processed/miguel-personal-style.webp"
+    },
+    {
       "id": "extractmd",
       "name": "ExtractMD",
       "group": "apps",
@@ -132,6 +158,51 @@
       "homepageNote": "Curated questions across 14 categories, with a weekly challenge and a related mobile app."
     },
     {
+      "id": "mpv-theming",
+      "name": "Theme-aware mpv controls",
+      "group": "linux",
+      "type": "Omarchy contribution",
+      "summary": "Playback controls and native menus that follow the active Omarchy theme, including while a video is playing.",
+      "status": "PR open",
+      "tags": [
+        "Linux",
+        "Upstream contribution"
+      ],
+      "details": [
+        "Adds playback controls, theme-aware native menus, OSD messages and configurable statistics colours. An open player updates its appearance without restarting playback.",
+        "Submitted upstream to Omarchy. The pull request is open and unmerged as of 19 October 2026; it is not part of an accepted upstream release."
+      ],
+      "links": [
+        {
+          "label": "View pull request",
+          "url": "https://github.com/omacom/omarchy/pull/15467"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/e2-Wx6gqkxk"
+        }
+      ],
+      "image": "images/projects/processed/mpv-theming.webp"
+    },
+    {
+      "id": "zendesk-apps",
+      "name": "Zendesk applications",
+      "group": "earlier",
+      "type": "Internal tools · 2022–2025",
+      "summary": "A collection of applications built around the daily work of administering a Zendesk workspace.",
+      "tags": [
+        "Integrations",
+        "Workflow automation"
+      ],
+      "details": [
+        "Includes a file previewer with OCR, a ticket-based PDF generator, an AI playground, a reply counter and a task manager.",
+        "Other work includes a Zendesk–SAP data validator, call centre monitoring, related-ticket tools and smaller workflow applications. Public source code is not linked for these internal tools."
+      ],
+      "links": [],
+      "image": "images/projects/processed/zendesk-apps.webp",
+      "homepageNote": "Includes an AI playground, an OCR file previewer and a Zendesk-SAP data validator."
+    },
+    {
       "id": "wordcount",
       "name": "Wordcount",
       "group": "apps",
@@ -160,6 +231,32 @@
         }
       ],
       "image": "images/projects/processed/wordcount.webp"
+    },
+    {
+      "id": "zendesk-admin",
+      "name": "Zendesk Admin",
+      "group": "tools",
+      "type": "Raycast extension",
+      "summary": "Search and manage Zendesk tickets, users and workspace settings directly from Raycast.",
+      "tags": [
+        "Productivity",
+        "Integrations"
+      ],
+      "details": [
+        "Search across 14 entity types, including tickets, users, organisations, groups, views and automations. Supports multiple Zendesk instances and direct access to its products.",
+        "Includes user, ticket and configuration management workflows."
+      ],
+      "links": [
+        {
+          "label": "Raycast Store",
+          "url": "https://www.raycast.com/miguelcorderocollar/zendesk-admin"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/ray.ext.zdk-admin"
+        }
+      ],
+      "image": "images/projects/processed/zendesk-admin.webp"
     },
     {
       "id": "omatinta",
@@ -193,53 +290,26 @@
       "homepageNote": "Batch generation across themes, image editing and upscaling, using your own provider keys."
     },
     {
-      "id": "mpv-theming",
-      "name": "Theme-aware mpv controls",
-      "group": "linux",
-      "type": "Omarchy contribution",
-      "summary": "Playback controls and native menus that follow the active Omarchy theme, including while a video is playing.",
-      "status": "PR open",
+      "id": "gh-auth-switcher",
+      "name": "GitHub Auth Switcher",
+      "group": "apps",
+      "type": "macOS menu bar app",
+      "summary": "Switch GitHub CLI accounts from the menu bar, with a colour badge for the active account.",
       "tags": [
-        "Linux",
-        "Upstream contribution"
-      ],
-      "details": [
-        "Adds playback controls, theme-aware native menus, OSD messages and configurable statistics colours. An open player updates its appearance without restarting playback.",
-        "Submitted upstream to Omarchy. The pull request is open and unmerged as of 19 October 2026; it is not part of an accepted upstream release."
-      ],
-      "links": [
-        {
-          "label": "View pull request",
-          "url": "https://github.com/omacom/omarchy/pull/15467"
-        },
-        {
-          "label": "Video",
-          "url": "https://youtu.be/e2-Wx6gqkxk"
-        }
-      ],
-      "image": "images/projects/processed/mpv-theming.webp"
-    },
-    {
-      "id": "omarchy-plugin-explorer",
-      "name": "Omarchy Plugin Explorer",
-      "group": "linux",
-      "type": "Design tool for Omarchy plugins",
-      "summary": "Design Omarchy shell plugins in the browser, in every theme, then port them to QML line by line.",
-      "tags": [
-        "Linux",
+        "macOS",
         "Developer tools"
       ],
       "details": [
-        "An HTML recreation of the Omarchy shell's QML component kit, with the same component names, properties and theme tokens, so a mockup translates to QML almost mechanically.",
-        "Compares design directions side by side across Omarchy's themes, names every element by its QML type, and scores a QML screenshot against its mockup. I use it to design Omatinta."
+        "Imports authenticated accounts from the GitHub CLI and switches between them with one click. Each account can have its own colour badge.",
+        "Optional Git profile sync updates the configured username and email when switching accounts. Built as a native macOS app."
       ],
       "links": [
         {
           "label": "Source",
-          "url": "https://github.com/miguelcorderocollar/omarchy-plugin-explorer"
+          "url": "https://github.com/miguelcorderocollar/gh-auth-switcher"
         }
       ],
-      "image": "images/projects/processed/omarchy-plugin-explorer.webp"
+      "image": "images/projects/processed/gh-auth-switcher.webp"
     },
     {
       "id": "bundle-icon-generator",
@@ -265,32 +335,6 @@
         }
       ],
       "image": "images/projects/processed/bundle-icon-generator.webp"
-    },
-    {
-      "id": "miguel-personal-style",
-      "name": "Miguel personal style",
-      "group": "tools",
-      "type": "Interactive design system",
-      "summary": "An interactive field guide to the mikelon visual identity, with typography, colour, components, backgrounds and motion.",
-      "tags": [
-        "Design systems",
-        "UI components"
-      ],
-      "details": [
-        "Browse working examples of the type system, colour palette, reusable interface components, procedural backgrounds and motion studies.",
-        "The page includes controls for theme variants, background exports, component states and motion settings."
-      ],
-      "links": [
-        {
-          "label": "Open design system",
-          "url": "https://style.miguelcorderocollar.com/"
-        },
-        {
-          "label": "Source",
-          "url": "https://github.com/miguelcorderocollar/miguel-personal-style"
-        }
-      ],
-      "image": "images/projects/processed/miguel-personal-style.webp"
     },
     {
       "id": "image-ratio-tool",
@@ -319,54 +363,6 @@
       "image": "images/projects/processed/image-ratio-tool.webp"
     },
     {
-      "id": "zendesk-admin",
-      "name": "Zendesk Admin",
-      "group": "tools",
-      "type": "Raycast extension",
-      "summary": "Search and manage Zendesk tickets, users and workspace settings directly from Raycast.",
-      "tags": [
-        "Productivity",
-        "Integrations"
-      ],
-      "details": [
-        "Search across 14 entity types, including tickets, users, organisations, groups, views and automations. Supports multiple Zendesk instances and direct access to its products.",
-        "Includes user, ticket and configuration management workflows."
-      ],
-      "links": [
-        {
-          "label": "Raycast Store",
-          "url": "https://www.raycast.com/miguelcorderocollar/zendesk-admin"
-        },
-        {
-          "label": "Source",
-          "url": "https://github.com/miguelcorderocollar/ray.ext.zdk-admin"
-        }
-      ],
-      "image": "images/projects/processed/zendesk-admin.webp"
-    },
-    {
-      "id": "gh-auth-switcher",
-      "name": "GitHub Auth Switcher",
-      "group": "apps",
-      "type": "macOS menu bar app",
-      "summary": "Switch GitHub CLI accounts from the menu bar, with a colour badge for the active account.",
-      "tags": [
-        "macOS",
-        "Developer tools"
-      ],
-      "details": [
-        "Imports authenticated accounts from the GitHub CLI and switches between them with one click. Each account can have its own colour badge.",
-        "Optional Git profile sync updates the configured username and email when switching accounts. Built as a native macOS app."
-      ],
-      "links": [
-        {
-          "label": "Source",
-          "url": "https://github.com/miguelcorderocollar/gh-auth-switcher"
-        }
-      ],
-      "image": "images/projects/processed/gh-auth-switcher.webp"
-    },
-    {
       "id": "simplest-calendar",
       "name": "Simplest Calendar",
       "group": "apps",
@@ -386,24 +382,6 @@
         }
       ],
       "image": "images/projects/processed/simplest-calendar.webp"
-    },
-    {
-      "id": "zendesk-apps",
-      "name": "Zendesk applications",
-      "group": "earlier",
-      "type": "Internal tools · 2022–2025",
-      "summary": "A collection of applications built around the daily work of administering a Zendesk workspace.",
-      "tags": [
-        "Integrations",
-        "Workflow automation"
-      ],
-      "details": [
-        "Includes a file previewer with OCR, a ticket-based PDF generator, an AI playground, a reply counter and a task manager.",
-        "Other work includes a Zendesk–SAP data validator, call centre monitoring, related-ticket tools and smaller workflow applications. Public source code is not linked for these internal tools."
-      ],
-      "links": [],
-      "image": "images/projects/processed/zendesk-apps.webp",
-      "homepageNote": "Includes an AI playground, an OCR file previewer and a Zendesk-SAP data validator."
     },
     {
       "id": "robotaxi-analysis",
@@ -458,6 +436,28 @@
         }
       ],
       "image": "images/projects/processed/sustainable-knowledge.webp"
+    },
+    {
+      "id": "omarchy-plugin-explorer",
+      "name": "Omarchy Plugin Explorer",
+      "group": "linux",
+      "type": "Design tool for Omarchy plugins",
+      "summary": "Design Omarchy shell plugins in the browser, in every theme, then port them to QML line by line.",
+      "tags": [
+        "Linux",
+        "Developer tools"
+      ],
+      "details": [
+        "An HTML recreation of the Omarchy shell's QML component kit, with the same component names, properties and theme tokens, so a mockup translates to QML almost mechanically.",
+        "Compares design directions side by side across Omarchy's themes, names every element by its QML type, and scores a QML screenshot against its mockup. I use it to design Omatinta."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/omarchy-plugin-explorer"
+        }
+      ],
+      "image": "images/projects/processed/omarchy-plugin-explorer.webp"
     }
   ],
   "homepage": [
