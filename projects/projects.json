@@ -8,6 +8,45 @@
   },
   "projects": [
     {
+      "id": "niebla",
+      "name": "Niebla",
+      "group": "apps",
+      "type": "Browser game",
+      "summary": "A free browser game about a boy, his dog and a whole year to play in a real valley in Asturias, Spain.",
+      "tags": [
+        "Game",
+        "3D"
+      ],
+      "details": [
+        "It comes from the days I spent as a child in a valley in Cangas del Narcea, and it is named after the dog who lived with my grandmother. The villages, paths and mountains are real, built from public map data. The rest is how I remember it, or how I like to remember it.",
+        "There is a story across the four seasons and 16 mini-games from the start, from bringing the goats home to playing brisca or riding a shovel down the snow. It runs on a computer or a phone with no download, account or ads, in Spanish, English and German, with an early Asturian translation. It came out on 23 December 2026 and is still in development. I made it with the help of AI tools."
+      ],
+      "links": [
+        {
+          "label": "Play for free",
+          "url": "https://play.niebla.miguelcorderocollar.com/"
+        },
+        {
+          "label": "Website",
+          "url": "https://niebla.miguelcorderocollar.com/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/nieblagame/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@nieblagame"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@niebla.game"
+        }
+      ],
+      "image": "images/projects/processed/niebla.webp",
+      "homepageNote": "It comes from my childhood days in Cangas del Narcea. The villages, paths and mountains are real, built from public map data, and there are 16 mini-games to play from the start."
+    },
+    {
       "id": "loadglass",
       "name": "Loadglass",
       "group": "apps",
@@ -422,6 +461,7 @@
     }
   ],
   "homepage": [
+    "niebla",
     "loadglass",
     "extractmd",
     "zendesk-apps",

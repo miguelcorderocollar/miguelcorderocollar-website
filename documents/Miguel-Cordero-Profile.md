@@ -100,6 +100,16 @@ Heriot-Watt University (Edinburgh) · Polytechnic University of Madrid · Techni
 
 At work, I build AI prototypes and demos, agents, API integrations and internal tools.
 
+### Niebla
+
+**Browser game**
+
+A free browser game about a boy, his dog and a whole year to play in a real valley in Asturias, Spain.
+
+It comes from my childhood days in Cangas del Narcea. The villages, paths and mountains are real, built from public map data, and there are 16 mini-games to play from the start.
+
+[Play for free](https://play.niebla.miguelcorderocollar.com/) · [Website](https://niebla.miguelcorderocollar.com/) · [Instagram](https://www.instagram.com/nieblagame/) · [YouTube](https://www.youtube.com/@nieblagame) · [TikTok](https://www.tiktok.com/@niebla.game)
+
 ### Loadglass
 
 **Desktop app, terminal UI, CLI and Omarchy plugin**
