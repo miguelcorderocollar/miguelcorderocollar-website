@@ -83,7 +83,11 @@ Save three files in `public/images/blog/`: `stamp.avif` and `stamp.webp` (large)
 
 ## Collage
 
-`src/components/Collage.astro` shows six pictures in one block, the first one large, and each opens its full version. It takes a `label` and `pictures` (`src`, `full`, `alt`). The Niebla article loads them from the game's press page (`niebla.miguelcorderocollar.com/pictures/press/` and `/kit/`), so there is no second copy here: if those addresses change, the article must change too.
+`src/components/Collage.astro` shows six pictures in one block, the first one large, and each opens its full version in a popup.
+
+The popup is `src/components/PicturePopup.astro`, which the collage brings with it. It opens any `<a data-picture href="full picture"><img … width height></a>` in the same article, and links inside one `data-pictures` element form a set with Previous, Next and the arrow keys. An article without a collage can add `<PicturePopup />` once.
+
+The collage takes a `label` and `pictures` (`src`, `full`, `alt`). The Niebla article loads them from the game's press page (`niebla.miguelcorderocollar.com/pictures/press/` and `/kit/`), so there is no second copy here: if those addresses change, the article must change too.
 
 `niebla-first-day.webp` and `niebla-now.webp` are captures of the game by Miguel, from the same camera and cropped alike. Map data © IGN, Catastro and OpenStreetMap contributors. Pictures of the game stay in colour, without the shader, because they show the game.
 
