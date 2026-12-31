@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/blog.css';
+---
+<SiteLayout title="Privacy | Miguel Cordero Collar" description="What this website counts, and what my own upload tool does with a Google account." page="privacy" bodyClass="blog-article-page">
+  <main id="main-content" class="shell">
+    <article>
+      <header class="article-heading">
+        <h1>Privacy</h1>
+        <p class="article-deck">Last changed on 31 December 2026.</p>
+      </header>
+      <div class="article-grid article-grid--no-toc">
+        <div class="article-prose">
+          <h2 id="website">This website</h2>
+          <p>It counts page views with <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>, without cookies.</p>
+          <h2 id="omarchy-upload">omarchy-upload</h2>
+          <p>omarchy-upload is a tool I made to upload and schedule my own videos on my own YouTube channels. I am its only user.</p>
+          <p>It uses YouTube API Services. With my permission it uploads videos with their titles, descriptions and thumbnails, sets when they go public, and reads my channel's name and list of videos to check that all is right.</p>
+          <p>The Google sign-in and a list of what was uploaded are kept on my computer. The tool collects nothing about anybody else, and it shares nothing with anyone but YouTube.</p>
+          <p>The access can be removed at any time in the <a href="https://myaccount.google.com/permissions">Google Account settings</a>. YouTube and Google have their own <a href="https://www.youtube.com/t/terms">terms</a> and <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
+          <h2 id="contact">Contact</h2>
+          <p><a href="mailto:miguelcorderocollar@gmail.com">miguelcorderocollar@gmail.com</a></p>
+        </div>
+      </div>
+    </article>
+  </main>
+</SiteLayout>
