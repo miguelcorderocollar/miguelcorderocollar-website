@@ -81,6 +81,30 @@ Save three files in `public/images/blog/`: `stamp.avif` and `stamp.webp` (large)
 
 `stamp` and its thumbnail are Miguel's own Blender renders of the stamp he designed, in colour on purpose: they show an object, so they skip the shader.
 
+## Collage
+
+`src/components/Collage.astro` shows six pictures in one block, the first one large, and each opens its full version. It takes a `label` and `pictures` (`src`, `full`, `alt`). The Niebla article loads them from the game's press page (`niebla.miguelcorderocollar.com/pictures/press/` and `/kit/`), so there is no second copy here: if those addresses change, the article must change too.
+
+`niebla-first-day.webp` and `niebla-now.webp` are captures of the game by Miguel, from the same camera and cropped alike. Map data © IGN, Catastro and OpenStreetMap contributors. Pictures of the game stay in colour, without the shader, because they show the game.
+
+## Valley layers
+
+`src/components/ValleyLayers.astro` draws the valley of the Niebla article in dots, seen from the west: ground, roads and water, buildings, and trees. The layers arrive once, and four buttons show the valley up to a layer. The drawing is one SVG with five paths, baked into `src/data/niebla-valley.json`. Phones show a crop of the same drawing, made with CSS.
+
+To bake it again, export `core.npy` (heights every 5 m) and `valley.json` (buildings, roads, water, trees and places in local metres) from the private Niebla repository into a folder, then run this (it needs NumPy):
+
+```bash
+python3 scripts/build_niebla_valley.py <folder>
+```
+
+The view and the spacing of the dots are constants at the top of the script. Do not commit the two input files or any real-world coordinates. Heights are IGN MDT05 and LiDAR (CC BY 4.0), buildings are from Catastro, and roads and water are © OpenStreetMap contributors (ODbL), so the credit under the picture must stay. The label says 272 buildings because some of the 290 outlines belong to the same building; the drawing has one dot per outline.
+
+## Progress hill
+
+`src/components/ProgressHill.astro` draws the twelve days of making Niebla: the total lines of code at the end of each day above the dates, and the agents started that day below. Orange marks the 23rd, when anyone could play. Phones get a second drawing where one dot is 3,000 lines instead of 1,500.
+
+The numbers are in `src/data/niebla-progress.json` and come from the private Niebla repository: lines in its `ts`, `mjs`, `js`, `py`, `css` and `html` files at the end of each day, and agents up to version 1.0, at 07:22 on 30 December. The `aria-label` repeats some of them, so change both together.
+
 ## Audio player
 
 `src/components/AudioPlayer.astro` is the design system's `<mcc-player>`: play, title, time and a seek bar drawn from the track's loudness. `src` is any URL the browser can stream, so the host can change without touching the component. `levels` holds about 120 loudness values from 0 to 1. Two extras are optional: `lanes` (`{ name, levels }` for each song inside the track) shows one row per song, and `notes` (`[second, text]` pairs) adds a line saying what is happening.

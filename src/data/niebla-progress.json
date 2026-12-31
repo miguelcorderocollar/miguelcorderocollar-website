@@ -1,0 +1,17 @@
+{
+ "source": "The private Niebla repository, December 2026. lines: lines of ts, mjs, js, py, css and html at the end of the day. agents: agents started that day, up to version 1.0 at 07:22 on the 30th.",
+ "days": [
+  { "day": 19, "lines": 7083, "agents": 11 },
+  { "day": 20, "lines": 25241, "agents": 35 },
+  { "day": 21, "lines": 68321, "agents": 79 },
+  { "day": 22, "lines": 141188, "agents": 107 },
+  { "day": 23, "lines": 217591, "agents": 113 },
+  { "day": 24, "lines": 265404, "agents": 88 },
+  { "day": 25, "lines": 290002, "agents": 67 },
+  { "day": 26, "lines": 303705, "agents": 25 },
+  { "day": 27, "lines": 316460, "agents": 48 },
+  { "day": 28, "lines": 334726, "agents": 20 },
+  { "day": 29, "lines": 336798, "agents": 30 },
+  { "day": 30, "lines": 337078, "agents": 12 }
+ ]
+}

@@ -1,0 +1,124 @@
+---
+// The valley of Niebla drawn from the map data the game starts from, one layer at a time. The drawing is baked by scripts/build_niebla_valley.py.
+// The layers arrive once when it comes into view, and each button shows the valley up to its layer. Without JavaScript it is the finished picture.
+import valley from '../data/niebla-valley.json';
+const layers = ['Heights', 'Roads and water', '272 buildings', '14,666 trees'];
+const view = { width: 720, height: 488, top: -4 };
+// How far above the ground each name stands, and its side of the line.
+const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 78, 'right'], ['La Penona', 30, 'right']] as const)
+  .map(([name, up, side]) => ({ name, up, side, x: valley.places[name][0], y: valley.places[name][1] }));
+---
+<figure class="valley">
+  <valley-layers>
+    <div class="valley__frame" role="img" aria-label="The valley drawn in dots from map data, seen from the west: mountains, roads, the river, and the houses of Xedré, Piedrafita and Xalón, with La Penona above.">
+      <div class="valley__picture">
+        <svg viewBox={`0 ${view.top} ${view.width} ${view.height}`} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="scale(.5)">
+            <path class="valley__ground" d={valley.paths.ground} />
+            <path class="valley__trees" d={valley.paths.trees} />
+            <path class="valley__water" d={valley.paths.water} />
+            <path class="valley__roads" d={valley.paths.roads} />
+            <path class="valley__houses" d={valley.paths.houses} />
+          </g>
+          <path class="valley__pins" d={pins.map(pin => `M${pin.x} ${pin.y}v-${pin.up}`).join('')} />
+        </svg>
+        {pins.map(pin => <span class:list={['valley__name', { 'is-left': pin.side === 'left', 'is-left-on-phone': pin.name === 'La Penona' }]} style={`left:${(pin.x / view.width * 100).toFixed(2)}%;top:${((pin.y - pin.up - view.top) / view.height * 100).toFixed(2)}%`} aria-hidden="true">{pin.name}</span>)}
+      </div>
+    </div>
+    <div class="valley__layers">{layers.map(layer => <span>{layer}</span>)}</div>
+  </valley-layers>
+  <figcaption>Data: IGN, Catastro and © OpenStreetMap contributors.</figcaption>
+</figure>
+
+<script>
+  class ValleyLayers extends HTMLElement {
+    #buttons: HTMLButtonElement[] = [];
+    #timers: number[] = [];
+    #watch?: IntersectionObserver;
+
+    connectedCallback() {
+      if (this.#buttons.length) return;
+      const row = this.querySelector('.valley__layers')!;
+      row.role = 'group';
+      row.ariaLabel = 'Show the valley up to';
+      this.#buttons = [...row.children].map((label, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label.textContent;
+        button.addEventListener('click', () => { this.#stop(); this.#show(i + 1); this.getAnimations({ subtree: true }).forEach(motion => motion.finish()); });
+        label.replaceWith(button);
+        return button;
+      });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return this.#show(this.#buttons.length);
+      this.#watch = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.#stop();
+        this.classList.add('is-arriving');
+        this.#buttons.forEach((_, i) => this.#timers.push(window.setTimeout(() => this.#show(i + 1), i * 900)));
+        this.#timers.push(window.setTimeout(() => this.classList.remove('is-arriving'), this.#buttons.length * 900));
+      }, { threshold: .5 });
+      this.#watch.observe(this.querySelector('.valley__frame')!);
+    }
+    disconnectedCallback() { this.#stop(); }
+
+    #stop() {
+      this.#watch?.disconnect();
+      this.#timers.forEach(clearTimeout);
+      this.#timers = [];
+      this.classList.remove('is-arriving');
+    }
+    // The buttons add up, so one of them is the current step and those before it are included.
+    #show(upTo: number) {
+      this.dataset.upTo = String(upTo);
+      this.#buttons.forEach((button, i) => {
+        button.toggleAttribute('data-shown', i < upTo);
+        if (i === upTo - 1) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+  }
+  if (!customElements.get('valley-layers')) customElements.define('valley-layers', ValleyLayers);
+</script>
+
+<style is:global>
+  valley-layers { display: block; --dot: 1; }
+  .valley__frame { overflow: hidden; }
+  .valley__picture { position: relative; }
+  .valley__picture svg { display: block; width: 100%; height: auto; }
+  /* The dots are drawn at half scale, so these widths are twice what is seen. */
+  .valley__ground { stroke-width: calc(3px * var(--dot)); opacity: .4; }
+  .valley__trees { stroke-width: calc(2.8px * var(--dot)); opacity: .7; }
+  .valley__water { stroke-width: calc(4.8px * var(--dot)); }
+  .valley__roads { stroke-width: calc(2.4px * var(--dot)); }
+  .valley__houses { stroke: var(--mcc-accent); stroke-width: calc(7px * var(--dot)); }
+  .valley__pins { stroke-width: 1px; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
+  .valley__name { position: absolute; margin: -4px 0 0 6px; font-size: 13px; line-height: 17px; white-space: nowrap; color: var(--mcc-ink); -webkit-text-stroke: 5px var(--mcc-paper); paint-order: stroke fill; }
+  .valley__name.is-left { transform: translateX(-100%); margin-left: -6px; }
+
+  .valley__layers { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; font-size: .875rem; line-height: 1.4; }
+  .valley__layers > * { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-top: 1px solid var(--mcc-rule); background: none; color: var(--mcc-muted); text-align: left; }
+  .valley__layers > button { cursor: pointer; }
+  .valley__layers > [data-shown] { border-top-color: var(--mcc-ink); color: var(--mcc-ink); }
+  .valley__layers > [aria-current] { font-weight: 600; box-shadow: inset 0 2px var(--mcc-ink); }
+  .valley__layers > button:hover { color: var(--mcc-ink); background: var(--mcc-surface); }
+
+  /* Layers that are not shown yet. Without an attribute there is no JavaScript, or the picture is complete. */
+  [data-up-to="1"] .valley__ground { opacity: 1; }
+  :is([data-up-to="1"], [data-up-to="2"], [data-up-to="3"]) .valley__trees,
+  :is([data-up-to="1"], [data-up-to="2"]) .valley__houses { stroke-width: 0; opacity: 0; }
+  [data-up-to="1"] :is(.valley__water, .valley__roads) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .has-js valley-layers:not([data-up-to]) :is(.valley__ground, .valley__trees, .valley__houses) { stroke-width: 0; opacity: 0; }
+    .has-js valley-layers:not([data-up-to]) :is(.valley__water, .valley__roads, .valley__pins, .valley__name) { opacity: 0; }
+    .is-arriving :is(.valley__ground, .valley__trees, .valley__houses) { transition: stroke-width 600ms cubic-bezier(.23, 1, .32, 1); }
+    .is-arriving :is(.valley__water, .valley__roads, .valley__pins, .valley__name) { transition: opacity 600ms linear; }
+    .is-arriving:not([data-up-to="1"]) .valley__ground { transition: opacity 600ms linear; }
+  }
+  /* On a phone the frame shows x 140 to 602 of the same drawing. */
+  @media (max-width: 600px) {
+    valley-layers { --dot: 1.35; }
+    .valley__picture { width: calc(720 / 462 * 100%); margin-left: calc(-140 / 462 * 100%); }
+    .valley__name.is-left-on-phone { transform: translateX(-100%); margin-left: -6px; }
+    .valley__layers { grid-template-columns: 1fr 1fr; }
+  }
+</style>
