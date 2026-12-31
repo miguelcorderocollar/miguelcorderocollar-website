@@ -108,6 +108,14 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
   .valley__name { z-index: 1; pointer-events: none; }
   /* Sideways drags turn the valley; up and down still scrolls the page on a phone. */
   .valley__turn { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; }
+  .valley__full { position: absolute; z-index: 2; top: 0; right: 0; background: var(--mcc-paper); }
+  /* Full screen: the picture keeps its shape in the middle and the canvas uses all the room. */
+  .valley.is-full { position: fixed; inset: 0; z-index: 1000; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100dvh; max-width: none; margin: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--mcc-paper); }
+  .has-full-valley { overflow: hidden; }
+  .is-full valley-layers { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .is-full .valley__frame { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+  .valley.is-full .valley__picture { width: min(100cqw, 100cqh * 720 / 488); margin: 0; }
+  .is-full .valley__turn { touch-action: none; }
   .valley__turn:active { cursor: grabbing; }
   .valley__turn:focus-visible { outline: 2px solid var(--mcc-ink); outline-offset: -2px; }
   @media (hover: none) { .valley__wheel { display: none; } }

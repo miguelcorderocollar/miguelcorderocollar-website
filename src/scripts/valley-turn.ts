@@ -5,7 +5,7 @@ import data from '../data/niebla-valley-3d.json';
 const { size: [EAST, NORTH], cell: CELL, columns: COLS, view } = data;
 const WIDTH = 720, HEIGHT = 488;
 const STEP = 20, REACH = 3100, STEPS = 2 * REACH / STEP; // the horizon is found from near to far, in metres
-const BIN = 2, BINS = WIDTH / BIN; // the horizon is kept per 2 px of the picture
+const BIN = 2; // the horizon is kept per 2 px of the picture
 const ROW = 70, DOT = 30; // metres between rows of ground dots, and between the dots of a row
 const CLOSEST = 8; // times the size of the whole valley
 const LOW = .3, HIGH = 1.3; // radians above the horizon
@@ -79,7 +79,7 @@ export function turnable(root: HTMLElement, begin: () => void) {
     return { wide: x1 - x0, high: y1 - y0, x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   };
   const home = extent(view.azimuth, view.elevation);
-  const horizon = new Float32Array((STEPS + 1) * BINS);
+  let horizon = new Float32Array(0);
 
   const canvas = document.createElement('canvas');
   canvas.className = 'valley__turn';
@@ -141,7 +141,9 @@ export function turnable(root: HTMLElement, begin: () => void) {
     queued = 0;
     const box = frame.getBoundingClientRect(), whole = picture.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const ratio = Math.min(devicePixelRatio || 1, 2), k = whole.width / WIDTH * ratio, shift = (whole.left - box.left) * ratio;
+    // On a large screen fewer pixels keep the turning smooth.
+    const ratio = Math.min(devicePixelRatio || 1, 2, Math.max(Math.sqrt(4e6 / (box.width * box.height)), 1));
+    const k = whole.width / WIDTH * ratio, shift = (whole.left - box.left) * ratio, drop = (whole.top - box.top) * ratio;
     const w = Math.round(box.width * ratio), h = Math.round(box.height * ratio);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = layer.width = w;
@@ -156,11 +158,14 @@ export function turnable(root: HTMLElement, begin: () => void) {
     place();
 
     // horizon[n] is the highest ground in each part of the picture before step n: what lies below it is hidden.
+    // It covers what the canvas shows, which can be more or less than the picture.
+    const edge = -shift / k, BINS = Math.ceil(w / k / BIN);
+    if (horizon.length < (STEPS + 1) * BINS) horizon = new Float32Array((STEPS + 1) * BINS);
     horizon.fill(Infinity, 0, BINS);
     for (let n = 0; n < STEPS; n++) {
       const ahead = n * STEP - REACH, from = n * BINS;
       for (let b = 0; b < BINS; b++) {
-        const across = ((b + .5) * BIN - midX) / scale;
+        const across = ((b + .5) * BIN + edge - midX) / scale;
         const x = across * rx - ahead * ry + view.centre[0], y = across * ry + ahead * rx + view.centre[1];
         let top = horizon[from + b];
         if (x >= 0 && x <= EAST && y >= 0 && y <= NORTH) {
@@ -174,7 +179,7 @@ export function turnable(root: HTMLElement, begin: () => void) {
       const ahead = at[i + 1] * rx - at[i] * ry;
       px = midX + (at[i] * rx + at[i + 1] * ry) * scale;
       py = midY - (ahead * sin + at[i + 2] * cos) * scale;
-      const bin = Math.min(Math.max(px / BIN | 0, 0), BINS - 1), n = Math.min(Math.max((ahead + REACH) / STEP | 0, 0), STEPS);
+      const bin = Math.min(Math.max((px - edge) / BIN | 0, 0), BINS - 1), n = Math.min(Math.max((ahead + REACH) / STEP | 0, 0), STEPS);
       return py <= horizon[n * BINS + bin] + spare;
     };
 
@@ -191,7 +196,7 @@ export function turnable(root: HTMLElement, begin: () => void) {
       pixels.fill(0);
       for (let i = 0; i < at.length; i += 3) {
         if (!seen(at, i, .8)) continue;
-        const x = px * k + shift - .5, y = (py - lift) * k - .5;
+        const x = px * k + shift - .5, y = (py - lift) * k + drop - .5;
         for (let v = Math.max(Math.ceil(y - reach), 0); v <= y + reach && v < h; v++) for (let u = Math.max(Math.ceil(x - reach), 0); u <= x + reach && u < w; u++) {
           const cover = Math.min(reach - Math.hypot(u - x, v - y), 1) * 255 | 0, spot = v * w + u;
           if (cover > pixels[spot] >>> 24) pixels[spot] = cover << 24 | ink;
@@ -214,7 +219,7 @@ export function turnable(root: HTMLElement, begin: () => void) {
         let on = false;
         for (let i = 0; i < run.length; i += 3) {
           const shown = seen(run, i, 1.2);
-          if (shown) pen[on ? 'lineTo' : 'moveTo'](px * k + shift, py * k);
+          if (shown) pen[on ? 'lineTo' : 'moveTo'](px * k + shift, py * k + drop);
           on = shown;
         }
       }
@@ -229,7 +234,7 @@ export function turnable(root: HTMLElement, begin: () => void) {
     pen.beginPath();
     for (const { el, at, up, left } of names) {
       const shown = seen(at, 0, 6);
-      const x = px * k + shift, y = py * k, tip = (py - up) * k, room = 90 * ratio;
+      const x = px * k + shift, y = py * k + drop, tip = (py - up) * k + drop, room = 90 * ratio;
       el.hidden = !shown;
       if (!shown) continue;
       pen.moveTo(x, y);
@@ -268,28 +273,76 @@ export function turnable(root: HTMLElement, begin: () => void) {
   // The wheel scrolls the page until the valley has been clicked or dragged, and again once the pointer leaves it.
   let engaged = false;
   canvas.addEventListener('pointerleave', () => { engaged = false; });
-  canvas.addEventListener('wheel', event => {
+  let handled: WheelEvent | undefined;
+  const wheel = (event: WheelEvent) => {
+    if (event.target !== canvas || event === handled) return;
+    handled = event;
     const pinch = event.ctrlKey; // how browsers report a trackpad pinch
-    if ((!engaged && !pinch) || !event.deltaY) return;
-    event.preventDefault();
+    if ((!engaged && !pinch && !figure.classList.contains('is-full')) || !event.deltaY) return;
+    if (event.cancelable) event.preventDefault();
     const whole = picture.getBoundingClientRect(), pixels = event.deltaY * (event.deltaMode === 1 ? 33 : 1);
     grow(Math.exp(-Math.min(Math.max(pixels, -120), 120) * (pinch ? .01 : .002)), (event.clientX - whole.left) / whole.width * WIDTH, (event.clientY - whole.top) / whole.width * WIDTH);
-  }, { passive: false });
+  };
+  canvas.addEventListener('wheel', wheel, { passive: false });
 
-  let last: PointerEvent | undefined;
+  // The whole figure goes full screen, so the layers and the credit stay with it. Where the browser can't (iPhones), it fills the window.
+  const figure = root.parentElement!;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'mcc-button mcc-button--outline mcc-button--small valley__full';
+  button.textContent = 'Full screen';
+  frame.append(button);
+  const full = (on: boolean) => {
+    figure.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('has-full-valley', on);
+    button.textContent = on ? 'Close' : 'Full screen';
+    // In full screen Chrome sends no wheel events to the canvas unless the window has a passive listener too.
+    if (on) window.addEventListener('wheel', wheel, { passive: true });
+    else window.removeEventListener('wheel', wheel);
+    if (on) start();
+    // Out of full screen a phone has no way to zoom out again.
+    else zoom = 1;
+    redraw();
+  };
+  button.addEventListener('click', async () => {
+    if (document.fullscreenElement === figure) return void document.exitFullscreen();
+    if (figure.classList.contains('is-full')) return full(false);
+    try { await figure.requestFullscreen(); } catch { full(true); }
+  });
+  document.addEventListener('fullscreenchange', () => full(document.fullscreenElement === figure));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && figure.classList.contains('is-full') && !document.fullscreenElement) full(false); });
+
+  let last: PointerEvent | undefined, second: PointerEvent | undefined;
   canvas.addEventListener('pointerdown', event => {
-    if (event.button || last) return;
+    if (event.button) return;
+    if (last) {
+      if (event.pointerType === 'touch' && !second) { second = event; canvas.setPointerCapture(event.pointerId); }
+      return;
+    }
     last = event;
     engaged = true;
     hold(WIDTH / 2, HEIGHT / 2);
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', event => {
+    if (last && second && [last.pointerId, second.pointerId].includes(event.pointerId)) {
+      // Two fingers: the distance between them zooms around their middle.
+      const apart = () => Math.hypot(last!.clientX - second!.clientX, last!.clientY - second!.clientY), before = apart();
+      if (event.pointerId === last.pointerId) last = event; else second = event;
+      const whole = picture.getBoundingClientRect(), to = WIDTH / whole.width;
+      if (before) grow(apart() / before, ((last.clientX + second.clientX) / 2 - whole.left) * to, ((last.clientY + second.clientY) / 2 - whole.top) * to);
+      return;
+    }
     if (event.pointerId !== last?.pointerId) return;
     turn(event.clientX - last.clientX, event.clientY - last.clientY);
     last = event;
   });
-  canvas.addEventListener('lostpointercapture', () => { last = held = undefined; compass(); });
+  canvas.addEventListener('lostpointercapture', event => {
+    // The finger that stays goes on turning.
+    if (second) { if (event.pointerId === last?.pointerId) last = second; second = undefined; return; }
+    last = held = undefined;
+    compass();
+  });
   canvas.addEventListener('keydown', event => {
     if ('+=-'.includes(event.key) && !event.ctrlKey && !event.metaKey) return grow(event.key === '-' ? 1 / 1.3 : 1.3, WIDTH / 2, HEIGHT / 2);
     const move = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[event.key];
