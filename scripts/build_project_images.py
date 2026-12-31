@@ -17,6 +17,24 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 
 
+def build_icon(item, raster, recipe, settings, normalized_dir, output_dir):
+    """The small homepage icon: its own crop and dot grid, never a shrunken halftone."""
+    icon = recipe['icon']
+    size = icon['size']
+    with Image.open(raster) as original:
+        image = ImageOps.exif_transpose(original).convert('RGBA')
+    side = round(min(image.size) * item['iconCrop'])
+    left, top = (image.width - side) // 2, (image.height - side) // 2
+    image = image.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
+    canvas = Image.new('RGB', (size, size), recipe['sourceBackground'])
+    canvas.paste(image, (0, 0), image)
+    normalized = normalized_dir / f'{item["id"]}-icon.png'
+    canvas.save(normalized)
+    output = output_dir / f'{item["id"]}-icon.webp'
+    render(normalized, output, {**settings, **icon['shader']}, size, icon['quality'])
+    print(f'{output.relative_to(ROOT)}: {size}×{size}, {output.stat().st_size:,} bytes')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fetch-sources', action='store_true')
@@ -57,6 +75,8 @@ def main():
         output = output_dir / f'{item["id"]}.webp'
         render(normalized, output, settings, size, recipe['quality'])
         print(f'{output.relative_to(ROOT)}: {size}×{size}, {output.stat().st_size:,} bytes')
+        if 'iconCrop' in item:
+            build_icon(item, raster, recipe, settings, normalized_dir, output_dir)
 
 
 if __name__ == '__main__':

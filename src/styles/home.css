@@ -52,10 +52,16 @@ html:not(.has-js) .home-mountain mcc-dots { display: none; }
 .cv-section { scroll-margin-top: var(--mcc-space-5); }
 .cv-section + .cv-section { margin-top: var(--mcc-space-8); }
 .cv-intro { max-width: 68ch; font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); }
-.cv-section .section-head { margin-bottom: 0; }
+.cv-section .section-head { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .cv-section > .section-head + :not(details) { margin-top: var(--mcc-space-5); }
+.cv-section > .section-head + details { margin-top: var(--mcc-space-2); }
 .cv-item:first-of-type { border-top: 0; }
-.cv-item > summary { padding: var(--mcc-space-4) 0; font-size: var(--mcc-size-lead); gap: var(--mcc-space-3) var(--mcc-space-4); }
+.cv-item > summary { padding: var(--mcc-space-4) var(--mcc-space-3) var(--mcc-space-4) 0; font-size: var(--mcc-size-lead); gap: var(--mcc-space-3) var(--mcc-space-4); }
+/* Small logos: images made at 96px with their own dot grid. An outline, because a border would shrink the image and blur the dots. */
+.cv-item-icon { flex: none; width: 48px; height: 48px; background: var(--mcc-surface); outline: 1px solid var(--mcc-rule); outline-offset: -1px; }
+.cv-item-icon--none { visibility: hidden; }
+/* "Other..." stands in the company column, so it looks like a company. */
+.cv-item-icon--none + .cv-item-title { font-weight: 500; color: var(--mcc-muted); }
 /* Experience: the company stands in its own column, so titles line up. */
 .cv-item-org { flex: none; width: 12ch; font-weight: 500; color: var(--mcc-muted); }
 .cv-section--education .cv-item-org { width: 34ch; }
@@ -100,6 +106,12 @@ html:not(.has-js) .home-mountain mcc-dots { display: none; }
   .cv-item > summary { flex-wrap: wrap; }
   .cv-item-date { flex: 1 0 100%; order: 3; margin-left: 0; text-align: left; }
   .cv-item > summary:has(.cv-item-date)::after { margin-left: auto; }
+  /* With an icon, the words stack beside it. */
+  .cv-item > summary:has(img.cv-item-icon) { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 var(--mcc-space-4); }
+  .cv-item > summary > img.cv-item-icon { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .cv-item > summary:has(img.cv-item-icon) > :not(img) { grid-column: 2; margin-left: 0; justify-self: start; }
+  .cv-item > summary:has(img.cv-item-icon)::after { grid-column: 3; grid-row: 1 / span 3; }
+  .cv-item-icon--none { display: none; }
   .cv-item-body { padding-right: 0; }
   .cv-panels .mcc-panel, .cv-panels--skills .mcc-panel:nth-child(n+4) { grid-column: span 6; }
 }

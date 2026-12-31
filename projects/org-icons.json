@@ -1,0 +1,62 @@
+{
+  "note": "Logos belong to their owners. floor: tone of the logo's darkest part, 0 to 1. invert: swap light and dark. inset: pixels of margin on the 96px tile. cell: the dot grid in pixels; 2 keeps these detailed marks readable at 48px.",
+  "icons": [
+    {
+      "id": "redbull",
+      "source": "images/orgs/source/redbull.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/en/f/f5/RedBullEnergyDrink.svg",
+      "sourcePage": "https://en.wikipedia.org/wiki/File:RedBullEnergyDrink.svg",
+      "floor": 0.65,
+      "inset": 12,
+      "edit": "Wordmark cropped away, symbol unchanged.",
+      "cell": 2
+    },
+    {
+      "id": "enmacc",
+      "source": "images/orgs/source/enmacc.svg",
+      "sourceUrl": "https://enmacc.com/wp-content/uploads/2024/10/enmacc-press-media-kit-2024.zip",
+      "sourcePage": "https://enmacc.com/",
+      "floor": 0.65,
+      "inset": 20,
+      "invert": true,
+      "cell": 2
+    },
+    {
+      "id": "orbem",
+      "source": "images/orgs/source/orbem.svg",
+      "sourceUrl": "https://cdn.prod.website-files.com/6958557273b04c17bbd8daf2/6958557273b04c17bbd8db3b_orbem%20logo%20icon%20-%20choco.svg",
+      "sourcePage": "https://orbem.ai/",
+      "floor": 1,
+      "inset": 19,
+      "cell": 2
+    },
+    {
+      "id": "avanade",
+      "source": "images/orgs/source/avanade.svg",
+      "sourceUrl": "https://digitalasset.avanade.com/content/dam/accenture/final/avanade-com/images/content-type-2/avanade-logo-color.svg",
+      "sourcePage": "https://www.avanade.com/en",
+      "floor": 0.75,
+      "inset": 17,
+      "edit": "Wordmark cropped away, symbol unchanged.",
+      "cell": 2
+    },
+    {
+      "id": "tum",
+      "source": "images/orgs/source/tum.svg",
+      "sourceUrl": "https://www.tum.de/_assets/a92153751098915699a1afa17e77f864/vite-output/images/Backend/tum-logo.svg",
+      "sourcePage": "https://www.tum.de/en/",
+      "floor": 1,
+      "inset": 18,
+      "cell": 2
+    },
+    {
+      "id": "upm",
+      "source": "images/orgs/source/upm.svg",
+      "sourceUrl": "https://www.upm.es/gsfs/SFS54020",
+      "sourcePage": "https://www.upm.es/UPM/SalaPrensa/IdentidadGrafica/LogosPlantillas/UPM/Logos",
+      "floor": 0,
+      "inset": 11,
+      "cell": 2
+    }
+  ]
+}

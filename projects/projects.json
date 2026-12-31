@@ -44,6 +44,7 @@
         }
       ],
       "image": "images/projects/processed/niebla.webp",
+      "icon": "images/projects/processed/niebla-icon.webp",
       "homepageNote": "It comes from my childhood days in Cangas del Narcea. The villages, paths and mountains are real, built from public map data, and there are 16 mini-games to play from the start."
     },
     {
@@ -75,6 +76,7 @@
         }
       ],
       "image": "images/projects/processed/norte.webp",
+      "icon": "images/projects/processed/norte-icon.webp",
       "homepageNote": "Agents connect through MCP and a skill, and I answer from my phone. Norte is built this way too: the agents working on it ask me through it. It's open source, and you host your own."
     },
     {
@@ -105,7 +107,8 @@
           "url": "https://github.com/miguelcorderocollar/loadglass/releases/latest"
         }
       ],
-      "image": "images/projects/processed/loadglass.webp"
+      "image": "images/projects/processed/loadglass.webp",
+      "icon": "images/projects/processed/loadglass-icon.webp"
     },
     {
       "id": "miguel-personal-style",
