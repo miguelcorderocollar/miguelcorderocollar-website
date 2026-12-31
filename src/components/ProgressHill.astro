@@ -17,8 +17,14 @@ const draw = ({ name, width, perRow, pitch, unit, pins }: View) => {
   const base = TOP + Math.ceil(lines / unit / perRow) * pitch;
   // Zero-length strokes with round caps are dots. `down` is 1 for the agents, which hang from the dates.
   const dots = (day: number, from: number, to: number, y: number, down: 1 | -1) => {
-    let path = '';
-    for (let i = from; i < to; i++) path += `M${left + day * step + (i % perRow + .5) * pitch} ${y + down * (Math.floor(i / perRow) + .5) * pitch}h.01`;
+    let path = `M${left + day * step + pitch / 2} ${y + down * pitch / 2}`;
+    let [column, row] = [0, 0];
+    // Each dot is a short move from the last one, which keeps the markup small.
+    for (let i = from; i < to; i++) {
+      const [nextColumn, nextRow] = [i % perRow, Math.floor(i / perRow)];
+      path += `m${(nextColumn - column) * pitch} ${down * (nextRow - row) * pitch}h0`;
+      [column, row] = [nextColumn, nextRow];
+    }
     return path;
   };
   return {
