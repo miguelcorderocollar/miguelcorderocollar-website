@@ -7,6 +7,8 @@
 # Downloaded project icons and normalized shader inputs stay local.
 /images/projects/source/
 /images/projects/normalized/
+/images/orgs/source/
+/images/orgs/normalized/
 
 # Video thumbnails as downloaded from YouTube.
 /images/videos/source/
