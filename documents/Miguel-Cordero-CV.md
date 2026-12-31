@@ -52,6 +52,7 @@ IT Innovation Project Manager at Red Bull, **building AI prototypes, agents and 
 [All projects](https://miguelcorderocollar.com/projects/)
 
 - [**Niebla**](https://miguelcorderocollar.com/projects/#niebla). 3D browser game with 16 mini-games set in a real Asturian valley.
+- [**Norte**](https://miguelcorderocollar.com/projects/#norte). Phone-first inbox for answering AI agents' questions, connected through MCP and a Claude Code plugin.
 - [**Loadglass**](https://miguelcorderocollar.com/projects/#loadglass). Rust tool for inspecting skills, MCP servers and plugins loaded by AI coding agents.
 
 ## Education
