@@ -42,14 +42,24 @@ test('a video asks nothing of YouTube until play, opens large, and stops when it
   await expect(cover).toBeFocused();
 });
 
-test('tabs show one kind of video, and Info opens its words and links', async ({ page }) => {
+test('tabs show one kind of video, search looks through all, and Info opens its words and links', async ({ page }) => {
   await page.goto('/videos/');
-  const shown = page.locator('.video:visible'), all = await shown.count();
+  const shown = page.locator('.video:visible'), others = kind => page.locator(`.video:not([data-category="${kind}"]):visible`);
+  const projects = page.getByRole('button', { name: 'Projects', exact: true }), search = page.getByRole('searchbox');
+  await expect(projects).toHaveAttribute('aria-pressed', 'true');
+  await expect(shown).not.toHaveCount(0);
+  await expect(others('projects')).toHaveCount(0);
+
+  await search.fill('cancion izal');
+  await expect(shown).toHaveCount(1);
+  await expect(shown).toHaveAttribute('data-category', 'music-videos');
+  await expect(projects).toHaveAttribute('aria-pressed', 'false');
+  await search.fill('nothing like this');
+  await expect(page.locator('.videos .empty-state')).toContainText('No videos match');
+
   await page.getByRole('button', { name: 'Niebla', exact: true }).click();
-  expect(await shown.count()).toBeLessThan(all);
-  for (const card of await shown.all()) await expect(card).toHaveAttribute('data-category', 'niebla');
-  await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(shown).toHaveCount(all);
+  await expect(search).toHaveValue('');
+  await expect(others('niebla')).toHaveCount(0);
   await page.locator('#niebla-trailer [data-info]').click();
   const dialog = page.locator('#about-dialog');
   await expect(dialog.getByRole('heading')).toContainText('Niebla');
@@ -67,6 +77,12 @@ test('the same player works inside an article', async ({ page }) => {
   expect(Math.abs(picture.height - stage.height)).toBeLessThanOrEqual(2);
   await cover.click();
   await expect(video).toHaveAttribute('data-playing', '');
+});
+
+test('a link to one video opens its tab', async ({ page }) => {
+  await page.goto('/videos/#copenhague');
+  await expect(page.locator('#copenhague')).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Music videos' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a player that never answers gives way to a link', async ({ page }) => {

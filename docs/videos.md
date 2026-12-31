@@ -10,7 +10,7 @@
    - Set `updated` to today.
 2. Run `python3 scripts/build_video_posters.py`. It takes the video's thumbnail from YouTube and writes `public/images/videos/<id>` in two sizes, as AVIF and WebP. Pass an `id` to fetch it again after changing a thumbnail. The video must be public; for one that is not yet, put its thumbnail at `images/videos/source/<id>.jpg` first.
 
-The tabs are the categories in `src/lib/videos.ts`: `projects`, `niebla`, `animation` and `music-videos`. A tab only shows once a video uses it.
+The tabs are the categories in `src/lib/videos.ts`: `projects`, `niebla`, `animation` and `music-videos`. A tab only shows once a video uses it, and the first one is open at the start. Search looks through every tab, in titles, notes, context and links.
 
 The covers show what the video looks like, often with words in them, so they are left out of the shader treatment on purpose.
 
