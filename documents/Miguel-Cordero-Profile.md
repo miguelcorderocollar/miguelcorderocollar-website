@@ -118,7 +118,7 @@ A phone-first inbox where your AI agents' questions wait for you, and your answe
 
 Agents connect through MCP and a skill, and I answer from my phone. Norte is built this way too: the agents working on it ask me through it. It's open source, and you host your own.
 
-[Source](https://github.com/miguelcorderocollar/norte) · [Set up your own](https://github.com/miguelcorderocollar/norte#self-host-on-cloudflare)
+[Source](https://github.com/miguelcorderocollar/norte) · [Set up your own](https://github.com/miguelcorderocollar/norte#self-host-on-cloudflare) · [Video](https://youtu.be/lpwBz4ERdMs)
 
 ### Loadglass
 

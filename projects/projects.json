@@ -68,6 +68,10 @@
         {
           "label": "Set up your own",
           "url": "https://github.com/miguelcorderocollar/norte#self-host-on-cloudflare"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/lpwBz4ERdMs"
         }
       ],
       "image": "images/projects/processed/norte.webp",
