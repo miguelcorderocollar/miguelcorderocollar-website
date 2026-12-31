@@ -47,7 +47,7 @@ const views = [
 ];
 ---
 <figure class="hill">
-  <progress-hill role="img" aria-label="From 19 to 30 December the code grew from 7,083 to 337,078 lines, with 217,591 on the 23rd, when anyone could play. 635 agents worked on it, most of them between the 21st and the 25th, and 63 of the 635 made videos.">
+  <progress-hill role="img" aria-label="From 19 to 30 December the code grew from 7,083 to 337,078 lines, with 217,591 on the 23rd, when anyone could play. 635 agents worked on it, most of them between the 21st and the 25th, and 64 of the 635 made videos.">
     {views.map(view => <svg class={`hill__${view.name}`} viewBox={`0 0 ${view.width} ${view.height}`} style={`--code:${view.code}px;--agent:${view.agent}px`} aria-hidden="true">
       {view.days.map((day, i) => <g style={`--day:${i}`}>
         <path class="hill__code" d={day.code} />
