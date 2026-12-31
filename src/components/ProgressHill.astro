@@ -29,7 +29,7 @@ const draw = ({ name, width, perRow, pitch, unit, pins }: View) => {
   };
   return {
     name, width, unit, left, base,
-    height: Math.ceil(base + BAND + Math.ceil(most / perRow) * pitch + FOOT),
+    height: Math.ceil(base + BAND + Math.ceil(most / perRow) * pitch + FOOT + (perRow < 7 ? 18 : 0)),
     code: pitch * .8, agent: Math.round(pitch * 5.4) / 10,
     days: days.map((day, i) => {
       const count = Math.round(day.lines / unit);
@@ -59,7 +59,7 @@ const views = [
         <path d={`M${middle} ${foot}v-${pin.up}`} />
         <text text-anchor={pin.side > 0 ? 'start' : 'end'}>{pin.text.map((line, i) => <tspan x={middle + pin.side * 6} y={foot - pin.up + 9 + i * 16}>{line}</tspan>)}</text>
       </g>)}
-      {[['Lines of code', number(lines), number(view.unit), 18], ['Agents', number(agents), '1', view.height - 46]].map(([title, total, unit, y]) => <text class="hill__words">
+      {[['Lines of code so far', number(lines), number(view.unit), 18], ['Agents per day', `${number(agents)} in total`, '1', view.height - 46]].map(([title, total, unit, y]) => <text class="hill__words">
         <tspan class="hill__title" x={view.left} y={y}>{title}</tspan>
         <tspan x={view.left} y={Number(y) + 20}>{total}</tspan>
         <tspan x={view.left} y={Number(y) + 40}>1 dot = {unit}</tspan>
