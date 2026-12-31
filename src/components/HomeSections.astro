@@ -1,16 +1,21 @@
 ---
-// The homepage between the picture and the CV: the blog as a place to go (never one article), the smaller collections beside it.
+// The homepage between the picture and the CV: the blog as a place to go (never one article), the smaller collections beside it, each with its form.
 import { mainSections, deeperSections } from '../lib/sections';
+import { songRings } from '../lib/music';
 const blog = mainSections.find(s => s.href === '/blog/');
 ---
-<nav class:list={['home-next', 'shell', { 'home-next--blog': blog }]} aria-label="Beyond work">
+<nav class="home-next shell" aria-label="Beyond work">
   {blog && <a class="collection-link home-blog" href={blog.href} data-astro-prefetch>
     <mcc-dots kind={blog.form} cell="4"></mcc-dots>
     <strong>{blog.name}</strong>
     <span>{blog.text}</span>
   </a>}
   <div class="home-aside">
-    <h2>Dive deeper</h2>
-    {deeperSections.map(s => <a href={s.href} data-astro-prefetch><strong>{s.name}</strong><span>{s.text}</span></a>)}
+    {deeperSections.map(s => <a class="collection-link" href={s.href} data-astro-prefetch>
+      {s.form === 'play' || s.form === 'record'
+        ? <canvas data-form={s.form} data-rings={s.form === 'record' ? JSON.stringify(songRings(4, 40)) : undefined} aria-hidden="true"></canvas>
+        : <mcc-dots kind={s.form} cell="4"></mcc-dots>}
+      <strong>{s.name}</strong>
+    </a>)}
   </div>
 </nav>

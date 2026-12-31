@@ -19,3 +19,7 @@ export const pieces = data.pieces.map(piece => {
 export const updated = data.updated;
 /** Audio under /work/ exists only on Miguel's computer and is never published. */
 export const isPublished = (track: Track) => !track.src.startsWith('/work/');
+
+/** The newest songs as the rings of a record: how loud each one is, 0 to 100, at `steps` points around a turn. */
+export const songRings = (count: number, steps: number) => pieces.flatMap(piece => piece.track.songs).slice(0, count).map(({ levels }) =>
+  Array.from({ length: steps }, (_, i) => Math.round(100 * Math.max(...levels.slice(Math.floor(i * levels.length / steps), Math.ceil((i + 1) * levels.length / steps))))));
