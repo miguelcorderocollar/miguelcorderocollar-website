@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PlayForm from '../../components/PlayForm.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { formatBlogDate } from '../../lib/blog';
+import { channel, updated, videos, VIDEOS_DESCRIPTION } from '../../lib/videos';
+import '../../styles/videos.css';
+const url = new URL('/videos/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#webpage`, url,
+  name: 'Videos | Miguel Cordero Collar', description: VIDEOS_DESCRIPTION, inLanguage: 'en', dateModified: updated,
+  hasPart: videos.map(video => ({
+    '@type': 'VideoObject', '@id': `${url}#${video.id}`, url: `${url}#${video.id}`, name: video.title, description: video.note,
+    uploadDate: video.date, duration: `PT${Math.floor(video.duration / 60)}M${video.duration % 60}S`,
+    thumbnailUrl: new URL(`${video.cover}.webp`, Astro.site).href, embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtube}`, sameAs: video.watch,
+  })),
+};
+---
+<SiteLayout page="videos" title="Videos | Miguel Cordero Collar" description={VIDEOS_DESCRIPTION}>
+  <Fragment slot="head"><StructuredData value={schema} /><link rel="alternate" type="text/markdown" href={`${url}index.md`} /></Fragment>
+  <header class="opener shell">
+    <div class="opener-copy" data-opening>
+      <h1 class="mcc-text-display" id="page-title">Videos<span class="mcc-accent">.</span></h1>
+      <p>Short films about things I make.</p>
+      <p class="opener-links"><a href={channel} target="_blank" rel="noopener">YouTube channel ↗</a></p>
+    </div>
+    <div class="opener-art" aria-hidden="true"><PlayForm /></div>
+  </header>
+  <main id="main-content" class="shell">
+    <div class="videos">
+      {videos.map((video, index) => <article class="video" id={video.id}>
+        <VideoPlayer video={video} eager={index === 0} />
+        <div class="video-words">
+          <p class="video-meta"><span>{video.typeLabel}</span><time datetime={video.date}>{formatBlogDate(new Date(video.date))}</time></p>
+          <h2>{video.title}</h2>
+          <p class="video-note">{video.note}</p>
+          <p class="video-links"><a href={video.link.url} target="_blank" rel="noopener">{video.link.label} ↗</a><a href={video.watch} target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+      </article>)}
+    </div>
+    <footer class="page-end"><a href="/">← Back to the CV</a></footer>
+  </main>
+</SiteLayout>

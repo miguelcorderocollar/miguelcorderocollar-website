@@ -8,10 +8,11 @@ export const mainSections: Section[] = [
   ...((await isBlogLive()) ? [blog] : []),
   { href: '/projects/', name: 'Projects', text: 'Apps, tools and agent skills I’ve made.', form: 'cube' },
 ];
-/** For people who want to dive deeper. Music has no form: its page draws a record from its own loudness. */
+/** For people who want to dive deeper. Videos and Music have no kit form: their pages draw a play sign and a record. */
 export const deeperSections: Section[] = [
-  { href: '/music/', name: 'Music', text: 'Mixes and mashups, made with AI.' },
   { href: '/trends/', name: 'Trends', text: 'Ideas I’m following, and when I first noticed them.', form: 'cone' },
   { href: '/people/', name: 'People', text: 'Public figures who have shaped how I think and work.', form: 'ring' },
   { href: '/quotes/', name: 'Quotes', text: 'Lines I return to, browsed or left to chance.', form: 'diamond' },
+  { href: '/videos/', name: 'Videos', text: 'Short films about things I make.' },
+  { href: '/music/', name: 'Music', text: 'Mixes and mashups, made with AI.' },
 ];

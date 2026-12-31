@@ -9,7 +9,7 @@ test('adding/editing Markdown publishes through normal builds, stable slugs surv
   const root = process.cwd();
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mcc-publishing-'));
   try {
-    for (const name of ['src','brand','people','quotes','trends','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+    for (const name of ['src','brand','people','quotes','trends','videos','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
     for (const name of ['astro.config.mjs','tsconfig.json','package.json']) fs.copyFileSync(path.join(root,name),path.join(temp,name));
     for (const name of ['node_modules','public']) fs.symlinkSync(path.join(root,name),path.join(temp,name),'dir');
     const build = () => spawnSync(process.execPath, [path.join(root,'node_modules/astro/bin/astro.mjs'),'build'],{cwd:temp,encoding:'utf8',timeout:15000,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1'}});
@@ -68,7 +68,7 @@ test('the blog appears only when an article is visible: samples are development/
   const root = process.cwd();
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mcc-visibility-'));
   try {
-    for (const name of ['src','brand','people','quotes','trends','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+    for (const name of ['src','brand','people','quotes','trends','videos','music','projects','documents','docs']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
     for (const name of ['astro.config.mjs','tsconfig.json','package.json']) fs.copyFileSync(path.join(root,name),path.join(temp,name));
     for (const name of ['node_modules','public']) fs.symlinkSync(path.join(root,name),path.join(temp,name),'dir');
     // Start from samples and fixtures only, so real published articles don't affect the "no real article" case.

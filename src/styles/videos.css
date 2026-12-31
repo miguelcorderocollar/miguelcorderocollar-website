@@ -1,0 +1,42 @@
+/* Videos: the newest one large with its words beside it, the rest two to a row. */
+.play-form { display: block; width: 100%; aspect-ratio: 1; }
+@media (prefers-reduced-motion: no-preference) { .play-form { animation: opener-word 1400ms ease-out both; } }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mcc-space-7) var(--mcc-space-6); padding-top: var(--mcc-space-7); }
+.video { min-width: 0; }
+.video:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--mcc-space-5) var(--mcc-space-6); padding-bottom: var(--mcc-space-7); border-bottom: 1px solid var(--mcc-rule); }
+.video-words { margin-top: var(--mcc-space-4); }
+.video:first-child .video-words { margin-top: 0; }
+.video-meta { display: flex; flex-wrap: wrap; gap: var(--mcc-space-1) var(--mcc-space-4); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.video h2 { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); line-height: var(--mcc-leading-snug); }
+.video:first-child h2 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: var(--mcc-tracking-tight); line-height: 1.15; }
+.video-note { max-width: 56ch; margin-top: var(--mcc-space-3); font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); }
+.video-links { display: flex; flex-wrap: wrap; gap: 0 var(--mcc-space-5); margin-top: var(--mcc-space-2); font-size: var(--mcc-size-small); }
+.video-links a, .video-status a { display: inline-block; padding-block: var(--mcc-space-2); text-decoration-color: var(--mcc-accent); text-underline-offset: 4px; }
+
+/* The player: the picture, then the controls in one ruled row, as on the Music player. */
+site-video { display: block; container-type: inline-size; }
+.video-stage { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--mcc-rule); background: #000; overflow: hidden; }
+.video-stage iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.video-cover { position: absolute; inset: 0; z-index: 1; }
+.video-cover img { width: 100%; height: 100%; object-fit: cover; }
+.video-cover:focus-visible { outline-offset: -2px; }
+.video-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; gap: var(--mcc-space-4); align-items: center; padding-right: var(--mcc-space-4); border: 1px solid var(--mcc-rule); border-top: 0; }
+.video-stage:has(.video-cover:hover) + .video-bar .mcc-player-play { background: var(--mcc-accent); color: #000; }
+.video-buttons { display: flex; gap: var(--mcc-space-2); }
+/* A row of dots that turns orange as the video plays. */
+.video-seek { position: relative; height: 48px; color: var(--mcc-rule-strong); }
+.video-seek::before, .video-seek::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, currentColor 1.8px, transparent 2.3px) 0 50% / 6px 6px repeat-x; }
+.video-seek::after { color: var(--mcc-accent); clip-path: inset(0 calc(100% - var(--position, 0) * 100%) 0 0); }
+.video-seek input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.video-seek input:disabled { cursor: default; }
+.video-seek:has(input:focus-visible) { outline: var(--mcc-focus); }
+.video-status:not(:empty) { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+@container (max-width: 520px) {
+  .video-bar { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 var(--mcc-space-3); padding-right: var(--mcc-space-3); }
+  .video-seek { grid-column: 1 / -1; grid-row: 2; height: 40px; margin-left: var(--mcc-space-3); }
+}
+site-video:fullscreen { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #000; color: var(--mcc-ink); }
+site-video:fullscreen .video-stage { aspect-ratio: auto; border: 0; }
+
+@media (max-width: 900px) { .video:first-child { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .videos { grid-template-columns: minmax(0, 1fr); padding-top: var(--mcc-space-6); } }

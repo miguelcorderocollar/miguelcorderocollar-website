@@ -13,6 +13,7 @@ export const SECTION_CARDS: Record<string, Card> = {
   people: { title: 'People', text: 'The public figures who shaped how I think and work.', footer: 'miguelcorderocollar.com/people', art: 'ring' },
   trends: { title: 'Trends', text: 'When I got interested in something, and when everyone else did.', footer: 'miguelcorderocollar.com/trends', art: 'cone' },
   quotes: { title: 'Quotes', text: 'Lines I keep coming back to.', footer: 'miguelcorderocollar.com/quotes', art: 'diamond' },
+  videos: { title: 'Videos', text: 'Short films about things I make.', footer: 'miguelcorderocollar.com/videos', art: 'play' },
   music: { title: 'Music', text: 'Songs I love, put together in new ways.', footer: 'miguelcorderocollar.com/music', art: 'mix' },
   brand: { title: 'Brand', text: 'My logo, portrait and banners, ready to download.', footer: 'miguelcorderocollar.com/brand', art: 'cylinder' },
 };

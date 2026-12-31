@@ -1,0 +1,60 @@
+{
+  "updated": "2026-12-31",
+  "videos": [
+    {
+      "id": "norte",
+      "youtube": "lpwBz4ERdMs",
+      "title": "Norte: answer your AI agents from your phone",
+      "type": "film",
+      "channel": "personal",
+      "date": "2026-12-31",
+      "duration": 75,
+      "note": "Coding agents stop to ask things, and the question sits in a terminal until you find it. Norte brings it to your phone.",
+      "link": { "label": "Code and setup", "url": "https://github.com/miguelcorderocollar/norte" }
+    },
+    {
+      "id": "design-system",
+      "youtube": "KEcq7lAySOo",
+      "title": "My design system: constraints are beautiful",
+      "type": "film",
+      "channel": "personal",
+      "date": "2026-12-27",
+      "duration": 76,
+      "note": "My design system, told by the one thing in it that has colour: an orange pixel.",
+      "link": { "label": "See the design system", "url": "https://style.miguelcorderocollar.com" }
+    },
+    {
+      "id": "wordcount",
+      "youtube": "481Gqg8G6FQ",
+      "title": "Wordcount: how many English words do you know?",
+      "type": "film",
+      "channel": "personal",
+      "date": "2026-12-23",
+      "duration": 40,
+      "note": "A free test that estimates your vocabulary from 24 words, in about 3 minutes.",
+      "link": { "label": "Take the test", "url": "https://wordcount.miguelcorderocollar.com" }
+    },
+    {
+      "id": "mpv-theming",
+      "youtube": "e2-Wx6gqkxk",
+      "title": "Theme-aware mpv controls for Omarchy",
+      "type": "film",
+      "channel": "personal",
+      "date": "2026-11-03",
+      "duration": 28,
+      "note": "A proposal for Omarchy: video player controls that follow the desktop theme.",
+      "link": { "label": "See the pull request", "url": "https://github.com/omacom/omarchy/pull/15467" }
+    },
+    {
+      "id": "omatinta",
+      "youtube": "XRjEWeYvvDM",
+      "title": "Omatinta: AI wallpapers for your Omarchy themes",
+      "type": "film",
+      "channel": "personal",
+      "date": "2026-11-03",
+      "duration": 36,
+      "note": "Turn your own images into wallpapers that match your themes.",
+      "link": { "label": "Source code", "url": "https://github.com/miguelcorderocollar/omatinta" }
+    }
+  ]
+}
