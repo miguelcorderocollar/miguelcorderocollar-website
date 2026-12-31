@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Bakes the valley of the Niebla article (ValleyLayers.astro) into src/data/niebla-valley.json.
+"""Bakes the valley of the Niebla article (ValleyLayers.astro) into src/data/niebla-valley.json, and the
+points for turning it (valley-turn.ts) into src/data/niebla-valley-3d.json.
 
 Usage: python3 scripts/build_niebla_valley.py <folder>
 
@@ -8,7 +9,8 @@ The folder holds two files exported from the private Niebla repository, which ar
   valley.json  in local metres, x east and y north: `buildings` (Catastro), `roads` and `water`
                (OpenStreetMap, ODbL), `trees` (found in the IGN aerial photo) and `places`
 
-Only drawing coordinates are written, in half pixels of a 720 px wide picture.
+The first file has only drawing coordinates, in half pixels of a 720 px wide picture. The second is in
+metres from the corner of the valley, y north, and never says where that corner is.
 """
 import gzip
 import json
@@ -19,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).resolve().parent.parent / "src/data/niebla-valley.json"
+OUT_3D = OUT.with_name("niebla-valley-3d.json")
 
 # The view: orthographic, towards compass 112 degrees and 30 degrees above the horizon.
 AZIMUTH, ELEVATION, EXAGGERATION = math.radians(112), math.radians(30), 1.1
@@ -29,6 +32,7 @@ AHEAD = (math.sin(AZIMUTH), math.cos(AZIMUTH))
 SCALE = WIDTH / SPAN
 CELL = 5  # metres between heights
 STEP, REACH = 10, 3100  # the horizon buffer walks from near to far, in metres
+CELL_3D, TREE_UNIT = 25, 5  # metres between heights, and the grid trees snap to, when it turns
 ROW, DOT = 70, 30  # metres between rows of ground dots, and between the dots of a row
 
 
@@ -137,6 +141,26 @@ def main(folder: Path) -> None:
         "source": "Baked by scripts/build_niebla_valley.py. Heights: IGN MDT05 and LiDAR, CC BY 4.0. Buildings: Catastro. Roads and water: OpenStreetMap contributors, ODbL.",
         "places": places, "paths": paths,
     }, ensure_ascii=False, indent=1) + "\n")
+
+    def deltas(values, stride=1):
+        return [int(v if i < stride else v - values[i - stride]) for i, v in enumerate(values)]
+
+    def flat(points):
+        return [round(float(v)) for point in points for v in point]
+
+    grid = np.rint(ground(*np.meshgrid(np.arange(0, east + 1, CELL_3D), np.arange(0, north + 1, CELL_3D)))).astype(int)
+    snapped = sorted({(round(t[0] / TREE_UNIT), round(t[1] / TREE_UNIT)) for t in data["trees"]}, key=lambda t: (t[1], t[0]))
+    tracks = lambda lines: [deltas(flat(simplify([tuple(p) for p in line["p"]], 3)), 2) for line in lines]
+    OUT_3D.write_text(json.dumps({
+        "source": "Baked by scripts/build_niebla_valley.py, from the same data as niebla-valley.json. Numbers are differences from the one before.",
+        "view": {"azimuth": AZIMUTH, "elevation": ELEVATION, "exaggeration": EXAGGERATION, "centre": CENTRE, "scale": SCALE, "middle": CENTRE_Y + 4},
+        "size": [east, north], "cell": CELL_3D, "columns": grid.shape[1], "treeUnit": TREE_UNIT,
+        "places": {name: flat([place]) for name, place in data["places"].items()},
+        "houses": deltas(flat([np.mean(outline[:-1], 0) for outline in data["buildings"]]), 2),
+        "water": tracks(data["water"]), "roads": tracks(data["roads"]),
+        "trees": deltas(flat(snapped), 2), "heights": deltas(grid.ravel().tolist()),
+    }, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"{OUT_3D.name}: {len(gzip.compress(OUT_3D.read_bytes(), 9)) / 1024:.1f} KB gzipped, {len(snapped)} trees")
     print(f"{len(dots)} ground dots, {len(trees)} tree dots, {len(houses)} house dots")
     for name, path in paths.items():
         print(f"{name:7} {len(path) / 1024:6.1f} KB, {len(gzip.compress(path.encode(), 9)) / 1024:5.1f} KB gzipped")

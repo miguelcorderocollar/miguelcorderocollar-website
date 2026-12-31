@@ -91,13 +91,15 @@ Save three files in `public/images/blog/`: `stamp.avif` and `stamp.webp` (large)
 
 `src/components/ValleyLayers.astro` draws the valley of the Niebla article in dots, seen from the west: ground, roads and water, buildings, and trees. The layers arrive once, and four buttons show the valley up to a layer. The drawing is one SVG with five paths, baked into `src/data/niebla-valley.json`. Phones show a crop of the same drawing, made with CSS.
 
-To bake it again, export `core.npy` (heights every 5 m) and `valley.json` (buildings, roads, water, trees and places in local metres) from the private Niebla repository into a folder, then run this (it needs NumPy):
+Dragging the picture, or the arrow keys, turns it. `src/scripts/valley-turn.ts` then draws the same layers on a canvas from `src/data/niebla-valley-3d.json` (about 40 KB gzipped, loaded when the picture comes into view). It starts from the baked view and reads colours, sizes and visible layers from the SVG's CSS. After a click or a drag the wheel zooms until the pointer leaves; before that it scrolls the page. A trackpad pinch and the + and - keys also zoom. On touch, sideways drags turn it and vertical ones scroll the page.
+
+To bake it again, export `core.npy` (heights every 5 m) and `valley.json` (buildings, roads, water, trees and places in local metres) from the private Niebla repository into a folder, then run this, which writes both files (it needs NumPy):
 
 ```bash
 python3 scripts/build_niebla_valley.py <folder>
 ```
 
-The view and the spacing of the dots are constants at the top of the script. Do not commit the two input files or any real-world coordinates. Heights are IGN MDT05 and LiDAR (CC BY 4.0), buildings are from Catastro, and roads and water are © OpenStreetMap contributors (ODbL), so the credit under the picture must stay. The label says 272 buildings because some of the 290 outlines belong to the same building; the drawing has one dot per outline.
+The 3D file is in metres from the corner of the valley and must never say where that corner is. The view and the spacing of the dots are constants at the top of the script. Do not commit the two input files or any real-world coordinates. Heights are IGN MDT05 and LiDAR (CC BY 4.0), buildings are from Catastro, and roads and water are © OpenStreetMap contributors (ODbL), so the credit under the picture must stay. The label says 272 buildings because some of the 290 outlines belong to the same building; the drawing has one dot per outline.
 
 ## Progress hill
 

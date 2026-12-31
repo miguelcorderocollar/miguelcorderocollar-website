@@ -1,6 +1,7 @@
 ---
 // The valley of Niebla drawn from the map data the game starts from, one layer at a time. The drawing is baked by scripts/build_niebla_valley.py.
 // The layers arrive once when it comes into view, and each button shows the valley up to its layer. Without JavaScript it is the finished picture.
+// Dragging it swaps the drawing for a canvas that turns: src/scripts/valley-turn.ts.
 import valley from '../data/niebla-valley.json';
 const layers = ['Heights', 'Roads and water', '272 buildings', '14,666 trees'];
 const view = { width: 720, height: 488, top: -4 };
@@ -10,8 +11,8 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
 ---
 <figure class="valley">
   <valley-layers>
-    <div class="valley__frame" role="img" aria-label="The valley drawn in dots from map data, seen from the west: mountains, roads, the river, and the houses of Xedré, Piedrafita and Xalón, with La Penona above.">
-      <div class="valley__picture">
+    <div class="valley__frame">
+      <div class="valley__picture" role="img" aria-label="The valley drawn in dots from map data, seen from the west: mountains, roads, the river, and the houses of Xedré, Piedrafita and Xalón, with La Penona above.">
         <svg viewBox={`0 ${view.top} ${view.width} ${view.height}`} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <g transform="scale(.5)">
             <path class="valley__ground" d={valley.paths.ground} />
@@ -22,12 +23,12 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
           </g>
           <path class="valley__pins" d={pins.map(pin => `M${pin.x} ${pin.y}v-${pin.up}`).join('')} />
         </svg>
-        {pins.map(pin => <span class:list={['valley__name', { 'is-left': pin.side === 'left', 'is-left-on-phone': pin.name === 'La Penona' }]} style={`left:${(pin.x / view.width * 100).toFixed(2)}%;top:${((pin.y - pin.up - view.top) / view.height * 100).toFixed(2)}%`} aria-hidden="true">{pin.name}</span>)}
+        {pins.map(pin => <span class:list={['valley__name', { 'is-left': pin.side === 'left', 'is-left-on-phone': pin.name === 'La Penona' }]} style={`left:${(pin.x / view.width * 100).toFixed(2)}%;top:${((pin.y - pin.up - view.top) / view.height * 100).toFixed(2)}%`} data-up={pin.up} aria-hidden="true">{pin.name}</span>)}
       </div>
     </div>
     <div class="valley__layers">{layers.map(layer => <span>{layer}</span>)}</div>
   </valley-layers>
-  <figcaption>Data: IGN, Catastro and © OpenStreetMap contributors.</figcaption>
+  <figcaption><span class="valley__hint" hidden>Drag to turn it<span class="valley__wheel">, then scroll to zoom</span>. </span>Data: IGN, Catastro and © OpenStreetMap contributors.</figcaption>
 </figure>
 
 <script>
@@ -49,15 +50,24 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
         label.replaceWith(button);
         return button;
       });
+      const frame = this.querySelector('.valley__frame')!;
+      const near = new IntersectionObserver(async entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        near.disconnect();
+        const { turnable } = await import('../scripts/valley-turn');
+        turnable(this, () => { if (this.#timers.length || !this.dataset.upTo) { this.#stop(); this.#show(this.#buttons.length); } });
+        this.parentElement!.querySelector<HTMLElement>('.valley__hint')!.hidden = false;
+      });
+      near.observe(frame);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return this.#show(this.#buttons.length);
       this.#watch = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         this.#stop();
         this.classList.add('is-arriving');
         this.#buttons.forEach((_, i) => this.#timers.push(window.setTimeout(() => this.#show(i + 1), i * 900)));
-        this.#timers.push(window.setTimeout(() => this.classList.remove('is-arriving'), this.#buttons.length * 900));
+        this.#timers.push(window.setTimeout(() => this.#stop(), this.#buttons.length * 900));
       }, { threshold: .5 });
-      this.#watch.observe(this.querySelector('.valley__frame')!);
+      this.#watch.observe(frame);
     }
     disconnectedCallback() { this.#stop(); }
 
@@ -82,7 +92,7 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
 
 <style is:global>
   valley-layers { display: block; --dot: 1; }
-  .valley__frame { overflow: hidden; }
+  .valley__frame { position: relative; overflow: hidden; }
   .valley__picture { position: relative; }
   .valley__picture svg { display: block; width: 100%; height: auto; }
   /* The dots are drawn at half scale, so these widths are twice what is seen. */
@@ -94,6 +104,14 @@ const pins = ([['Xalón', 40, 'right'], ['Piedrafita', 46, 'left'], ['Xedré', 7
   .valley__pins { stroke-width: 1px; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
   .valley__name { position: absolute; margin: -4px 0 0 6px; font-size: 13px; line-height: 17px; white-space: nowrap; color: var(--mcc-ink); -webkit-text-stroke: 5px var(--mcc-paper); paint-order: stroke fill; }
   .valley__name.is-left { transform: translateX(-100%); margin-left: -6px; }
+
+  .valley__name { z-index: 1; pointer-events: none; }
+  /* Sideways drags turn the valley; up and down still scrolls the page on a phone. */
+  .valley__turn { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; }
+  .valley__turn:active { cursor: grabbing; }
+  .valley__turn:focus-visible { outline: 2px solid var(--mcc-ink); outline-offset: -2px; }
+  @media (hover: none) { .valley__wheel { display: none; } }
+  .is-turned .valley__picture svg { visibility: hidden; }
 
   .valley__layers { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; font-size: .875rem; line-height: 1.4; }
   .valley__layers > * { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-top: 1px solid var(--mcc-rule); background: none; color: var(--mcc-muted); text-align: left; }
