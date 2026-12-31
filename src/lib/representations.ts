@@ -31,8 +31,8 @@ const trendsMd = blocks(['# Trends', '', 'Personal interests alongside Google Tr
   s.aboutMarkdown || '', '', s.contextMarkdown || '', '',
   `Snapshot series (${s.series.interval}, starting ${s.series.start}, relative values 0–100): ${s.series.values.join(', ')}.`, '',
 ])]);
-const videosMd = blocks(['# Videos', '', 'Short films by Miguel Cordero Collar about the things he makes, on YouTube.', '', `Updated: ${videosData.updated}`, '', `Source data: [JSON](${base}/videos/videos-data.json)`, '', ...videos.flatMap(v => [
-  `## ${v.title}`, '', `**${v.typeLabel}** · ${clock(v.duration)} · ${v.date}`, '', v.note, '', `- [Watch on YouTube](${v.watch})`, `- [${v.link.label}](${v.link.url})`, '',
+const videosMd = blocks(['# Videos', '', 'Videos by Miguel Cordero Collar, on YouTube: the things he makes, and older music videos cut from films. Those songs and films belong to their owners.', '', `Updated: ${videosData.updated}`, '', `Source data: [JSON](${base}/videos/videos-data.json)`, '', ...videos.flatMap(v => [
+  `## ${v.title}`, '', `**${v.categoryLabel}** · ${clock(v.duration)} · ${v.date}`, '', v.note, '', ...(v.context ? [v.context, ''] : []), `- [Watch on YouTube](${v.watch})`, ...v.links.map(l => `- [${l.label}](${new URL(l.url, base)})`), '',
 ])]);
 const musicMd = blocks(['# Music', '', 'Mixes and mashups Miguel Cordero Collar makes with AI. The original songs belong to their owners.', '', `Updated: ${music.updated}`, '', `Source data: [JSON](${base}/music/music-data.json)`, '', ...pieces.flatMap(p => [
   `## ${p.title}`, '', `**${p.typeLabel}** · ${clock(p.track.duration)} · ${p.date} · ${p.track.by}`, '', p.note, '', 'Original songs:', '', ...p.songs.map(s => `- ${s.title}, ${s.artist}`), '',

@@ -75,10 +75,11 @@ test('music credits every original song, and audio from /work/ never reaches a b
 test('every video has its own cover, and the page asks nothing of YouTube before play', () => {
   const html = read('videos/index.html'), { videos } = JSON.parse(fs.readFileSync('videos/videos-data.json', 'utf8'));
   assert.equal([...html.matchAll(/<site-video/g)].length, videos.length);
-  for (const { id, youtube } of videos) {
+  for (const { id, youtube, category } of videos) {
+    assert.ok(html.includes(`data-filter="${category}"`), `${id} has a tab`);
     assert.ok(html.includes(`id="${id}"`), id);
     assert.ok(html.includes(`class="video-cover" href="https://youtu.be/${youtube}"`), id);
-    for (const type of ['avif', 'webp']) assert.ok(fs.existsSync(path.join(out, `images/videos/${id}.${type}`)), `${id}.${type}`);
+    for (const file of [`${id}.avif`, `${id}.webp`, `${id}-640.avif`, `${id}-640.webp`]) assert.ok(fs.existsSync(path.join(out, 'images/videos', file)), file);
   }
   assert.doesNotMatch(html, /<iframe|(?:src|srcset)="https?:\/\/[^"]*(?:youtube|ytimg)/);
 });

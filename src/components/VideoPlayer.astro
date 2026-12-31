@@ -1,21 +1,19 @@
 ---
 // A YouTube video behind our own cover and controls. Nothing is asked of YouTube until the visitor presses play.
 // Without JavaScript the cover is a link to the video. `id` is the video's id in videos/videos-data.json.
+import VideoCover from './VideoCover.astro';
 import { clock } from '../lib/dots';
 import { videos } from '../lib/videos';
 import '../styles/video-player.css';
-interface Props { id: string; eager?: boolean }
-const { id, eager = false } = Astro.props;
+interface Props { id: string }
+const { id } = Astro.props;
 const video = videos.find(video => video.id === id);
 if (!video) throw new Error(`There is no video "${id}" in videos/videos-data.json.`);
 ---
 <site-video data-youtube={video.youtube} data-name={video.title} data-duration={video.duration}>
   <div class="video-stage">
     <a class="video-cover" href={video.watch} aria-label={`Play ${video.title}`}>
-      <picture>
-        <source srcset={`${video.cover}.avif`} type="image/avif" />
-        <img src={`${video.cover}.webp`} width="1280" height="720" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-      </picture>
+      <VideoCover cover={video.cover} sizes="(max-width: 760px) 100vw, 1100px" />
     </a>
   </div>
   <div class="video-bar js-only" role="group" aria-label={`Controls: ${video.title}`}>

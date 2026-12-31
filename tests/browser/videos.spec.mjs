@@ -14,29 +14,46 @@ const api = `window.YT = { PlayerState: { ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFE
   getIframe() { return this.frame; } destroy() { this.frame.remove(); }
 } }; window.onYouTubeIframeAPIReady();`;
 
-test('a video asks nothing of YouTube until play, then follows our controls and returns to its cover', async ({ page }) => {
+test('a video asks nothing of YouTube until play, opens large, and stops when its dialog closes', async ({ page }) => {
   const asked = [];
   await page.route(/youtube|ytimg/, route => { asked.push(route.request().url()); return route.fulfill({ contentType: 'text/javascript', body: api }); });
   await page.goto('/videos/');
   await page.waitForLoadState('networkidle');
   expect(asked).toEqual([]);
 
-  const first = page.locator('site-video').first(), second = page.locator('site-video').nth(1);
-  await first.locator('.video-cover').click();
-  await expect(first).toHaveAttribute('data-playing', '');
-  await expect(first.locator('.video-cover')).toBeHidden();
-  await first.getByRole('slider').press('ArrowRight');
-  await expect(first.locator('.mcc-player-time')).toContainText('0:01 /');
-  await first.getByRole('button', { name: 'Mute' }).click();
+  const dialog = page.locator('#video-dialog'), video = dialog.locator('site-video'), cover = page.locator('#norte .video-open');
+  await cover.click();
+  await expect(video).toHaveAttribute('data-playing', '');
+  await expect(dialog.getByRole('heading')).toContainText('Norte');
+  await expect(video.locator('.video-cover')).toBeHidden();
+  await video.getByRole('slider').press('ArrowRight');
+  await expect(video.locator('.mcc-player-time')).toContainText('0:01 /');
+  await video.getByRole('button', { name: 'Mute' }).click();
   expect(await page.evaluate(() => window.players[0].muted)).toBe(true);
+  await page.evaluate(() => window.players[0].state(0));
+  await expect(video.locator('.video-cover'), 'The cover returns at the end').toBeVisible();
+  await expect(video.locator('iframe')).toHaveCount(0);
 
-  await second.getByRole('button', { name: /^Play/ }).click();
-  await expect(second).toHaveAttribute('data-playing', '');
-  await expect(first, 'Only one video plays at a time').not.toHaveAttribute('data-playing', '');
+  await video.getByRole('button', { name: /^Play/ }).click();
+  await expect(video.locator('iframe')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(cover).toBeFocused();
+});
 
-  await page.evaluate(() => window.players[1].state(0));
-  await expect(second.locator('.video-cover')).toBeVisible();
-  await expect(second.locator('iframe')).toHaveCount(0);
+test('tabs show one kind of video, and Info opens its words and links', async ({ page }) => {
+  await page.goto('/videos/');
+  const shown = page.locator('.video:visible'), all = await shown.count();
+  await page.getByRole('button', { name: 'Niebla', exact: true }).click();
+  expect(await shown.count()).toBeLessThan(all);
+  for (const card of await shown.all()) await expect(card).toHaveAttribute('data-category', 'niebla');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(shown).toHaveCount(all);
+  await page.locator('#niebla-trailer [data-info]').click();
+  const dialog = page.locator('#about-dialog');
+  await expect(dialog.getByRole('heading')).toContainText('Niebla');
+  await expect(dialog.getByRole('link', { name: 'Play for free' })).toBeVisible();
 });
 
 test('the same player works inside an article', async ({ page }) => {
@@ -55,7 +72,7 @@ test('the same player works inside an article', async ({ page }) => {
 test('a player that never answers gives way to a link', async ({ page }) => {
   await page.clock.install();
   await page.route(/youtube/, route => route.fulfill({ contentType: 'text/javascript', body: 'window.YT = { Player: class { destroy() {} } }; window.onYouTubeIframeAPIReady();' }));
-  await page.goto('/videos/');
+  await page.goto('/blog/sample-post/');
   const video = page.locator('site-video').first();
   await video.locator('.video-cover').click();
   await expect(video.locator('.mcc-player-time')).toHaveText('Loading…');
@@ -66,7 +83,7 @@ test('a player that never answers gives way to a link', async ({ page }) => {
 
 test('when YouTube cannot be reached the visitor gets a link', async ({ page }) => {
   await page.route(/youtube/, route => route.abort());
-  await page.goto('/videos/');
+  await page.goto('/blog/sample-post/');
   await page.locator('.video-cover').first().click();
   await expect(page.locator('.video-status').first().getByRole('link')).toHaveAttribute('href', /youtu\.be/);
   await expect(page.locator('.video-cover').first()).toBeVisible();

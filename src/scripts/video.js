@@ -35,7 +35,7 @@ class SiteVideo extends HTMLElement {
       this.button.focus({ preventScroll: true });
       this.#start();
     });
-    this.button.addEventListener('click', () => this.#ready ? this.#playing ? this.#player.pauseVideo() : this.#player.playVideo() : this.#start());
+    this.button.addEventListener('click', () => this.#playing ? this.#player.pauseVideo() : this.play());
     // The picture follows while dragging; YouTube fetches the new place when the drag ends.
     this.seek.addEventListener('input', () => { this.#held = Infinity; this.#player.seekTo(Number(this.seek.value), false); this.#show(Number(this.seek.value)); });
     this.seek.addEventListener('change', () => { this.#held = performance.now() + 600; this.#player.seekTo(Number(this.seek.value), true); });
@@ -54,6 +54,9 @@ class SiteVideo extends HTMLElement {
     document.removeEventListener('fullscreenchange', this.#fullChanged);
     this.#reset();
   }
+
+  /** Starts the video. Call it from a click, or the browser may refuse to play with sound. */
+  play() { if (this.#ready) this.#player.playVideo(); else this.#start(); }
 
   async #start() {
     if (this.#loading) return;

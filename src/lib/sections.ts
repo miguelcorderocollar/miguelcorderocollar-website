@@ -13,6 +13,6 @@ export const deeperSections: Section[] = [
   { href: '/trends/', name: 'Trends', text: 'Ideas I’m following, and when I first noticed them.', form: 'cone' },
   { href: '/people/', name: 'People', text: 'Public figures who have shaped how I think and work.', form: 'ring' },
   { href: '/quotes/', name: 'Quotes', text: 'Lines I return to, browsed or left to chance.', form: 'diamond' },
-  { href: '/videos/', name: 'Videos', text: 'Short films about things I make.' },
+  { href: '/videos/', name: 'Videos', text: 'Things I make, and music videos I used to cut.' },
   { href: '/music/', name: 'Music', text: 'Mixes and mashups, made with AI.' },
 ];

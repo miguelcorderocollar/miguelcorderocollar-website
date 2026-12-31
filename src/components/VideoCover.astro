@@ -1,0 +1,10 @@
+---
+// The cover of a video: our own file, small or large as the place needs. `sizes` is the usual <img> attribute.
+interface Props { cover: string; sizes: string; eager?: boolean }
+const { cover, sizes, eager = false } = Astro.props;
+const set = (type: string) => `${cover}-640.${type} 640w, ${cover}.${type} 1280w`;
+---
+<picture>
+  <source srcset={set('avif')} sizes={sizes} type="image/avif" />
+  <img src={`${cover}.webp`} srcset={set('webp')} sizes={sizes} width="1280" height="720" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</picture>

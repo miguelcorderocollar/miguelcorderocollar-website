@@ -1,13 +1,18 @@
 # Videos
 
-`/videos/` plays Miguel's YouTube videos behind our own cover and controls. Adding one is a content-only change:
+`/videos/` shows small covers in rows, newest first, with tabs. Each has its title, its date and an Info button; the cover opens the video large. Adding one is a content-only change:
 
-1. Add the video to `videos/videos-data.json`: `id`, `youtube` (the id in its address), `title`, `type`, `channel`, `date`, `duration` in seconds, a short `note`, and one `link` to the thing it shows. The page lists the newest first and gives that one the most room. Set `updated` to today.
-2. Run `python3 scripts/build_video_posters.py`. It takes the video's thumbnail from YouTube and writes `public/images/videos/<id>.avif` and `.webp`. Pass an `id` to fetch it again after changing a thumbnail.
+1. Add the video to `videos/videos-data.json`:
+   - `id`, `youtube` (the id in its address), `title`, `category`, `date` and `duration` in seconds.
+   - `note`: one plain sentence on what it is.
+   - `context`: optional, Miguel's own reason or story behind it. Never invent one.
+   - `links`: the thing it shows, an article, a source. The YouTube link is added by itself. The list can be empty.
+   - Set `updated` to today.
+2. Run `python3 scripts/build_video_posters.py`. It takes the video's thumbnail from YouTube and writes `public/images/videos/<id>` in two sizes, as AVIF and WebP. Pass an `id` to fetch it again after changing a thumbnail. The video must be public; for one that is not yet, put its thumbnail at `images/videos/source/<id>.jpg` first.
 
-Types (`film`, `devlog`) and channels (`personal`, `niebla`) are named in `src/lib/videos.ts`. Nothing about a type or channel shows until a video uses it.
+The tabs are the categories in `src/lib/videos.ts`: `projects`, `niebla`, `animation` and `music-videos`. A tab only shows once a video uses it.
 
-The covers are designed graphics with words in them, so they are left out of the shader treatment on purpose.
+The covers show what the video looks like, often with words in them, so they are left out of the shader treatment on purpose.
 
 ## In an article
 

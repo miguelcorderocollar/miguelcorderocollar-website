@@ -13,7 +13,7 @@ Hey, I'm Miguel, an IT Innovation Project Manager at Red Bull. I build AI agents
 - [Trends](../trends/): Ideas I'm following, and when I first noticed them.
 - [People](../people/): Public figures who have shaped how I think and work.
 - [Quotes](../quotes/): Lines I return to, browsed or left to chance.
-- [Videos](../videos/): Short films about things I make.
+- [Videos](../videos/): Things I make, and music videos I used to cut.
 - [Music](../music/): Mixes and mashups, made with AI.
 
 ## Experience
