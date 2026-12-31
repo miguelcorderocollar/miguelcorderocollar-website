@@ -49,6 +49,11 @@ html:not(.has-js) .js-only { display: none !important; }
 .opener-links { display: flex; flex-wrap: wrap; gap: var(--mcc-space-2) var(--mcc-space-5); margin-top: var(--mcc-space-5); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
 .opener-art { align-self: stretch; display: grid; place-items: center; }
 .opener-art mcc-dots { width: 100%; }
+/* With only a line or two to say, the opener is as tall as its words and the form comes down with it. */
+@media (min-width: 701px) {
+  .opener--short.opener { grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 272px); min-height: 0; }
+  .opener--short .opener-copy { padding-block: var(--mcc-space-7); }
+}
 /* A page opens in order and without hurry: the form comes in first, then the words fade in where they stand, top to bottom. */
 @media (prefers-reduced-motion: no-preference) {
   /* The kit's arrival takes about 0.6 s; a slow fade over it makes the form come in more calmly. */
@@ -103,6 +108,8 @@ html:not(.has-js) .js-only { display: none !important; }
   .opener { display: block; min-height: 0; overflow: clip; }
   .opener-copy { position: relative; z-index: 1; padding-block: 216px var(--mcc-space-6); }
   .opener-art { position: absolute; top: var(--mcc-space-5); right: -48px; width: 240px; }
+  .opener--short .opener-copy { padding-top: 160px; }
+  .opener--short .opener-art { top: var(--mcc-space-4); right: -24px; width: 176px; }
   .opener-copy h1 { font-size: clamp(44px, 15vw, 64px); }
   .toolbar { align-items: stretch; }
   .toolbar-search { flex: 1 0 100%; }

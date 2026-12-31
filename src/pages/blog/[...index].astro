@@ -14,7 +14,7 @@ const count = `${String(posts.length).padStart(2, '0')} ${posts.length === 1 ? '
 ---
 <SiteLayout title="Blog | Miguel Cordero Collar" description={BLOG_DESCRIPTION} canonicalPath="/blog/" page="blog" bodyClass="blog-page">
   <Fragment slot="head"><StructuredData value={blogSchema(posts)} /></Fragment>
-  <PageOpener form="sphere" kicker="The notebook" title="Notes" period>
+  <PageOpener short form="sphere" kicker="The notebook" title="Notes" period>
     <p>On software, tools, and things worth understanding.</p>
     <p class="opener-links"><a class="blog-feed" href="/rss.xml">Follow via RSS <span aria-hidden="true">↗</span></a></p>
   </PageOpener>

@@ -1,0 +1,206 @@
+{
+  "updated": "2026-12-31",
+  "videos": [
+    {
+      "id": "niebla-trailer",
+      "youtube": "tAjy9OW9V80",
+      "title": "Niebla: trailer for a game about my childhood in Spain",
+      "category": "niebla",
+      "date": "2026-12-31",
+      "duration": 87,
+      "note": "A boy and his dog spend a year in the valley in Asturias, northern Spain, where I spent my childhood holidays.",
+      "context": "The three villages and the paths between them are real: I built them from public maps.",
+      "links": [
+        {
+          "label": "Play for free",
+          "url": "https://niebla.miguelcorderocollar.com/"
+        },
+        {
+          "label": "Trailer in Spanish",
+          "url": "https://youtu.be/0y5Xg2uD_G0"
+        }
+      ]
+    },
+    {
+      "id": "norte",
+      "youtube": "lpwBz4ERdMs",
+      "title": "Norte: answer your AI agents from your phone",
+      "category": "projects",
+      "date": "2026-12-31",
+      "duration": 75,
+      "note": "Coding agents stop to ask things, and the question sits in a terminal until you find it. Norte brings it to your phone.",
+      "context": "Norte is built this way too: the agents working on it ask me through it.",
+      "links": [
+        {
+          "label": "Code and setup",
+          "url": "https://github.com/miguelcorderocollar/norte"
+        }
+      ]
+    },
+    {
+      "id": "design-system",
+      "youtube": "KEcq7lAySOo",
+      "title": "My design system: constraints are beautiful",
+      "category": "projects",
+      "date": "2026-12-27",
+      "duration": 76,
+      "note": "My design system, told by the one thing in it that has colour: an orange pixel.",
+      "context": "I made it so that I only had to decide once. The video is made with the design system too.",
+      "links": [
+        {
+          "label": "Why I built it",
+          "url": "/blog/why-i-built-my-own-design-system/"
+        },
+        {
+          "label": "See the design system",
+          "url": "https://style.miguelcorderocollar.com"
+        }
+      ]
+    },
+    {
+      "id": "wordcount",
+      "youtube": "481Gqg8G6FQ",
+      "title": "Wordcount: how many English words do you know?",
+      "category": "projects",
+      "date": "2026-12-23",
+      "duration": 40,
+      "note": "A free test that estimates your vocabulary from 24 words, in about 3 minutes.",
+      "links": [
+        {
+          "label": "Take the test",
+          "url": "https://wordcount.miguelcorderocollar.com"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/wordcount"
+        }
+      ]
+    },
+    {
+      "id": "mpv-theming",
+      "youtube": "e2-Wx6gqkxk",
+      "title": "Theme-aware mpv controls for Omarchy",
+      "category": "projects",
+      "date": "2026-11-03",
+      "duration": 28,
+      "note": "A proposal for Omarchy: video player controls that follow the desktop theme.",
+      "links": [
+        {
+          "label": "See the pull request",
+          "url": "https://github.com/omacom/omarchy/pull/15467"
+        }
+      ]
+    },
+    {
+      "id": "omatinta",
+      "youtube": "XRjEWeYvvDM",
+      "title": "Omatinta: AI wallpapers for your Omarchy themes",
+      "category": "projects",
+      "date": "2026-11-03",
+      "duration": 36,
+      "note": "Turn your own images into wallpapers that match your themes.",
+      "links": [
+        {
+          "label": "Omarchy plugin store",
+          "url": "https://plugins.omarchy.org/plugin.html?id=mikelon797.omatinta"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/miguelcorderocollar/omatinta"
+        }
+      ]
+    },
+    {
+      "id": "this-is-the-last-time",
+      "youtube": "J3QRDaZ1MCo",
+      "title": "The National · This Is the Last Time",
+      "category": "music-videos",
+      "date": "2017-07-10",
+      "duration": 121,
+      "note": "The song, cut to scenes from Me and Earl and the Dying Girl.",
+      "links": []
+    },
+    {
+      "id": "gods-gonna-cut-you-down",
+      "youtube": "i93AtfotA9Y",
+      "title": "Johnny Cash · God’s Gonna Cut You Down",
+      "category": "music-videos",
+      "date": "2016-09-24",
+      "duration": 108,
+      "note": "The song, cut to scenes from Peaky Blinders.",
+      "context": "Sorry about the picture quality: the render went wrong.",
+      "links": []
+    },
+    {
+      "id": "cancion-para-nadie",
+      "youtube": "_O1NlBWkQsI",
+      "title": "Mikel Izal · Canción Para Nadie",
+      "category": "music-videos",
+      "date": "2016-09-12",
+      "duration": 167,
+      "note": "The song, cut to scenes from Her.",
+      "links": []
+    },
+    {
+      "id": "copenhague",
+      "youtube": "GlIe9GN3GSo",
+      "title": "Vetusta Morla · Copenhague",
+      "category": "music-videos",
+      "date": "2016-08-25",
+      "duration": 232,
+      "note": "The song, cut to scenes from Copenhagen.",
+      "links": []
+    },
+    {
+      "id": "never-change",
+      "youtube": "I54OyPqQir8",
+      "title": "Tyler Joseph · Never Change",
+      "category": "music-videos",
+      "date": "2016-07-21",
+      "duration": 185,
+      "note": "The song, cut to scenes from Mr. Nobody.",
+      "links": []
+    },
+    {
+      "id": "falling-too",
+      "youtube": "Sz82SiWIrOU",
+      "title": "Tyler Joseph · Falling Too",
+      "category": "music-videos",
+      "date": "2016-06-05",
+      "duration": 197,
+      "note": "The song, cut to scenes from Léon: The Professional.",
+      "links": []
+    },
+    {
+      "id": "rodamos",
+      "youtube": "VvsWcZvYc_o",
+      "title": "Second · Rodamos",
+      "category": "music-videos",
+      "date": "2015-09-13",
+      "duration": 120,
+      "note": "The song, cut to scenes from Rubber.",
+      "links": []
+    },
+    {
+      "id": "no-vuelvas-a-japon",
+      "youtube": "pQhnNzX54YI",
+      "title": "Carlos Sadness · No Vuelvas a Japón",
+      "category": "music-videos",
+      "date": "2015-06-17",
+      "duration": 285,
+      "note": "The song, cut to scenes from Popeye.",
+      "links": []
+    },
+    {
+      "id": "la-rage-du-peuple",
+      "youtube": "H_9r1FsphDA",
+      "title": "Keny Arkana · La Rage du Peuple",
+      "category": "music-videos",
+      "date": "2014-06-03",
+      "duration": 242,
+      "note": "The song, cut to scenes from different sources.",
+      "context": "I wrote “Por algo se empieza” under it: you have to start somewhere.",
+      "links": []
+    }
+  ]
+}

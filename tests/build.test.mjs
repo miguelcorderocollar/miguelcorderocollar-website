@@ -5,7 +5,7 @@ import path from 'node:path';
 const root = process.cwd();
 const out = path.join(root, 'dist');
 const read = file => fs.readFileSync(path.join(out, file), 'utf8');
-const pages = ['index.html', 'people/index.html', 'quotes/index.html', 'trends/index.html', 'music/index.html', 'projects/index.html', 'brand/index.html', 'shader/index.html', 'blog/index.html', 'blog/sample-post/index.html', '404.html'];
+const pages = ['index.html', 'people/index.html', 'quotes/index.html', 'trends/index.html', 'videos/index.html', 'music/index.html', 'projects/index.html', 'brand/index.html', 'shader/index.html', 'blog/index.html', 'blog/sample-post/index.html', '404.html'];
 function walk(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]); }
 
 test('all existing pages are Astro-built HTML and local links/assets resolve', () => {
@@ -33,9 +33,9 @@ test('content collections are readable in raw HTML before JavaScript runs', () =
   }
 });
 test('Markdown/JSON representations have exact file paths and stay aligned with sources', () => {
-  for (const file of ['index.md', 'people/index.md', 'quotes/index.md', 'trends/index.md', 'music/index.md','documents/Miguel-Cordero-CV.md','documents/Miguel-Cordero-Profile.md']) assert.ok(fs.statSync(path.join(out,file)).isFile(), file);
+  for (const file of ['index.md', 'people/index.md', 'quotes/index.md', 'trends/index.md', 'videos/index.md', 'music/index.md','documents/Miguel-Cordero-CV.md','documents/Miguel-Cordero-Profile.md']) assert.ok(fs.statSync(path.join(out,file)).isFile(), file);
   assert.equal(read('documents/Miguel-Cordero-CV.md'), fs.readFileSync('documents/Miguel-Cordero-CV.md','utf8'));
-  for (const section of ['people','quotes','trends','music','projects']) {
+  for (const section of ['people','quotes','trends','videos','music','projects']) {
     const name = section === 'projects' ? 'projects.json' : `${section}-data.json`;
     assert.deepEqual(JSON.parse(read(`${section}/${name}`)), JSON.parse(fs.readFileSync(`${section}/${name}`,'utf8')));
   }
@@ -72,9 +72,20 @@ test('music credits every original song, and audio from /work/ never reaches a b
   }
   for (const page of ['index.html', 'music/index.html']) assert.doesNotMatch(read(page), /src="\/work\//, page);
 });
+test('every video has its own cover, and the page asks nothing of YouTube before play', () => {
+  const html = read('videos/index.html'), { videos } = JSON.parse(fs.readFileSync('videos/videos-data.json', 'utf8'));
+  assert.equal([...html.matchAll(/<site-video/g)].length, videos.length);
+  for (const { id, youtube, category } of videos) {
+    assert.ok(html.includes(`data-filter="${category}"`), `${id} has a tab`);
+    assert.ok(html.includes(`id="${id}"`), id);
+    assert.ok(html.includes(`class="video-cover" href="https://youtu.be/${youtube}"`), id);
+    for (const file of [`${id}.avif`, `${id}.webp`, `${id}-640.avif`, `${id}-640.webp`]) assert.ok(fs.existsSync(path.join(out, 'images/videos', file)), file);
+  }
+  assert.doesNotMatch(html, /<iframe|(?:src|srcset)="https?:\/\/[^"]*(?:youtube|ytimg)/);
+});
 test('sitemap has canonical landing pages and excludes 404', () => {
   const xml = read('sitemap.xml');
-  for (const route of ['', 'projects/','people/','quotes/','trends/','music/','brand/','blog/']) assert.ok(xml.includes(`<loc>https://miguelcorderocollar.com/${route}</loc>`),route);
+  for (const route of ['', 'projects/','people/','quotes/','trends/','videos/','music/','brand/','blog/']) assert.ok(xml.includes(`<loc>https://miguelcorderocollar.com/${route}</loc>`),route);
   assert.doesNotMatch(xml, /github.io|404|\/shader\//);
 });
 test('all local stylesheet dependencies and module imports exist', () => {
@@ -178,7 +189,7 @@ test('every article has consistent canonical, social, and valid BlogPosting + br
 });
 
 test('every page has its own 1200×630 social card, and pages without one use the home card', () => {
-  const pages = ['index.html', ...['blog', 'projects', 'people', 'trends', 'quotes', 'music', 'brand'].map(name => `${name}/index.html`), ...articles()];
+  const pages = ['index.html', ...['blog', 'projects', 'people', 'trends', 'quotes', 'videos', 'music', 'brand'].map(name => `${name}/index.html`), ...articles()];
   const images = pages.map(page => {
     const html = read(page), image = new URL(meta(html, 'og:image')).pathname, bytes = fs.readFileSync(path.join(out, image));
     assert.equal(bytes.toString('latin1', 1, 4), 'PNG', page);

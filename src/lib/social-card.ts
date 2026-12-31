@@ -5,9 +5,11 @@ import path from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { hash, solid, type Shape } from 'miguel-personal-style/dots';
+import './play-shape.js';
 import mix from '../data/till-its-over.json';
 
-export type CardArt = Shape | 'forms' | 'mix' | 'mountain';
+type Form = Shape | 'play';
+export type CardArt = Form | 'forms' | 'mix' | 'mountain';
 export interface Card { title: string; text: string; footer?: string; art: CardArt }
 
 export const CARD = { width: 1200, height: 630 };
@@ -22,10 +24,10 @@ const escape = (text: string) => text.replace(/[&<>"]/g, char => `&#${char.charC
 const circle = (x: number, y: number, r: number, fill: string) => r < .4 ? '' : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${fill}"/>`;
 
 /** A kit form, held still with its orange slice a third of the way along. */
-function form(shape: Shape, left: number, top: number, side: number, cell = CELL, scan = true): string {
+function form(shape: Form, left: number, top: number, side: number, cell = CELL, scan = true): string {
   const count = Math.floor(side / cell), offset = (side - count * cell) / 2 + cell / 2;
   const env = { t: 2, w: side, h: side, cell, cols: count, rows: count, ox: offset, oy: offset, pointer: { x: null, y: null } };
-  const subject = solid({ shape, size: .46 }) as any, G = subject.geometry;
+  const subject = solid({ shape: shape as Shape, size: .46 }) as any, G = subject.geometry;
   subject.before(env);
   const half = cell / G.R * 1.05, slice = G.lo - half + (G.hi - G.lo + 2 * half) / 3;
   let out = '';

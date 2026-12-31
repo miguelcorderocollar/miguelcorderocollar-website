@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PlayForm from '../../components/PlayForm.astro';
+import VideoCover from '../../components/VideoCover.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import Dialog from '../../components/Dialog.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { formatBlogDate } from '../../lib/blog';
+import { categories, channel, updated, videos, VIDEOS_DESCRIPTION } from '../../lib/videos';
+import '../../styles/videos.css';
+const url = new URL('/videos/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#webpage`, url,
+  name: 'Videos | Miguel Cordero Collar', description: VIDEOS_DESCRIPTION, inLanguage: 'en', dateModified: updated,
+  hasPart: videos.map(video => ({
+    '@type': 'VideoObject', '@id': `${url}#${video.id}`, url: `${url}#${video.id}`, name: video.title, description: video.note,
+    uploadDate: video.date, duration: `PT${Math.floor(video.duration / 60)}M${video.duration % 60}S`,
+    thumbnailUrl: new URL(`${video.cover}.webp`, Astro.site).href, embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtube}`, sameAs: video.watch,
+  })),
+};
+const outside = (link: string) => link.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' };
+---
+<SiteLayout page="videos" title="Videos | Miguel Cordero Collar" description={VIDEOS_DESCRIPTION}>
+  <Fragment slot="head"><StructuredData value={schema} /><link rel="alternate" type="text/markdown" href={`${url}index.md`} /></Fragment>
+  <header class="opener opener--short shell">
+    <div class="opener-copy" data-opening>
+      <h1 class="mcc-text-display" id="page-title">Videos<span class="mcc-accent">.</span></h1>
+      <p>Things I make, and music videos I used to cut.</p>
+      <p class="opener-links"><a href={channel} target="_blank" rel="noopener">YouTube channel ↗</a></p>
+    </div>
+    <div class="opener-art" aria-hidden="true"><PlayForm /></div>
+  </header>
+  <main id="main-content" class="shell">
+    <div class="toolbar js-only">
+      <div class="mcc-filters" role="toolbar" aria-label="Filter videos">
+        {categories.map(({ id, label }, index) => <button type="button" class="mcc-filter" data-filter={id} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+      <input class="mcc-input videos-search" type="search" id="video-search" placeholder="Search" aria-label="Search all videos" autocomplete="off" />
+    </div>
+    <div class="videos" data-first>
+      {videos.map((video, index) => <article class="video" id={video.id} data-category={video.category} data-first={video.category === categories[0].id ? '' : undefined}>
+        <a class="video-open" href={video.watch} aria-label={`Play ${video.title}`}>
+          <VideoCover cover={video.cover} sizes="(max-width: 360px) 100vw, (max-width: 800px) 50vw, (max-width: 1100px) 33vw, 310px" eager={index < 4} />
+          <span class="video-open-mark" aria-hidden="true"></span>
+        </a>
+        <h2>{video.title}</h2>
+        <p class="video-meta"><time datetime={video.date}>{formatBlogDate(new Date(video.date))}</time><button type="button" class="mcc-text-button js-only" data-info aria-haspopup="dialog" aria-label={`About ${video.title}`}>Info</button></p>
+        <template data-player><VideoPlayer id={video.id} /></template>
+        <template data-about data-label={video.categoryLabel}>
+          <p>{video.note}</p>
+          {video.context && <p>{video.context}</p>}
+          <ul class="video-links">
+            {video.links.map(link => <li><a href={link.url} {...outside(link.url)}>{link.label} {link.url.startsWith('/') ? '→' : '↗'}</a></li>)}
+            <li><a href={video.watch} {...outside(video.watch)}>Watch on YouTube ↗</a></li>
+          </ul>
+        </template>
+        <noscript><p class="video-note">{video.note} {video.context}</p></noscript>
+      </article>)}
+      <p class="empty-state" role="status" hidden></p>
+    </div>
+    <footer class="page-end"><p class="videos-rights">The songs and films in the music videos belong to their owners.</p><a href="/">← Back to the CV</a></footer>
+  </main>
+  <Dialog id="video-dialog" label="VIDEO" labelId="video-dialog-label" title="Video" closeLabel="Close the video" contentId="video-dialog-content" contentClass="video-dialog-content" />
+  <Dialog id="about-dialog" label="VIDEO" labelId="about-dialog-label" title="About this video" closeLabel="Close" contentId="about-dialog-content" contentClass="dialog-markdown" />
+  <script>import '../../scripts/videos.js';</script>
+</SiteLayout>

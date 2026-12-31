@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Every page sits in the same shell: the masthead, the opener and the content share one column.
-const pages = ['/', '/projects/', '/trends/', '/people/', '/quotes/', '/music/', '/brand/'];
+const pages = ['/', '/projects/', '/trends/', '/people/', '/quotes/', '/videos/', '/music/', '/brand/'];
 
 for (const width of [320, 390, 845, 1440]) {
   for (const path of pages) {

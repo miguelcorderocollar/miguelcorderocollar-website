@@ -1,0 +1,12 @@
+---
+// Videos' form: the play sign in the kit's dots.
+---
+<canvas class="play-form"></canvas>
+<script>
+  import { form } from 'miguel-personal-style/dots';
+  import '../lib/play-shape.js';
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('.play-form')) {
+    const handle = form(canvas, { shape: 'play' as any, accent: 'scan', light: 'pointer', pointerTarget: document.body });
+    new MutationObserver(() => handle.refresh()).observe(document.documentElement, { attributeFilter: ['class'] });
+  }
+</script>

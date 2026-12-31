@@ -4,6 +4,7 @@ import people from '../../people/people-data.json';
 import quotes from '../../quotes/quotes-data.json';
 import trends from '../../trends/trends-data.json';
 import projects from '../../projects/projects.json';
+import videos from '../../videos/videos-data.json';
 import music from '../../music/music-data.json';
 import brand from '../../brand/settings.json';
 import profile from '../data/profile-schema.json';
@@ -12,7 +13,7 @@ const day = (date: Date) => date.toISOString().slice(0, 10);
 
 // `lastmod` is only emitted where it is verifiable: for articles (their publication or
 // explicit `updated` date), for /blog/ (the newest article change), and for pages whose source
-// data records its own date (profile schema, People, Quotes, Trends, Music, Projects review, Brand
+// data records its own date (profile schema, People, Quotes, Trends, Videos, Music, Projects review, Brand
 // approval). The Shader page has no recorded date, so it carries none. Google ignores a `lastmod`
 // that is not consistently accurate.
 const pageDates: Record<string, string | undefined> = {
@@ -21,11 +22,12 @@ const pageDates: Record<string, string | undefined> = {
   '/people/': people.updated,
   '/quotes/': quotes.updated,
   '/trends/': trends.retrievedAt,
+  '/videos/': videos.updated,
   '/music/': music.updated,
   '/brand/': brand.approvedOn,
 };
 export const GET: APIRoute = async ({ site }) => {
-  const pages = ['/', '/projects/', '/people/', '/quotes/', '/trends/', '/music/', '/brand/'];
+  const pages = ['/', '/projects/', '/people/', '/quotes/', '/trends/', '/videos/', '/music/', '/brand/'];
   // /shader/ is an internal image tool: noindex and left out of the sitemap.
   const pageLastmod = (path: string) => {
     const value = pageDates[path];
