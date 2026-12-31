@@ -1,0 +1,26 @@
+/* The video player, on the Videos page and inside articles: the picture, then the controls in one ruled row, as on the Music player. */
+site-video { display: block; container-type: inline-size; }
+.video-stage { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--mcc-rule); background: #000; overflow: hidden; }
+.video-stage iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.video-cover { position: absolute; inset: 0; z-index: 1; }
+/* Two classes, so an article's own image rules never move the cover. */
+.video-stage .video-cover img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.video-cover:focus-visible { outline-offset: -2px; }
+.video-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; gap: var(--mcc-space-4); align-items: center; padding-right: var(--mcc-space-4); border: 1px solid var(--mcc-rule); border-top: 0; }
+.video-stage:has(.video-cover:hover) + .video-bar .mcc-player-play { background: var(--mcc-accent); color: #000; }
+.video-buttons { display: flex; gap: var(--mcc-space-2); }
+/* A row of dots that turns orange as the video plays. */
+.video-seek { position: relative; height: 48px; color: var(--mcc-rule-strong); }
+.video-seek::before, .video-seek::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, currentColor 1.8px, transparent 2.3px) 0 50% / 6px 6px repeat-x; }
+.video-seek::after { color: var(--mcc-accent); clip-path: inset(0 calc(100% - var(--position, 0) * 100%) 0 0); }
+.video-seek input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.video-seek input:disabled { cursor: default; }
+.video-seek:has(input:focus-visible) { outline: var(--mcc-focus); }
+.video-status:not(:empty) { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+.video-status a { text-decoration-color: var(--mcc-accent); text-underline-offset: 4px; }
+@container (max-width: 520px) {
+  .video-bar { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 var(--mcc-space-3); padding-right: var(--mcc-space-3); }
+  .video-seek { grid-column: 1 / -1; grid-row: 2; height: 40px; margin-left: var(--mcc-space-3); }
+}
+site-video:fullscreen { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #000; color: var(--mcc-ink); }
+site-video:fullscreen .video-stage { aspect-ratio: auto; border: 0; }

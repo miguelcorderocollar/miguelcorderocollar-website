@@ -12,6 +12,5 @@ export const videos = data.videos.map(video => {
   if (!CHANNELS[video.channel]) throw new Error(`Video "${video.id}" has an unknown channel "${video.channel}".`);
   return { ...video, typeLabel: TYPES[video.type], channelUrl: CHANNELS[video.channel], watch: `https://youtu.be/${video.youtube}`, cover: `/images/videos/${video.id}` };
 }).sort((a, b) => b.date.localeCompare(a.date));
-export type Video = typeof videos[number];
 export const updated = data.updated;
 export const channel = CHANNELS.personal;

@@ -133,6 +133,9 @@ html:not(.has-js) .article-copy-md { display: none; }
 .article-prose mcc-player .mcc-player-title strong { margin: 0; font-size: 1.0625rem; }
 .article-prose mcc-player .mcc-player-note { margin-top: 12px; }
 .article-prose mcc-player .mcc-player-lane span { font-size: .8125rem; }
+/* The video player at the same reading sizes. */
+.article-prose > site-video { margin-block: 40px; }
+.article-prose site-video :is(.mcc-player-time, .video-status) { font-size: .875rem; line-height: 1.5; }
 /* Two pictures to compare, side by side. */
 .article-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .article-pair figcaption, .article-pair > p { grid-column: 1 / -1; }

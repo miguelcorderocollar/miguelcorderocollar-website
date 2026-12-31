@@ -8,6 +8,7 @@ slug: sample-post
 ---
 
 import ReadingLab from '../../components/ReadingLab.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
 
 > **Sample content.** This article is a format specimen. The numbers and examples are illustrative, so you can judge how different kinds of content read together.
 
@@ -150,6 +151,15 @@ An iframe can contain a separate HTML page or a complete tool. This one loads th
 <iframe className="article-embed" src="/shader/" title="Interactive image shader playground" loading="lazy" height="560"></iframe>
 
 [Open the shader playground on its own page](/shader/). For video or audio, we can use native media elements when there is a real, cleared media file to publish. An external player can also be embedded, but it introduces that provider's network requests. This specimen uses local content.
+
+## Show a video
+
+A video from the Videos page plays in the same player. Nothing is requested from YouTube until you press play.
+
+<figure>
+  <VideoPlayer id="norte" />
+  <figcaption>What Norte does, in 75 seconds.</figcaption>
+</figure>
 
 ## Notes and references
 

@@ -39,6 +39,19 @@ test('a video asks nothing of YouTube until play, then follows our controls and 
   await expect(second.locator('iframe')).toHaveCount(0);
 });
 
+test('the same player works inside an article', async ({ page }) => {
+  await page.route(/youtube/, route => route.fulfill({ contentType: 'text/javascript', body: api }));
+  await page.goto('/blog/sample-post/');
+  const video = page.locator('.article-prose site-video'), cover = video.locator('.video-cover');
+  await video.scrollIntoViewIfNeeded();
+  const [stage, picture] = [await video.locator('.video-stage').boundingBox(), await cover.locator('img').boundingBox()];
+  expect(Math.abs(stage.width / stage.height - 16 / 9)).toBeLessThan(.02);
+  expect(Math.abs(picture.y - stage.y), 'The cover fills the frame').toBeLessThanOrEqual(1);
+  expect(Math.abs(picture.height - stage.height)).toBeLessThanOrEqual(2);
+  await cover.click();
+  await expect(video).toHaveAttribute('data-playing', '');
+});
+
 test('a player that never answers gives way to a link', async ({ page }) => {
   await page.clock.install();
   await page.route(/youtube/, route => route.fulfill({ contentType: 'text/javascript', body: 'window.YT = { Player: class { destroy() {} } }; window.onYouTubeIframeAPIReady();' }));

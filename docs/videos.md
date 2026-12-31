@@ -9,6 +9,19 @@ Types (`film`, `devlog`) and channels (`personal`, `niebla`) are named in `src/l
 
 The covers are designed graphics with words in them, so they are left out of the shader treatment on purpose.
 
+## In an article
+
+Any video in the collection can play inside an `.mdx` article, with or without a caption:
+
+```mdx
+import VideoPlayer from '../../components/VideoPlayer.astro';
+
+<figure>
+  <VideoPlayer id="norte" />
+  <figcaption>What Norte does, in 75 seconds.</figcaption>
+</figure>
+```
+
 ## The player
 
 `src/scripts/video.js` loads YouTube's player API on the first play, never before, and from the domain that sets no cookies until then. When a video ends, the cover comes back.

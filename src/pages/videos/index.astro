@@ -30,7 +30,7 @@ const schema = {
   <main id="main-content" class="shell">
     <div class="videos">
       {videos.map((video, index) => <article class="video" id={video.id}>
-        <VideoPlayer video={video} eager={index === 0} />
+        <VideoPlayer id={video.id} eager={index === 0} />
         <div class="video-words">
           <p class="video-meta"><span>{video.typeLabel}</span><time datetime={video.date}>{formatBlogDate(new Date(video.date))}</time></p>
           <h2>{video.title}</h2>
