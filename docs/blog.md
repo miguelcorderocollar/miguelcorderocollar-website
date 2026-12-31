@@ -103,9 +103,9 @@ The 3D file is in metres from the corner of the valley and must never say where 
 
 ## Progress hill
 
-`src/components/ProgressHill.astro` draws the twelve days of making Niebla: the total lines of code at the end of each day above the dates, and the agents started that day below. Orange marks the 23rd, when anyone could play. Phones get a second drawing where one dot is 3,000 lines instead of 1,500.
+`src/components/ProgressHill.astro` draws the twelve days of making Niebla: the total lines of code at the end of each day above the dates, and the agents started that day below. Orange marks the 23rd, when anyone could play, and light orange the agents that worked on videos. Phones get a second drawing where one dot is 3,000 lines instead of 1,500.
 
-The numbers are in `src/data/niebla-progress.json` and come from the private Niebla repository: lines in its `ts`, `mjs`, `js`, `py`, `css` and `html` files at the end of each day, and agents up to version 1.0, at 07:22 on 30 December. The `aria-label` repeats some of them, so change both together.
+The numbers are in `src/data/niebla-progress.json` and come from the private Niebla repository: lines in its `ts`, `mjs`, `js`, `py`, `css` and `html` files at the end of each day, and agents up to version 1.0, at 07:22 on 30 December. Agents that worked on the website, the social profiles or the press page don't count as videos. The article repeats the totals too. The `aria-label` repeats some of them, so change both together.
 
 ## Audio player
 
