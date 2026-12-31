@@ -1,4 +1,7 @@
+import { form } from 'miguel-personal-style/dots';
+import '../lib/play-shape.js';
 import { motion, toast } from './motion.js';
+import { record } from './record.js';
 
 // Occasional disclosures animate their state; keyboard input remains immediate.
 document.querySelectorAll('main details').forEach(details => motion.bindDisclosure(details));
@@ -8,11 +11,17 @@ const name = document.getElementById('page-title');
 new IntersectionObserver(([entry]) => document.body.classList.toggle('name-away', !entry.isIntersecting)).observe(name);
 
 // The small forms stand still. One turns only while its link is hovered or focused.
+function drawn(canvas) {
+  if (canvas.dataset.form === 'record') return record(canvas, { cell: 4, gap: 0, accent: false });
+  const handle = form(canvas, { shape: canvas.dataset.form, cell: 4 });
+  new MutationObserver(() => handle.refresh()).observe(document.documentElement, { attributeFilter: ['class'] });
+  return handle;
+}
 document.querySelectorAll('.collection-link').forEach(link => {
-  const form = link.querySelector('mcc-dots');
+  const canvas = link.querySelector('canvas'), dots = canvas ? drawn(canvas) : link.querySelector('mcc-dots');
   // Hold it once it has arrived (the arrival takes about 0.6 s).
-  setTimeout(() => { if (!link.matches(':hover, :focus-visible')) form.pause(); }, 900);
-  const on = () => form.play(), off = () => form.pause();
+  setTimeout(() => { if (!link.matches(':hover, :focus-visible')) dots.pause(); }, 900);
+  const on = () => dots.play(), off = () => dots.pause();
   link.addEventListener('pointerenter', on); link.addEventListener('pointerleave', off);
   link.addEventListener('focus', on); link.addEventListener('blur', off);
 });

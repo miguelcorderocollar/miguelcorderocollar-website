@@ -6,7 +6,8 @@ const HOLE = .05, LABEL = .31, INNER = .37, OUTER = .97;
 const TURN = 60; // seconds
 const LIGHT = -.9; // where the soft shine lies; it stays put while the record turns
 
-for (const canvas of document.querySelectorAll('.record')) {
+/** Draws the record on a canvas and returns the kit's handle. `gap` is the share of each ring left quiet between songs; a small record has no room for it. `accent: false` leaves the label in plain ink. */
+export function record(canvas, { cell = 5, gap = .2, accent = true } = {}) {
   const rings = JSON.parse(canvas.dataset.rings).map(levels => levels.map(level => level / 100));
   const place = (x, y, e) => {
     const size = Math.min(e.w, e.h) / 2 - e.cell / 2, dx = (x - e.w / 2) / size, dy = (y - e.h / 2) / size;
@@ -14,7 +15,7 @@ for (const canvas of document.querySelectorAll('.record')) {
     return [Math.hypot(px, py), Math.atan2(py, px)];
   };
   const handle = dots(canvas, {
-    cell: 5,
+    cell,
     shade(x, y, e) {
       const [r, angle] = place(x, y, e);
       if (r > 1 || r < HOLE) return -1;
@@ -22,11 +23,14 @@ for (const canvas of document.querySelectorAll('.record')) {
       const shine = Math.abs(Math.cos(angle - LIGHT)) ** 6;
       const at = (r - INNER) / (OUTER - INNER) * rings.length, ring = Math.floor(at);
       // The rim, the run-out by the label and the gaps between songs carry no sound.
-      if (at < 0 || ring >= rings.length || at - ring < .2) return .14 + .12 * shine;
+      if (at < 0 || ring >= rings.length || at - ring < gap) return .14 + .12 * shine;
       const levels = rings[rings.length - 1 - ring], turn = ((angle - e.t * TAU / TURN) / TAU % 1 + 1) % 1;
       return clamp(.28 + .45 * levels[Math.floor(turn * levels.length)] + .2 * shine);
     },
-    accent: (x, y, e) => place(x, y, e)[0] < LABEL,
+    accent: accent && ((x, y, e) => place(x, y, e)[0] < LABEL),
   });
   new MutationObserver(() => handle.refresh()).observe(document.documentElement, { attributeFilter: ['class'] });
+  return handle;
 }
+
+document.querySelectorAll('.record').forEach(canvas => record(canvas));
