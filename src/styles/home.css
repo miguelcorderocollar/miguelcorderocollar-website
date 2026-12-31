@@ -52,8 +52,9 @@ html:not(.has-js) .home-mountain mcc-dots { display: none; }
 .cv-section { scroll-margin-top: var(--mcc-space-5); }
 .cv-section + .cv-section { margin-top: var(--mcc-space-8); }
 .cv-intro { max-width: 68ch; font-size: var(--mcc-size-lead); line-height: var(--mcc-leading-lead); }
-.cv-section .section-head { margin-bottom: 0; }
+.cv-section .section-head { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .cv-section > .section-head + :not(details) { margin-top: var(--mcc-space-5); }
+.cv-section > .section-head + details { margin-top: var(--mcc-space-2); }
 .cv-item:first-of-type { border-top: 0; }
 .cv-item > summary { padding: var(--mcc-space-4) var(--mcc-space-3) var(--mcc-space-4) 0; font-size: var(--mcc-size-lead); gap: var(--mcc-space-3) var(--mcc-space-4); }
 /* Small logos: images made at 96px with their own dot grid. An outline, because a border would shrink the image and blur the dots. */
