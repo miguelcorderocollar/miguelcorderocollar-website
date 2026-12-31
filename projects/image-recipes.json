@@ -12,6 +12,16 @@
     "gamma": 1,
     "cell": 7
   },
+  "icon": {
+    "size": 96,
+    "quality": 90,
+    "shader": {
+      "cell": 4,
+      "roughness": 0,
+      "grain": 0
+    }
+  },
+  "iconNote": "Homepage icons, shown at 48px. Only images with an iconCrop get one: the centred share of the source to keep, so the mark fills the square. Rendered at twice the display size with a 4px grid.",
   "normalization": "Contain, centred square canvas; inset in pixels. No cropping. Reverse-print adaptation of the existing halftone recipe with a coarser 7px dot grid for small dark thumbnails. Tuned in /shader/ with the ExtractMD logo. The coarser grid keeps individual dots visible at the 112px desktop and 64px mobile display sizes. Zero minimum dots keep dark backgrounds clear; contrast 1.1 preserves separation between a coloured logo background and its white symbol.",
   "images": [
     {
@@ -20,7 +30,8 @@
       "sourceUrl": "https://play.niebla.miguelcorderocollar.com/icon-512.png",
       "credit": "Miguel Cordero Collar, Niebla game icon",
       "sourcePage": "https://niebla.miguelcorderocollar.com/press",
-      "inset": 36
+      "inset": 36,
+      "iconCrop": 0.9
     },
     {
       "id": "extractmd",
@@ -140,7 +151,8 @@
       "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/loadglass/3b482f1fc357325324cd1b0f72df8f710ffe4731/assets/icon.svg",
       "credit": "Miguel Cordero Collar, loadglass project icon",
       "sourcePage": "https://github.com/miguelcorderocollar/loadglass/blob/3b482f1fc357325324cd1b0f72df8f710ffe4731/assets/icon.svg",
-      "inset": 36
+      "inset": 36,
+      "iconCrop": 0.84
     },
     {
       "id": "norte",
@@ -148,7 +160,8 @@
       "sourceUrl": "https://raw.githubusercontent.com/miguelcorderocollar/norte/1add99957fe8c4773819d579ee7518e0cefb39dc/design/brand/icons/icon.svg",
       "credit": "Miguel Cordero Collar, Norte project icon",
       "sourcePage": "https://github.com/miguelcorderocollar/norte/blob/1add99957fe8c4773819d579ee7518e0cefb39dc/design/brand/icons/icon.svg",
-      "inset": 36
+      "inset": 36,
+      "iconCrop": 0.7
     }
   ]
 }

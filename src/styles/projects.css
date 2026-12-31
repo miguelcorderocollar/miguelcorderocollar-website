@@ -1,6 +1,7 @@
 /* Projects: the featured list on the homepage and the full collection. */
 .project-work-note { max-width: 62ch; margin-bottom: var(--mcc-space-5); color: var(--mcc-muted); }
 .project-links { display: flex; flex-wrap: wrap; gap: var(--mcc-space-2) var(--mcc-space-5); font-size: var(--mcc-size-small); }
+.project-icon { flex: none; width: 48px; height: 48px; background: var(--mcc-surface); outline: 1px solid var(--mcc-rule); outline-offset: -1px; }
 .projects-browse { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mcc-space-3) var(--mcc-space-5); margin-top: var(--mcc-space-5); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
 
 .projects-work { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: var(--mcc-space-3) var(--mcc-space-6); align-items: baseline; padding-block: var(--mcc-space-5); border-bottom: 1px solid var(--mcc-rule); }
@@ -22,6 +23,13 @@
 .project-detail .project-detail-body p { padding: 0 0 var(--mcc-space-4); max-width: 68ch; }
 .project-aside { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--mcc-space-2); padding-top: var(--mcc-space-1); }
 
+@media (max-width: 700px) {
+  /* The type goes under the name, beside the icon. */
+  .selected-project > summary:has(.project-icon) { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 var(--mcc-space-4); }
+  .selected-project .project-icon { grid-row: span 2; }
+  .selected-project > summary:has(.project-icon) > :is(.cv-item-date, .project-status) { grid-column: 2; grid-row: 2; justify-self: start; }
+  .selected-project > summary:has(.project-icon)::after { grid-column: 3; grid-row: 1 / span 2; }
+}
 @media (max-width: 900px) {
   .project-row { grid-template-columns: 88px minmax(0, 1fr); gap: var(--mcc-space-4) var(--mcc-space-5); }
   .project-visual { width: 88px; height: 88px; }
