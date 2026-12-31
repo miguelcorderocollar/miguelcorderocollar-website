@@ -139,6 +139,7 @@ html:not(.has-js) .article-copy-md { display: none; }
 /* Two pictures to compare, side by side. */
 .article-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .article-pair figcaption, .article-pair > p { grid-column: 1 / -1; }
+@media (max-width: 480px) { .article-pair--stack { grid-template-columns: minmax(0, 1fr); } }
 .article-prose .article-pair figcaption { margin-top: 0; }
 /* A code block with a small picture beside it; the picture drops below on a phone. */
 .article-beside { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 16px; margin-block: 32px; }

@@ -1,0 +1,69 @@
+---
+// One popup for every `<a data-picture href="full picture"><img></a>` in the article. Links inside the same `data-pictures` block form a set to go through.
+// Without JavaScript, or with a modifier key, the link opens the full picture.
+---
+<dialog class="mcc-dialog picture-popup" aria-label="Picture" data-picture-popup>
+  <img alt="" decoding="async" />
+  <div class="picture-popup__bar">
+    <button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-step="-1">Previous</button>
+    <button type="button" class="mcc-button mcc-button--outline mcc-button--small" data-step="1">Next</button>
+    <span aria-live="polite"></span>
+    <form method="dialog"><button class="mcc-dialog-close" aria-label="Close the picture"></button></form>
+  </div>
+</dialog>
+
+<script>
+  import { bindDialogs, openDialog } from '../scripts/motion.js';
+  const dialog = document.querySelector<HTMLDialogElement>('[data-picture-popup]')!;
+  const picture = dialog.querySelector('img')!, count = dialog.querySelector('span')!;
+  const steps = [...dialog.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  let set: HTMLAnchorElement[] = [], at = 0;
+
+  const show = (index: number) => {
+    at = (index + set.length) % set.length;
+    const link = set[at], small = link.querySelector('img')!;
+    const ratio = Number(small.getAttribute('width')) / Number(small.getAttribute('height'));
+    dialog.style.setProperty('--ratio', String(ratio));
+    picture.alt = small.alt;
+    // The small picture is already here, so it shows until the full one has loaded.
+    picture.src = small.currentSrc || small.src;
+    if (link.href !== picture.src) {
+      const full = new Image();
+      full.src = link.href;
+      full.decode().then(() => { if (set[at] === link) picture.src = full.src; }, () => {});
+    }
+    count.textContent = set.length > 1 ? `${at + 1} / ${set.length}` : '';
+    steps.forEach(button => { button.hidden = set.length < 2; });
+  };
+
+  // Out of the article, so its text styles do not reach the popup.
+  document.body.append(dialog);
+  bindDialogs();
+  document.querySelectorAll<HTMLAnchorElement>('a[data-picture]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      set = [...(link.closest('[data-pictures]')?.querySelectorAll<HTMLAnchorElement>('a[data-picture]') ?? [link])];
+      show(set.indexOf(link));
+      openDialog(dialog);
+    });
+  });
+  steps.forEach(button => button.addEventListener('click', () => show(at + Number(button.dataset.step))));
+  dialog.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step || set.length < 2) return;
+    event.preventDefault();
+    show(at + step);
+  });
+</script>
+
+<style is:global>
+  a[data-picture] { display: block; cursor: zoom-in; }
+  a[data-picture]:focus-visible { outline: var(--mcc-focus); outline-offset: 2px; }
+  .picture-popup { width: min(100% - 24px, (100dvh - 112px) * var(--ratio, 1.78)); max-width: 1600px; padding: 0; overflow: hidden; }
+  .picture-popup > img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio, 1.78); object-fit: contain; }
+  .picture-popup__bar { display: flex; align-items: center; gap: 8px; padding: 12px; font-size: .875rem; color: var(--mcc-muted); font-variant-numeric: tabular-nums; }
+  .picture-popup__bar span { margin-left: 8px; }
+  .picture-popup__bar form { display: flex; margin: 0 0 0 auto; }
+</style>

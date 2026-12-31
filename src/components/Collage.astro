@@ -1,0 +1,21 @@
+---
+// A few pictures in one block: the first one large, the rest around it. Each opens its full version in a popup.
+// The files can live on another of Miguel's sites, so they are not copied here. Works best with 6 pictures.
+import PicturePopup from './PicturePopup.astro';
+interface Props { label: string; pictures: { src: string; full: string; alt: string }[] }
+const { label, pictures } = Astro.props;
+---
+<div class="article-collage" role="group" data-pictures aria-label={label}>
+  {pictures.map(({ src, full, alt }) => <a href={full} data-picture><img src={src} alt={alt} width="960" height="540" loading="lazy" decoding="async" /></a>)}
+</div>
+<PicturePopup />
+<style>
+  .article-collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 40px; }
+  .article-collage a:first-child { grid-area: span 2 / span 2; }
+  .article-collage img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+  @media (max-width: 640px) {
+    .article-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-collage a:first-child { grid-area: auto / span 2; }
+    .article-collage a:last-child:nth-child(even) { grid-column: 1 / -1; }
+  }
+</style>

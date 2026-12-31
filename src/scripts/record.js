@@ -33,4 +33,20 @@ export function record(canvas, { cell = 5, gap = .2, accent = true } = {}) {
   return handle;
 }
 
-document.querySelectorAll('.record').forEach(canvas => record(canvas));
+// On the Music page the record turns only while one of the players plays.
+document.querySelectorAll('.record').forEach(canvas => {
+  const handle = record(canvas), players = [...document.querySelectorAll('mcc-player')];
+  let timer;
+  const update = () => {
+    clearTimeout(timer);
+    if (players.some(player => player.hasAttribute('data-playing'))) handle.play(); else handle.pause();
+  };
+  // A paused canvas draws nothing, so it runs for a moment to arrive, and after a new size or theme.
+  const settle = wait => { handle.play(); clearTimeout(timer); timer = setTimeout(update, wait); };
+  settle(900);
+  const changes = new MutationObserver(update);
+  players.forEach(player => changes.observe(player, { attributeFilter: ['data-playing'] }));
+  let width = canvas.clientWidth;
+  new ResizeObserver(() => { if (canvas.clientWidth !== width) { width = canvas.clientWidth; settle(900); } }).observe(canvas);
+  new MutationObserver(() => settle(900)).observe(document.documentElement, { attributeFilter: ['class'] });
+});

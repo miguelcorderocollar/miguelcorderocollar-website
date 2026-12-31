@@ -1,0 +1,102 @@
+---
+title: "My childhood valley is a game now"
+description: Niebla is a free browser game about a boy, his dog and a real valley in Asturias. I made it over the holidays with AI agents.
+published: 2026-12-31
+tags:
+  - games
+  - ai
+  - personal
+card: cone
+draft: false
+slug: my-childhood-valley-is-a-game-now
+---
+
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import Collage from '../../components/Collage.astro';
+import ValleyLayers from '../../components/ValleyLayers.astro';
+import ProgressHill from '../../components/ProgressHill.astro';
+
+The first time I met Niebla, she jumped on me and knocked me to the ground. I was a small kid, she was a German shepherd, and I was scared. That was the start of a lot of walks.
+
+She lived at my grandparents', in a valley in the mountains of Asturias, where I spent my holidays. Now there's a game with her name. You're a boy with a dog and a whole year to play. It's free and it opens in the browser, with nothing to install and no account: [play Niebla](https://play.niebla.miguelcorderocollar.com/).
+
+<figure>
+  <VideoPlayer id="niebla-trailer" />
+  <figcaption>Watch it [on YouTube](https://youtu.be/tAjy9OW9V80), also [in Spanish](https://youtu.be/0y5Xg2uD_G0).</figcaption>
+</figure>
+
+There's a story that lasts four seasons, and 16 mini-games you can play from the start, plus some hidden ones you have to find. You can bring the goats home, fish for trout, ride a shovel down the snow or sit down to a game of brisca, the card game we played there. Nobody fights.
+
+## A place I know
+
+AI models have become very good at 3D, and my Twitter feed is full of cities: [Barcelona](https://x.com/ironcarbs/status/2137837840578830344), [Gijón](https://gijon3d.com/), [Zurich](https://x.com/heynmodi/status/2137875239321075992) and many more. I wanted to make a place that meant something to me. Mine has three villages, Piedrafita, Xedré and Xalón, and about 150 people. They belong to the *conceyu* of Cangas del Narcea, the municipality where I was born.
+
+I can walk around the game and know where I am at every corner, and I have memories everywhere. The fountain is there too. I used to drink from it and fetch water.
+
+I also took some liberties. This is the valley through a kid's eyes, a bit idealized. People from there recognise it anyway, even the ones who never play games, and everyone loves the trailer.
+
+<Collage label="Pictures from the game" pictures={[
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/cows.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-cows.jpg', alt: 'The boy walks up a dirt track with a stick, Niebla at his side and brown cows behind them.' },
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/evening.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-evening.jpg', alt: 'The boy sits in the grass at dusk and strokes Niebla.' },
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/leaves.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-leaves.jpg', alt: 'Niebla sits on a pile of autumn leaves.' },
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/snowman.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-snowman.jpg', alt: 'The boy and Niebla beside a snowman with a bucket on its head.' },
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/trout.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-trout.jpg', alt: 'The boy lifts a trout out of the river while Niebla watches from the water.' },
+  { src: 'https://niebla.miguelcorderocollar.com/pictures/press/moon.webp', full: 'https://niebla.miguelcorderocollar.com/kit/niebla-moon.jpg', alt: 'The boy and Niebla sit on a stone wall at night and look at the moon.' },
+]} />
+
+## From a map to a valley
+
+The game starts from public data. The heights come from Spain's [National Geographic Institute](https://www.ign.es/), the outlines of the houses from the [land registry](https://www.sedecatastro.gob.es/), and the roads and rivers from [OpenStreetMap](https://www.openstreetmap.org/). About 14,700 trees stand where an aerial photo shows one, and most of their heights were measured with a laser from a plane.
+
+<ValleyLayers />
+
+Scripts turn all that into one map in metres, and the game builds the valley from it in the browser, with [three.js](https://threejs.org/). Each house grows from its real outline, its number of floors and the year it was built. The animals, the people and the trees are 3D models that AI agents make in [Blender](https://www.blender.org/).
+
+The agents also needed a way to see what they were doing, so early on I asked for a command-line tool made for them:
+
+```sh
+# What's at this spot?
+pnpm viewer where 1032,2262
+# Three good places for a bench by the fountain
+pnpm viewer try bench fountain
+# Play the horse's game to the end and list what's wrong
+pnpm viewer review rocinante
+```
+
+There's a lot more to tell about this, and I'll do it in dev logs on [my YouTube channel](https://www.youtube.com/@MiguelCorderoDEV).
+
+## It was going to be a demo
+
+The plan was a small demo. But it went faster than I expected and looked better. AI removes a lot of the friction, and that kept me motivated until I had the full game, eleven days later.
+
+[T3 Code](/blog/why-i-really-like-t3-code/) helped a lot too. I was away from home for most of those days, but I could connect from my phone wherever I was and keep going.
+
+<ProgressHill />
+
+<figure class="article-pair article-pair--stack" data-pictures>
+  <a data-picture href="/images/blog/niebla-first-day.webp"><img src="/images/blog/niebla-first-day.webp" alt="Xedré from the air on the first day: grey blocks for houses on flat green triangles." width="1000" height="562" loading="lazy" decoding="async" /></a>
+  <a data-picture href="/images/blog/niebla-now.webp"><img src="/images/blog/niebla-now.webp" alt="The same view now: white houses with slate and tile roofs, stone walls, fields and trees." width="1000" height="562" loading="lazy" decoding="async" /></a>
+  <figcaption>Xedré on 19 December, and now.</figcaption>
+</figure>
+
+A year ago I couldn't have made this. The 3D models alone would have stopped me. Now Claude Opus 5.6 and GPT-6.3 Astra can build a dog, animate her and put her in a field, and they help with the sound and the music too.
+
+It also took a lot of tokens. I was on holiday, and Anthropic had [doubled the limits](https://www.notebookcheck.net/Anthropic-plays-Santa-with-2x-Claude-usage-and-a-limit-reset-but-there-is-a-catch.1485445.0.html) until January, so I used them.
+
+By version 1.0, 635 agents had worked on the game, its trailer and its website. On Claude alone they went through 11 billion tokens. At API prices that would have been about $5,600. The trailer and the other videos took 64 of those agents and about a billion of the tokens. With my subscription I could throw something away and ask for it again without thinking about the bill.
+
+## My part
+
+I had the idea, I decided how it should look and feel, and I kept asking for more, also when something already worked. I sent almost 900 messages, and many were about something that looked wrong. At one point Niebla's head was spinning like a turntable. The goat's cheese fell from the sky. The water from the fountain went nowhere.
+
+I also kept asking for better tools. I can't check a whole valley by hand every time something changes, so the agents can photograph any corner of the game and compare a house with the real one on Google Street View. Every so often I had one of them look at how the others worked and what was slowing them down, and then I had the tools improved. I do this in all my projects, and I even wrote a skill for it, a set of instructions that my agents follow. The idea is called [compound engineering](https://every.to/guides/compound-engineering): each piece of work should make the next one easier.
+
+Other agents often reviewed a new version before I saw it. They found many of the mistakes without me, which left me free to think about the game.
+
+## Website, trailer and the rest
+
+I wanted to do all of it, not only the game. Niebla has [a website](https://niebla.miguelcorderocollar.com/), [a press page](https://niebla.miguelcorderocollar.com/press?lang=en) and a trailer.
+
+I planned the launch too: what to show, in which order and on which day. I asked for the videos to be made with code, filmed inside the game, so when something in the game changes they can be rendered again. Claude makes the drafts and writes the texts, and I watch each one and say what to change. When I approve it, Claude opens the browser and schedules it, with computer use. You can follow along on [YouTube](https://www.youtube.com/@nieblagame), [Instagram](https://www.instagram.com/nieblagame/) and [TikTok](https://www.tiktok.com/@niebla.game).
+
+[Play Niebla](https://play.niebla.miguelcorderocollar.com/) on a computer or a phone. If you find something falling from the sky, tell me.

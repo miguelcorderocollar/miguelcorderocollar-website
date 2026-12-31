@@ -7,6 +7,17 @@ description: Turn Miguel's spoken or typed rambling into a blog article for migu
 
 Miguel usually dictates a loose brain dump in chat. Your job is to act as an editor, not a transcriber. Find the point, organise it, keep his voice, and push back where the thinking is thin.
 
+## What the articles are for
+
+They show what Miguel makes and how he thinks and works. Someone who has never met him should finish one knowing what he built, how, and what it would be like to work on something with him.
+
+- **Able:** the technical choices are there, explained so that a curious reader follows and an expert finds nothing wrong. Show the thing, the data or the tool instead of saying it was hard.
+- **Curious and ambitious:** why he wanted to know or to make it, and how far he took it.
+- **Close:** he talks to the reader as a person, with real moments and a bit of humour. Professional comes from care and precision, not from a formal tone.
+- **Open:** what AI did and what he did, what it cost, what went wrong and what isn't finished.
+
+Let the work show these qualities. An article never claims them or asks for anything because of them.
+
 ## Voice
 
 - Casual, first person, curious and direct. He is a person who cares about the topic, not a brand.
@@ -38,7 +49,7 @@ His dictation tells you what he means. It is not the text, and it is not a list 
 4. **Draft** in `src/content/blog/<slug>.md` (or `.mdx` when it needs a component or interactive piece) with `draft: true` until Miguel approves it. Follow `docs/blog.md` for frontmatter, slugs and links.
 5. **Show the work in progress.** Start `npm run dev` in the background if it isn't running and open `http://localhost:8000/blog/<slug>/` in the host's integrated browser so Miguel can read it as it will look. Drafts are visible only in local dev, with a Draft label. Fall back to `xdg-open` if there is no integrated browser. After each round of edits, tell him to refresh.
 6. **Review** against the checklist below and report what you changed or still doubt. Do not silently accept everything he said.
-7. **Get a second opinion.** Once the text has settled (and again after any major rewrite), ask a different model for a critical, read-only review. Give it the draft and this skill, and ask for the weakest sentences with rewrites, structure, cuts, unclear claims and precision. Weigh its points yourself, apply the ones you agree with, and tell Miguel which you took, which you rejected and why.
+7. **Get a second opinion.** Once the text has settled (and again after any major rewrite), ask a different model for a critical, read-only review. Do it before he reads the draft. Give it the draft, this skill and screenshots of the page on a computer and a phone, and ask for the weakest sentences with rewrites, structure, cuts, unclear claims, precision, whether each visual earns its place and is understood in a few seconds, and what a stranger would think of the author ([What the articles are for](#what-the-articles-are-for)). Weigh its points yourself, apply the ones you agree with, and tell Miguel which you took, which you rejected and why.
 8. **Open a PR** when he asks for one. Merging it is what publishes the article, so once he has approved the text, set `draft: false` and the real `published` date in the PR itself. If he wants to review the text in the PR first, leave `draft: true` and say so in the description. Run `npm run check` and `npm test` first.
 9. **Before merging, look at the frontmatter.** An approved article must have `draft: false` and the date it goes live. If `draft: true` is still there, remove it before the merge, unless Miguel wants the article to stay hidden. Merge only when he says so.
 10. **After merging, check that it's live.** Open the article and `/blog/` on the public site, then tell him the link.
@@ -89,6 +100,7 @@ When a post is about something he does or uses, his own records often tell the s
 
 Run through this on every draft and say what failed:
 
+- [ ] **Purpose:** a stranger can say what he made, how, and which decisions were his, and would like to read another one. Nothing brags.
 - [ ] **Point:** the main idea is clear within the first two paragraphs.
 - [ ] **Order:** each section follows from the previous one; nothing would read better elsewhere.
 - [ ] **Cut:** no repeated ideas, tangents or filler sentences. Every paragraph earns its place.
@@ -101,5 +113,5 @@ Run through this on every draft and say what failed:
 - [ ] **Links:** internal links resolve; external links work and point to the right page.
 - [ ] **Title and description:** the title is specific, the `description` is one plain sentence for the listing and feed.
 - [ ] **Social card:** you looked at it, the text reads well alone and the picture suits the article.
-- [ ] **Visuals:** each one earns its place, has alt text or a `<title>`, and works in light, dark and reduced-motion modes.
+- [ ] **Visuals:** each one earns its place, is understood in a few seconds, has alt text or a `<title>`, and works in light, dark, phone and reduced-motion modes.
 - [ ] **Suggestions:** you told Miguel what you would add, remove or question, even if the draft is good.

@@ -1,0 +1,17 @@
+{
+ "source": "The private Niebla repository, December 2026, days in Spanish time. lines: lines of ts, mjs, js, py, css and html at the end of the day. agents: agents started that day, up to version 1.0 at 07:22 on the 30th. videos: how many of those worked on the trailer and the other videos, from ideas and music to reviews and scheduling.",
+ "days": [
+  { "day": 19, "lines": 7083, "agents": 11, "videos": 0 },
+  { "day": 20, "lines": 25241, "agents": 35, "videos": 0 },
+  { "day": 21, "lines": 68321, "agents": 77, "videos": 0 },
+  { "day": 22, "lines": 141188, "agents": 99, "videos": 0 },
+  { "day": 23, "lines": 217591, "agents": 119, "videos": 3 },
+  { "day": 24, "lines": 265404, "agents": 92, "videos": 22 },
+  { "day": 25, "lines": 290002, "agents": 54, "videos": 0 },
+  { "day": 26, "lines": 303705, "agents": 38, "videos": 0 },
+  { "day": 27, "lines": 316460, "agents": 44, "videos": 7 },
+  { "day": 28, "lines": 334726, "agents": 24, "videos": 3 },
+  { "day": 29, "lines": 336798, "agents": 19, "videos": 7 },
+  { "day": 30, "lines": 337078, "agents": 23, "videos": 22 }
+ ]
+}
