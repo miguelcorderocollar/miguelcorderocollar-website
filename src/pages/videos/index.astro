@@ -22,7 +22,7 @@ const outside = (link: string) => link.startsWith('/') ? {} : { target: '_blank'
 ---
 <SiteLayout page="videos" title="Videos | Miguel Cordero Collar" description={VIDEOS_DESCRIPTION}>
   <Fragment slot="head"><StructuredData value={schema} /><link rel="alternate" type="text/markdown" href={`${url}index.md`} /></Fragment>
-  <header class="opener shell">
+  <header class="opener opener--short shell">
     <div class="opener-copy" data-opening>
       <h1 class="mcc-text-display" id="page-title">Videos<span class="mcc-accent">.</span></h1>
       <p>Things I make, and music videos I used to cut.</p>
