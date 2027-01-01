@@ -40,6 +40,7 @@
 - When Miguel wants to write, draft, edit or review a blog article, follow the [`blog-writing` skill](.agents/skills/blog-writing/SKILL.md). `.claude/skills/blog-writing` is a symlink to the same skill.
 - Treat his chat rambling as raw material: organise it, keep his voice, suggest cuts and additions, and run the skill's review checklist on every draft.
 - New articles stay `draft: true` until he approves publishing.
+- When he wants to share something on social media, follow the [`social-promotion` skill](.agents/skills/social-promotion/SKILL.md) (`.claude/skills/social-promotion` is a symlink). He publishes the posts himself.
 
 ## UI changes
 
