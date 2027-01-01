@@ -3,8 +3,8 @@
 // The days swell in once when it comes into view. Phones get their own drawing, with fewer and larger dots.
 import progress from '../data/niebla-progress.json';
 interface Pin { text: string[]; up: number; side: 1 | -1 }
-interface View { name: string; width: number; perRow: number; pitch: number; unit: number; pins: Record<number, Pin> }
-const TOP = 64, BAND = 34, FOOT = 40; // px above the hill, for the dates, and under the agents
+interface View { name: string; top: number; width: number; perRow: number; pitch: number; unit: number; pins: Record<number, Pin> }
+const BAND = 34, FOOT = 40; // px for the dates, and under the agents
 const OPENED = 23; // the day anyone could play
 const { days } = progress;
 const number = (value: number) => value.toLocaleString('en-US');
@@ -13,9 +13,9 @@ const agents = days.reduce((sum, day) => sum + day.agents, 0);
 const videos = days.reduce((sum, day) => sum + day.videos, 0);
 const most = Math.max(...days.map(day => day.agents));
 
-const draw = ({ name, width, perRow, pitch, unit, pins }: View) => {
+const draw = ({ name, top, width, perRow, pitch, unit, pins }: View) => {
   const step = perRow * pitch, left = (width - step * days.length) / 2;
-  const base = TOP + Math.ceil(lines / unit / perRow) * pitch;
+  const base = top + Math.ceil(lines / unit / perRow) * pitch;
   // Zero-length strokes with round caps are dots. `down` is 1 for the agents, which hang from the dates.
   const dots = (day: number, from: number, to: number, y: number, down: 1 | -1) => {
     let path = `M${left + day * step + pitch / 2} ${y + down * pitch / 2}`;
@@ -42,12 +42,28 @@ const draw = ({ name, width, perRow, pitch, unit, pins }: View) => {
   };
 };
 const views = [
-  draw({ name: 'wide', width: 720, perRow: 7, pitch: 8, unit: 1500, pins: { 19: { text: ['First commit'], up: 60, side: 1 }, 23: { text: ['Anyone can play'], up: 44, side: -1 }, 30: { text: ['1.0'], up: 26, side: -1 } } }),
-  draw({ name: 'narrow', width: 320, perRow: 4, pitch: 6.5, unit: 3000, pins: { 19: { text: ['First', 'commit'], up: 70, side: 1 }, 23: { text: ['Anyone', 'can play'], up: 44, side: -1 }, 30: { text: ['1.0'], up: 26, side: -1 } } }),
+  draw({ name: 'wide', top: 64, width: 720, perRow: 7, pitch: 8, unit: 1500, pins: {
+    19: { text: ['First', 'commit'], up: 44, side: 1 },
+    20: { text: ['Meet', 'Niebla'], up: 82, side: -1 },
+    22: { text: ['First snow'], up: 44, side: -1 },
+    23: { text: ['Anyone can play'], up: 44, side: -1 },
+    24: { text: ['The whole story'], up: 50, side: -1 },
+    29: { text: ['The valley on phones'], up: 26, side: -1 },
+    30: { text: ['1.0'], up: 26, side: -1 },
+  } }),
+  // No room here for the 20th.
+  draw({ name: 'narrow', top: 90, width: 320, perRow: 4, pitch: 6.5, unit: 3000, pins: {
+    19: { text: ['First', 'commit'], up: 70, side: 1 },
+    22: { text: ['First', 'snow'], up: 44, side: -1 },
+    23: { text: ['Anyone', 'can play'], up: 44, side: -1 },
+    24: { text: ['The whole', 'story'], up: 56, side: -1 },
+    29: { text: ['The valley', 'on phones'], up: 26, side: -1 },
+    30: { text: ['1.0'], up: 50, side: -1 },
+  } }),
 ];
 ---
 <figure class="hill">
-  <progress-hill role="img" aria-label="From 19 to 30 December the code grew from 7,083 to 337,078 lines, with 217,591 on the 23rd, when anyone could play. 635 agents worked on it, most of them between the 21st and the 25th, and 64 of the 635 made videos.">
+  <progress-hill role="img" aria-label="From 19 to 30 December the code grew from 7,083 to 337,078 lines, with 217,591 on the 23rd, when anyone could play. Niebla arrived on the 20th, the first snow on the 22nd, the whole story on the 24th, the valley on phones on the 29th and version 1.0 on the 30th. 635 agents worked on it, most of them between the 21st and the 25th, and 64 of the 635 made videos.">
     {views.map(view => <svg class={`hill__${view.name}`} viewBox={`0 0 ${view.width} ${view.height}`} style={`--code:${view.code}px;--agent:${view.agent}px`} aria-hidden="true">
       {view.days.map((day, i) => <g style={`--day:${i}`}>
         <path class="hill__code" d={day.code} />
@@ -59,7 +75,7 @@ const views = [
       <text class="hill__month" x={view.left} y={view.base + 30}>December</text>
       {view.days.map(({ pin, middle, foot }) => pin && <g class="hill__pin">
         <path d={`M${middle} ${foot}v-${pin.up}`} />
-        <text text-anchor={pin.side > 0 ? 'start' : 'end'}>{pin.text.map((line, i) => <tspan x={middle + pin.side * 6} y={foot - pin.up + 9 + i * 16}>{line}</tspan>)}</text>
+        <text text-anchor={pin.side > 0 ? 'start' : 'end'}>{pin.text.map((line, i) => <tspan x={middle + pin.side * 4} y={foot - pin.up + 9 + i * 16}>{line}</tspan>)}</text>
       </g>)}
       {[['Lines of code so far', number(lines), number(view.unit), 18], ['Agents per day', `${number(agents)} in total`, '1', view.height - 66]].map(([title, total, unit, y]) => <text class="hill__words">
         <tspan class="hill__title" x={view.left} y={y}>{title}</tspan>
