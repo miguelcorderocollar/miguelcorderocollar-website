@@ -16,7 +16,7 @@ const link = { 'data-astro-prefetch': true };
       {mainSections.map(s => <a class="nav-main" href={s.href} {...link} aria-current={current(s)}>{s.name}</a>)}
       <button type="button" class="nav-more" popovertarget="nav-more" data-current={deeperNow ? '' : undefined}>{deeperNow?.name ?? 'More'}</button>
       <div id="nav-more" class="nav-popover" popover>
-        {deeperSections.map(s => <a href={s.href} {...link} aria-current={current(s)}><strong>{s.name}</strong><span>{s.text}</span></a>)}
+        {deeperSections.map(s => <a href={s.href} {...link} aria-current={current(s)}>{s.name}</a>)}
       </div>
     </nav>
     <button class="paper-switch js-only" type="button" data-paper-switch aria-label="Switch to light view" title="Switch to light view"><span class="paper-switch-mark" aria-hidden="true"></span></button>

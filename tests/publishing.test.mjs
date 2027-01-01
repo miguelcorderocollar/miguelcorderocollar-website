@@ -45,6 +45,10 @@ test('adding/editing Markdown publishes through normal builds, stable slugs surv
     result = build();
     assert.notEqual(result.status,0,'`updated` earlier than `published` must reject the build.');
     assert.match(result.stdout+result.stderr,/updated/);
+    fs.writeFileSync(renamed,post('Synthetic revised title','<svg viewBox="0 0 1 1"><path d="M0 0h1" /></svg>'));
+    result = build();
+    assert.notEqual(result.status,0,'A drawing without a description must reject the build.');
+    assert.match(result.stdout+result.stderr,/<svg> has no description/);
     fs.writeFileSync(renamed,post('Synthetic revised title','Synthetic revised body.','draft: true'));
     result = build();
     assert.equal(result.status,0,result.stdout+result.stderr);

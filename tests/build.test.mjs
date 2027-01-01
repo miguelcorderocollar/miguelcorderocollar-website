@@ -49,10 +49,24 @@ test('published Markdown becomes an article with headings, code, image, table an
   assert.match(titled, /mcc-code-title">example\.js</); assert.match(titled, /data-copy-code/); assert.match(titled, /<mark class="line mcc-code-mark">/);
   assert.doesNotMatch(plain, /mcc-code-head|data-copy-code|<mark/);
   assert.match(command, /data-copy-code/); assert.doesNotMatch(command, /mcc-code-head/);
-  assert.match(read('blog/sample-post/index.md'), /slug: sample-post/);
+  assert.match(read('blog/sample-post/index.md'), /^url: https:\/\/miguelcorderocollar\.com\/blog\/sample-post\/$/m);
   assert.match(read('blog/index.html'), /href="\/blog\/sample-post\/"/);
   assert.match(read('rss.xml'), /https:\/\/miguelcorderocollar.com\/blog\/sample-post\//);
   assert.match(read('sitemap.xml'), /https:\/\/miguelcorderocollar.com\/blog\/sample-post\//);
+});
+test('the Markdown of an article stands alone, with text for its visual parts', () => {
+  for (const page of articles()) {
+    const markdown = read(page.replace('index.html', 'index.md')).replace(/```[\s\S]*?```/g, '');
+    assert.doesNotMatch(markdown, /^import |<[A-Z]|<\/?(?:div|figure|svg|mcc-|script)|className|\]\((?:\/|#)/m, page);
+  }
+  const sample = read('blog/sample-post/index.md');
+  for (const text of [
+    '![Mountain ridgelines fading from a photograph into a halftone print.](https://miguelcorderocollar.com/images/bg/mountains-after-hours.png)\n\nAn existing approved site image.',
+    '*An article starts as a source file, passes through an Astro build, and becomes a static page.* [See it in the article](https://miguelcorderocollar.com/blog/sample-post/)',
+    '*Find your reading pace.* [Try it in the article]', 'Interactive: [Interactive image shader playground](https://miguelcorderocollar.com/shader/)',
+    'Video: [Norte: answer your AI agents from your phone](https://youtu.be/', '```js\nfunction describeTask', '- [x] Write an example.', '2<sup>8</sup>', '[^sample-note]: This is a sample footnote',
+  ]) assert.ok(sample.includes(text), text);
+  assert.match(read('blog/sample-post/index.mdx'), /^import ReadingLab/m);
 });
 test('drafts, future articles, source code and private build inputs never enter output', () => {
   const files = walk(out);

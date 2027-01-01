@@ -33,11 +33,10 @@ html:not(.has-js) .js-only { display: none !important; }
 .nav-more::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
 .nav-more:hover, .nav-more[aria-expanded="true"] { color: var(--mcc-ink); }
 .nav-more[data-current] { color: var(--mcc-ink); font-weight: 800; border-bottom-color: var(--mcc-accent); }
-.mcc-popover.nav-popover, .nav-popover { padding: 0; }
-.site-header .mcc-nav .nav-popover a { display: grid; padding: var(--mcc-space-3) var(--mcc-space-4); border: 0; color: var(--mcc-muted); font-size: var(--mcc-size-label); line-height: var(--mcc-leading-small); font-weight: 500; }
+.mcc-popover.nav-popover, .nav-popover { width: max-content; min-width: 160px; padding: 0; }
+.site-header .mcc-nav .nav-popover a { display: flex; align-items: center; min-height: 44px; padding: var(--mcc-space-2) var(--mcc-space-4); border: 0; color: var(--mcc-ink); font-size: var(--mcc-size-lead); font-weight: 800; }
 .nav-popover a + a { border-top: 1px solid var(--mcc-rule) !important; }
-.nav-popover strong { font-size: var(--mcc-size-lead); font-weight: 800; color: var(--mcc-ink); }
-.nav-popover a:hover strong, .nav-popover a[aria-current] strong { text-decoration: underline; text-decoration-color: var(--mcc-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.site-header .mcc-nav .nav-popover a:is(:hover, [aria-current]) { text-decoration: underline; text-decoration-color: var(--mcc-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* Page opener: label, title and intro at the left; the section's form, large, at the right. */
 .opener { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 32vw, 440px); gap: var(--mcc-space-7); align-items: center; min-height: clamp(360px, 38vw, 520px); border-bottom: 1px solid var(--mcc-ink); }

@@ -22,7 +22,12 @@
     "@vercel/analytics": "2.0.1",
     "astro": "7.4.7",
     "miguel-personal-style": "github:miguelcorderocollar/miguel-personal-style#v2.3.0",
-    "sharp": "0.35.6"
+    "rehype-parse": "9.0.1",
+    "rehype-remark": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-stringify": "11.0.0",
+    "sharp": "0.35.6",
+    "unified": "11.0.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

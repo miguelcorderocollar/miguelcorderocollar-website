@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getPublishedPosts, blogSource, type BlogPost } from '../../../lib/blog';
+import { getPublishedPosts, type BlogPost } from '../../../lib/blog';
+import { articleMarkdown } from '../../../lib/article-markdown';
 
 interface Props {
   post: BlogPost;
@@ -11,9 +12,9 @@ export const getStaticPaths: GetStaticPaths = async () =>
     props: { post },
   }));
 
-export const GET: APIRoute = ({ props }) => {
+export const GET: APIRoute = async ({ props }) => {
   const { post } = props as Props;
-  const source = blogSource(post);
+  const source = await articleMarkdown(post);
 
   return new Response(source, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

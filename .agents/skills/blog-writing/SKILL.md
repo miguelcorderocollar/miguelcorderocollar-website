@@ -74,6 +74,7 @@ Add a visual only when it explains something faster than text.
 - **Images**: photographs go through the shader pipeline in `AGENTS.md` with credit and source documented.
 - **Interactive HTML**: an Astro component in `src/components/` imported into the `.mdx`. Reserve it for posts that explain or teach something.
 - Avoid GIFs and video unless there is no better option.
+- **Text for every visual**: readers can copy the article as Markdown, where each visual is replaced by its description (`alt`, `aria-label` or `<title>`) and caption. Write descriptions that carry the point on their own, with the main numbers, and hide decoration with `aria-hidden="true"` or `alt=""`. The build stops when one is missing. Rules for new components are in "Copy .md" in `docs/blog.md`.
 
 ## Social card
 
@@ -114,4 +115,5 @@ Run through this on every draft and say what failed:
 - [ ] **Title and description:** the title is specific, the `description` is one plain sentence for the listing and feed.
 - [ ] **Social card:** you looked at it, the text reads well alone and the picture suits the article.
 - [ ] **Visuals:** each one earns its place, is understood in a few seconds, has alt text or a `<title>`, and works in light, dark, phone and reduced-motion modes.
+- [ ] **Copy .md:** you read `/blog/<slug>/index.md` from top to bottom. It makes sense without the visuals, and nothing that matters is missing.
 - [ ] **Suggestions:** you told Miguel what you would add, remove or question, even if the draft is good.

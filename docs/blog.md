@@ -17,7 +17,7 @@ slug: a-post-title
 ---
 ```
 
-Eligible posts appear at `/blog/`, with individual pages at `/blog/<slug>/`. Each page also exposes its Markdown source at `/blog/<slug>/index.md`. `/rss.xml` includes the same published posts. Only eligible posts produce static page and raw-source routes, and `/sitemap.xml` uses the same published-post selection. Drafts and future posts produce no public files.
+Eligible posts appear at `/blog/`, with individual pages at `/blog/<slug>/`. Each page also has a Markdown version at `/blog/<slug>/index.md` (see [Copy .md](#copy-md)). `/rss.xml` includes the same published posts. Only eligible posts produce static pages and Markdown files, and `/sitemap.xml` uses the same published-post selection. Drafts and future posts produce no public files.
 
 `sample-post.mdx` is a labelled content and interaction specimen. `sample-plain-markdown.md` is a short labelled plain-Markdown specimen that keeps the list and the older/newer article links exercised. Posts tagged `sample` show a Sample label instead of a `#sample` tag; they are only visible in development and preview deployments, never in production. `draft-fixture.md` and `future-fixture.md` are fixtures that must stay unpublished.
 
@@ -139,6 +139,21 @@ import ReadingLab from '../../components/ReadingLab.astro';
 
 Use native HTML for figures, disclosures, audio/video elements and small diagrams. Use a component for reusable or interactive content. Use an iframe for a separate complete document, with a descriptive title, lazy loading and a normal link to open it separately. Add actual audio/video files when publishing those formats; the sample does not include fake players without media. External embeds can make requests to their provider; the current sample uses only a local iframe.
 
-Each article has a **Copy .md** button that copies `/blog/<slug>/index.md` to the clipboard; without JavaScript it falls back to a link to that file. Published MDX source is also available at `/blog/<slug>/index.mdx`, served as plain text. The existing `index.md` URL remains a source alias for compatibility. MDX source includes imports and component syntax and requires the project to render those components; it is not a self-contained plain-Markdown export. Plain `.md` posts keep their normal `index.md` link. Draft and future sources are excluded in both formats.
+The raw source of an MDX article, with its imports and components, is published at `/blog/<slug>/index.mdx` as plain text. Draft and future articles are excluded from both files.
+
+### Copy .md
+
+Each article has a **Copy .md** button that copies `/blog/<slug>/index.md`; without JavaScript it is a link to that file. It is the whole article as Markdown that makes sense wherever it is pasted: `src/lib/article-markdown.ts` converts the rendered article, makes every link absolute and replaces each visual part with text the page already has.
+
+| In the article | In the `.md` | The text comes from |
+| --- | --- | --- |
+| Picture, collage, image popup | The large picture, its text and facts | `alt` |
+| Video, audio, iframe | Its name and a link | The player's title, or the `title` of the iframe |
+| Drawing or chart | Its description and a link to the article | `aria-label`, or the `<title>` of an SVG |
+| Interactive component | What it shows and a link to try it in the article | Its entry in `custom` |
+| Caption | A paragraph | `<figcaption>` |
+| Decoration | Nothing | `aria-hidden="true"`, or `alt=""` |
+
+So a description must work for someone who cannot see the drawing: say what it shows or proves, with the main numbers. The build stops when a picture, drawing, iframe or custom element has no text. For a new component, give the drawing `role="img"` and an `aria-label`; if it is a custom element that needs more, such as a list or a link to its audio, add it to `custom` in `src/lib/article-markdown.ts`.
 
 MDX is executable project source, so only repository authors should supply it. It is not a parser for untrusted visitor submissions.
