@@ -8,4 +8,4 @@
 
 The types are named in `src/lib/music.ts`. Original music already has a name there, and nothing shows until a piece uses it.
 
-Miguel approved publishing *If She Feels It* on 2026-12-29. The original songs belong to their owners and we have no licence. If a rights holder asks, delete the piece's folder in `public/audio/` and point its `src` back to `/work/`, or remove its entry. *Till It's Over* also plays in the DJ article, from the same file.
+Miguel approved publishing *If She Feels It* on 2026-12-29 and *Drama en las estrellas* on 2027-01-01. The original songs belong to their owners and we have no licence. If a rights holder asks, delete the piece's folder in `public/audio/` and point its `src` back to `/work/`, or remove its entry. *Till It's Over* also plays in the DJ article, from the same file.

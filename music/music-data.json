@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "pieces": [
+    {
+      "id": "drama-en-las-estrellas",
+      "title": "Drama en las estrellas",
+      "type": "mashup",
+      "date": "2027-01-01",
+      "note": "OneRepublic sings about burning money. C. Tangana answers “así no se gana”: that’s not how you win.",
+      "songs": [
+        { "title": "Counting Stars", "artist": "OneRepublic" },
+        { "title": "Drama", "artist": "C. Tangana" }
+      ]
+    },
     {
       "id": "if-she-feels-it",
       "title": "If She Feels It",
