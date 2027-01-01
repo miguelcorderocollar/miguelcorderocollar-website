@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "videos": [
+    {
+      "id": "buleria-y-brujeria",
+      "youtube": "0setr1HX6Fs",
+      "title": "The Shy Sorcerer · Bulería y brujería",
+      "category": "music-videos",
+      "date": "2027-01-01",
+      "duration": 221,
+      "note": "An unofficial visualizer made in Blender: one silver graffiti line paints a town through the night, in a single shot.",
+      "links": [
+        {
+          "label": "Original song",
+          "url": "https://youtu.be/zQklJuSLmdg"
+        }
+      ]
+    },
     {
       "id": "feliz-navidad-2027",
       "youtube": "s0NJz_Skorw",
